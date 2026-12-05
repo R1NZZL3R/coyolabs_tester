@@ -29,9 +29,6 @@
 .title{ font-size:32px; }
 .subtitle{ color:var(--texto-2); margin:6px 0 22px; }
 
-.auth-tabs{ display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; margin-bottom:22px; background:var(--relleno); border-radius:var(--radio-tarjeta); }
-.auth-tab{ min-height:42px; border:0; border-radius:var(--radio-campo); background:none; color:var(--texto); font-size:14px; font-weight:600; cursor:pointer; }
-.auth-tab[aria-pressed="true"]{ background:var(--verde); color:var(--superficie); }
 
 .form{ display:flex; flex-direction:column; gap:14px; }
 body.mode-login .form-register{ display:none; }
@@ -126,6 +123,7 @@ body.mode-register .form-login{ display:none; }
 @media (max-width: 639px){
   .auth-panel{ padding-block:20px; gap:10px; }
   .auth-lema{ font-size:26px; }
+  .auth-fichas{ display:none; }
   .auth-mascota, .auth-panel--chica .auth-mascota{ --lado:clamp(96px, 30vw, 120px); }
   .auth-mascota__halo, .auth-mascota__aro{ display:none; }
 }

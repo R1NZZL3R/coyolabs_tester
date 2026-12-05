@@ -7,8 +7,6 @@
   const title = document.getElementById("title");
   const subtitle = document.getElementById("subtitle");
 
-  const tabs = document.querySelectorAll(".auth-tab");
-
   // Register password confirm
   const pw = document.getElementById("password_reg");
   const pw2 = document.getElementById("confirm_password_reg");
@@ -37,9 +35,6 @@
       title.textContent = "¡Hola de nuevo!";
       subtitle.textContent = "Entra con tu correo institucional.";
     }
-    tabs.forEach((tab) => {
-      tab.setAttribute("aria-pressed", String(tab.dataset.mode === (mode === "register" ? "register" : "login")));
-    });
   };
 
   // Modo inicial según clase del body
@@ -49,8 +44,6 @@
   // Switch buttons
   toRegister?.addEventListener("click", () => setMode("register"));
   toLogin?.addEventListener("click", () => setMode("login"));
-
-  tabs.forEach((tab) => tab.addEventListener("click", () => setMode(tab.dataset.mode)));
 
   // Toggle password (ojito)
   const toggleBtns = document.querySelectorAll(".toggle-pass[data-toggle]");
