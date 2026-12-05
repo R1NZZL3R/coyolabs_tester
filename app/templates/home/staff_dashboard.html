@@ -2,7 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home'))] %}
 {% block title %}Panel de consulta{% endblock %}
 
-{% from "components/banner.html" import banner %}
+{% from "components/banner.html" import banner with context %}
 
 {% block content %}
 {% call banner() %}

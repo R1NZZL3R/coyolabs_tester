@@ -3,7 +3,7 @@
 {% block title %}Mi inicio{% endblock %}
 
 {% from "components/estado.html" import estado %}
-{% from "components/banner.html" import banner %}
+{% from "components/banner.html" import banner with context %}
 
 {% block content %}
 {% call banner() %}
