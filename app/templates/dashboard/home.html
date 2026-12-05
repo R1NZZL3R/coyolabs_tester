@@ -2,264 +2,9 @@
 {% set crumbs = [("Inicio", url_for('root_home'))] %}
 {% block title %}{{ "Panel" if active_page == "dashboard" else "Inicio" }}{% endblock %}
 
+{% from "components/estado.html" import estado %}
+
 {% block content %}
-<style>
-.kpi-grid{
-  display:grid;
-  grid-template-columns: repeat(4, minmax(180px, 1fr));
-  gap:14px;
-  margin-bottom:18px;
-}
-
-.kpi-card{
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--stroke);
-  border-radius: 20px;
-  padding: 18px;
-  box-shadow: var(--shadow-md);
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-.kpi-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-
-.kpi-icon{
-  width:42px;
-  height:42px;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  font-size:1.15rem;
-}
-
-.kpi-icon.gold{ background: rgba(199,159,51,0.14); color: var(--gold-dark); }
-.kpi-icon.red{ background: rgba(200,91,91,0.14); color: #9f3f3f; }
-.kpi-icon.blue{ background: rgba(77,136,217,0.14); color: #2f65b1; }
-
-.kpi-label{
-  color: var(--text-dim);
-  font-size: .88rem;
-}
-
-.kpi-value{
-  font-size: 1.55rem;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.kpi-sub{
-  color: var(--text-soft);
-  font-size: .88rem;
-}
-
-.dashboard-grid{
-  display:grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap:18px;
-}
-
-.stack{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-}
-
-.mini-list{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-.mini-item{
-  border:1px solid var(--stroke);
-  background: rgba(255,255,255,0.38);
-  border-radius:16px;
-  padding:14px;
-}
-
-.mini-top{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-
-.mini-meta{
-  color: var(--text-dim);
-  font-size:.86rem;
-  margin-top:6px;
-}
-
-.quick-grid{
-  display:grid;
-  grid-template-columns: repeat(4, minmax(180px, 1fr));
-  gap:14px;
-}
-
-.quick-link{
-  display:block;
-  text-decoration:none;
-}
-
-.quick-card{
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--stroke);
-  border-radius: 18px;
-  padding: 16px;
-  box-shadow: var(--shadow-md);
-  transition: transform .18s ease, border-color .18s ease;
-}
-
-.quick-card:hover{
-  transform: translateY(-2px);
-  border-color: rgba(199,159,51,0.25);
-}
-
-.quick-card strong{
-  display:block;
-  margin-top:8px;
-  color: var(--text);
-}
-
-.quick-card span{
-  color: var(--text-dim);
-  font-size:.9rem;
-}
-
-.dashboard-notice-grid{
-  display:grid;
-  grid-template-columns: repeat(3, minmax(220px, 1fr));
-  gap:12px;
-  margin-bottom:18px;
-}
-
-.dashboard-notice{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px 16px;
-  border-radius:18px;
-  text-decoration:none;
-  border:1px solid var(--stroke);
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  box-shadow: var(--shadow-md);
-  transition: transform .18s ease, border-color .18s ease;
-}
-
-.dashboard-notice:hover{
-  transform: translateY(-2px);
-}
-
-.notice-icon{
-  width:42px;
-  height:42px;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  font-size:1.1rem;
-  flex-shrink:0;
-}
-
-.dashboard-notice strong{
-  display:block;
-  color: var(--text);
-  margin-bottom:3px;
-}
-
-.dashboard-notice span{
-  font-size:.88rem;
-  color: var(--text-dim);
-}
-
-.notice-warn .notice-icon{
-  background: rgba(212,166,61,0.14);
-  color: #8c6914;
-}
-
-.notice-danger-soft .notice-icon{
-  background: rgba(173,94,118,0.14);
-  color: #8f4e63;
-}
-
-.notice-stock .notice-icon{
-  background: rgba(199,159,51,0.12);
-  color: var(--gold-dark);
-}
-
-@media (max-width: 1200px){
-  .kpi-grid,
-  .quick-grid{
-    grid-template-columns: repeat(2, minmax(180px, 1fr));
-  }
-
-  .dashboard-grid,
-  .dashboard-notice-grid{
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px){
-  .kpi-grid,
-  .quick-grid{
-    grid-template-columns: 1fr;
-  }
-}
-
-.ops-grid{
-  display:grid;
-  grid-template-columns: repeat(3, minmax(220px, 1fr));
-  gap:14px;
-  margin-bottom:18px;
-}
-
-.ops-card{
-  border:1px solid var(--stroke);
-  border-radius:18px;
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  box-shadow: var(--shadow-md);
-  padding:14px;
-}
-
-.ops-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:10px;
-}
-
-.ops-count{
-  font-size:1.35rem;
-  font-weight:800;
-}
-
-.ops-list{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-
-.ops-item{
-  border:1px solid var(--stroke);
-  border-radius:12px;
-  background: rgba(255,255,255,0.45);
-  padding:10px;
-}
-
-.ops-item a{ color: inherit; text-decoration:none; }
-
-@media (max-width: 1200px){
-  .ops-grid{ grid-template-columns: 1fr; }
-}
-</style>
-
 <header class="topbar">
   <div class="topbar-left">
     <p class="page-kicker">{{ "Panel general" if active_page == "dashboard" else "Inicio" }}</p>
@@ -270,12 +15,12 @@
   </div>
 </header>
 
-<section class="table-card" style="margin-bottom:18px;">
-  <div class="topbar" style="margin-bottom:12px;">
+<section class="table-card">
+  <div class="topbar">
     <div class="topbar-left">
       <p class="page-kicker">Tiempo real</p>
-      <h2 style="font-size:1.4rem; margin-bottom:0;">Tablero operativo del laboratorio</h2>
-      <p class="page-subtitle" style="margin-top:6px;">Se actualiza automáticamente con eventos críticos.</p>
+      <h2>Tablero operativo del laboratorio</h2>
+      <p class="page-subtitle">Se actualiza automáticamente con eventos críticos.</p>
     </div>
   </div>
 
@@ -323,23 +68,20 @@
     <article class="ops-card">
       <div class="ops-head">
         <strong>Actividad reciente</strong>
-        <span class="status-badge status-warn">LIVE</span>
+        <span class="estado estado--activo">En vivo</span>
       </div>
       <div class="ops-list" id="opsActivityList"></div>
     </article>
   </div>
 </section>
 
-<section class="dashboard-notice-grid">
+<section class="avisos">
   <a
     id="noticePendingPrint3D"
     href="{{ url_for('print3d.admin_list') }}"
-    class="dashboard-notice notice-warn"
+    class="aviso aviso--atencion"
     style="{% if not (is_admin_role(current_user.role) and ops_snapshot.summary.pending_print3d_jobs > 0) %}display:none;{% endif %}"
   >
-    <div class="notice-icon">
-      <i class="ph ph-cube"></i>
-    </div>
     <div>
       <strong id="noticePendingPrint3DText">{{ ops_snapshot.summary.pending_print3d_jobs }} impresiones 3D pendientes</strong>
       <span>Solicitudes nuevas por revisar</span>
@@ -349,12 +91,9 @@
   <a
     id="noticePendingUsers"
     href="{{ url_for('users.pending_users') }}"
-    class="dashboard-notice notice-warn"
+    class="aviso aviso--atencion"
     style="{% if not (is_admin_role(current_user.role) and pending_users_count > 0) %}display:none;{% endif %}"
   >
-    <div class="notice-icon">
-      <i class="ph ph-user-list"></i>
-    </div>
     <div>
       <strong id="noticePendingUsersText">{{ pending_users_count }} usuarios por dar de alta</strong>
       <span>Asigna rol: maestro, staff o admin</span>
@@ -364,12 +103,9 @@
   <a
     id="noticePendingToday"
     href="{{ url_for('reservations.admin_queue') }}"
-    class="dashboard-notice notice-warn"
+    class="aviso aviso--atencion"
     style="{% if not (is_admin_role(current_user.role) and pending_today > 0) %}display:none;{% endif %}"
   >
-    <div class="notice-icon">
-      <i class="ph ph-clock-countdown"></i>
-    </div>
     <div>
       <strong id="noticePendingTodayText">{{ pending_today }} pendientes</strong>
       <span>Reservas esperando revisión</span>
@@ -379,12 +115,9 @@
   <a
     id="noticeOpenDebts"
     href="{{ url_for('debts.admin_list') }}"
-    class="dashboard-notice notice-danger-soft"
+    class="aviso aviso--error"
     style="{% if not (is_admin_role(current_user.role) and open_debts > 0) %}display:none;{% endif %}"
   >
-    <div class="notice-icon">
-      <i class="ph ph-warning-circle"></i>
-    </div>
     <div>
       <strong id="noticeOpenDebtsText">{{ open_debts }} adeudos activos</strong>
       <span>Usuarios con deuda pendiente</span>
@@ -394,12 +127,9 @@
   <a
     id="noticeLowStock"
     href="{{ url_for('inventory.inventory_list') }}"
-    class="dashboard-notice notice-stock"
+    class="aviso"
     style="{% if low_stock_count <= 0 %}display:none;{% endif %}"
   >
-    <div class="notice-icon">
-      <i class="ph ph-package"></i>
-    </div>
     <div>
       <strong id="noticeLowStockText">{{ low_stock_count }} con stock bajo</strong>
       <span>Materiales que requieren revisión</span>
@@ -411,7 +141,6 @@
   <article class="kpi-card">
     <div class="kpi-head">
       <span class="kpi-label">Inventario total</span>
-      <div class="kpi-icon gold"><i class="ph ph-package"></i></div>
     </div>
     <div class="kpi-value" id="kpiTotalInventory">{{ total_inventory }}</div>
     <div class="kpi-sub">Materiales registrados en el sistema</div>
@@ -420,7 +149,6 @@
   <article class="kpi-card">
     <div class="kpi-head">
       <span class="kpi-label">Reservas hoy</span>
-      <div class="kpi-icon blue"><i class="ph ph-calendar-check"></i></div>
     </div>
     <div class="kpi-value" id="kpiReservationsToday">{{ reservations_today }}</div>
     <div class="kpi-sub" id="kpiReservationsSub">{{ approved_today }} aprobadas · {{ pending_today }} pendientes</div>
@@ -429,7 +157,6 @@
   <article class="kpi-card" style="display:none;">
     <div class="kpi-head">
       <span class="kpi-label">Solicitudes de material</span>
-      <div class="kpi-icon gold"><i class="ph ph-clipboard-text"></i></div>
     </div>
     <div class="kpi-value" id="kpiOpenTickets">{{ open_material_requests }}</div>
     <div class="kpi-sub" id="kpiTicketsSub">{{ ready_material_requests }} listas para recoger</div>
@@ -438,7 +165,6 @@
   <article class="kpi-card">
     <div class="kpi-head">
       <span class="kpi-label">Adeudos activos</span>
-      <div class="kpi-icon red"><i class="ph ph-warning-circle"></i></div>
     </div>
     <div class="kpi-value" id="kpiOpenDebts">{{ open_debts }}</div>
     <div class="kpi-sub" id="kpiDebtsSub">{{ low_stock_count }} materiales con stock bajo</div>
@@ -449,46 +175,41 @@
   <div class="topbar" style="margin-bottom:0;">
     <div class="topbar-left">
       <p class="page-kicker">Navegación rápida</p>
-      <h2 style="font-size:1.4rem; margin-bottom:0;">Accesos directos</h2>
+      <h2>Accesos directos</h2>
     </div>
   </div>
 
-  <div class="quick-grid" style="margin-top:16px;">
-    <a class="quick-link" href="{{ url_for('inventory.inventory_list') }}">
-      <div class="quick-card">
-        <i class="ph ph-package nav-icon"></i>
+  <div class="accesos">
+    <a class="accesos__enlace" href="{{ url_for('inventory.inventory_list') }}">
+      <div class="accesos__texto">
         <strong>Inventario</strong>
         <span>Gestión de materiales</span>
       </div>
     </a>
 
-    <a class="quick-link" href="{{ url_for('reservations.reservations_home') }}">
-      <div class="quick-card">
-        <i class="ph ph-calendar-check nav-icon"></i>
+    <a class="accesos__enlace" href="{{ url_for('reservations.reservations_home') }}">
+      <div class="accesos__texto">
         <strong>Reservaciones</strong>
         <span>Calendario y seguimiento</span>
       </div>
     </a>
 
-    <a class="quick-link" href="{{ url_for('debts.debts_home') }}">
-      <div class="quick-card">
-        <i class="ph ph-warning-circle nav-icon"></i>
+    <a class="accesos__enlace" href="{{ url_for('debts.debts_home') }}">
+      <div class="accesos__texto">
         <strong>Adeudos</strong>
         <span>Seguimiento de deudores</span>
       </div>
     </a>
 
-    <a class="quick-link" href="{{ url_for('lostfound.lostfound_home') }}">
-      <div class="quick-card">
-        <i class="ph ph-suitcase nav-icon"></i>
+    <a class="accesos__enlace" href="{{ url_for('lostfound.lostfound_home') }}">
+      <div class="accesos__texto">
         <strong>Objetos perdidos</strong>
         <span>Consulta y control</span>
       </div>
     </a>
 
-    <a class="quick-link" href="{{ url_for('dashboard.dashboard_quick_search') }}">
-      <div class="quick-card">
-        <i class="ph ph-magnifying-glass nav-icon"></i>
+    <a class="accesos__enlace" href="{{ url_for('dashboard.dashboard_quick_search') }}">
+      <div class="accesos__texto">
         <strong>Búsqueda rápida</strong>
         <span>Inventario, reportes y software</span>
       </div>
@@ -496,29 +217,23 @@
   </div>
 </section>
 
-<section class="dashboard-grid">
-  <section class="stack">
+<section class="portada portada--pareja">
+  <section class="pila">
     <section class="table-card">
-      <div class="topbar" style="margin-bottom:14px;">
+      <div class="topbar">
         <div class="topbar-left">
           <p class="page-kicker">Actividad</p>
-          <h2 style="font-size:1.4rem; margin-bottom:0;">Reservas de hoy y ayer</h2>
+          <h2>Reservas de hoy y ayer</h2>
         </div>
       </div>
 
       {% if recent_reservations %}
       <div class="mini-list">
         {% for r in recent_reservations %}
-          {% set badge_class = "status-bad" %}
-          {% if r.status == "APPROVED" %}
-            {% set badge_class = "status-ok" %}
-          {% elif r.status == "PENDING" %}
-            {% set badge_class = "status-warn" %}
-          {% endif %}
         <div class="mini-item">
           <div class="mini-top">
             <strong>Reserva #{{ r.id }} · {{ r.room }}</strong>
-            <span class="status-badge {{ badge_class }}">{{ r.status|status_label }}</span>
+            {{ estado(r.status) }}
           </div>
           <div class="mini-meta">
             {{ r.user.email if r.user else '-' }} · {{ r.date }} · {{ r.start_time }} - {{ r.end_time }}
@@ -528,7 +243,6 @@
       </div>
       {% else %}
       <section class="empty-state">
-        <i class="ph ph-calendar empty-icon"></i>
         <h3>Sin reservas recientes</h3>
         <p>No hay actividad reciente.</p>
       </section>
@@ -536,27 +250,27 @@
     </section>
 
     <section class="table-card">
-      <div class="topbar" style="margin-bottom:14px;">
+      <div class="topbar">
         <div class="topbar-left">
           <p class="page-kicker">Ranking</p>
-          <h2 style="font-size:1.4rem; margin-bottom:0;">Materiales más usados</h2>
+          <h2>Materiales más usados</h2>
         </div>
       </div>
 
       {% if top_materials %}
-      <div class="table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-        <table class="inventory-table table-mobile-cards" style="min-width:620px;">
+      <div class="table-wrap">
+        <table class="tabla">
           <thead>
             <tr>
               <th>Material</th>
-              <th>Total solicitado</th>
+              <th class="num">Total solicitado</th>
             </tr>
           </thead>
           <tbody>
             {% for m in top_materials %}
             <tr>
-              <td data-label="Material">{{ m[0] }}</td>
-              <td data-label="Total solicitado">{{ m[1] }}</td>
+              <td>{{ m[0] }}</td>
+              <td class="num">{{ m[1] }}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -564,7 +278,6 @@
       </div>
       {% else %}
       <section class="empty-state">
-        <i class="ph ph-package empty-icon"></i>
         <h3>Sin datos</h3>
         <p>Aún no hay uso de materiales registrado.</p>
       </section>
@@ -572,28 +285,22 @@
     </section>
   </section>
 
-  <section class="stack">
+  <section class="pila">
     <section class="table-card" style="display:none;">
-      <div class="topbar" style="margin-bottom:14px;">
+      <div class="topbar">
         <div class="topbar-left">
           <p class="page-kicker">Solicitudes de material</p>
-          <h2 style="font-size:1.4rem; margin-bottom:0;">Hoy y ayer</h2>
+          <h2>Hoy y ayer</h2>
         </div>
       </div>
 
       {% if recent_material_requests %}
       <div class="mini-list">
         {% for request_item in recent_material_requests %}
-          {% set request_badge = "status-bad" %}
-          {% if request_item.status == "OPEN" %}
-            {% set request_badge = "status-warn" %}
-          {% elif request_item.status == "READY" %}
-            {% set request_badge = "status-ok" %}
-          {% endif %}
         <div class="mini-item">
           <div class="mini-top">
             <strong>Solicitud #{{ request_item.id }}</strong>
-            <span class="status-badge {{ request_badge }}">{{ request_item.status|status_label }}</span>
+            {{ estado(request_item.status) }}
           </div>
           <div class="mini-meta">
             {{ request_item.user.email if request_item.user else '-' }} · {{ request_item.request_date }} · {{ request_item.created_at }}
@@ -603,7 +310,6 @@
       </div>
       {% else %}
       <section class="empty-state">
-        <i class="ph ph-clipboard-text empty-icon"></i>
         <h3>Sin solicitudes</h3>
         <p>No hay solicitudes recientes.</p>
       </section>
@@ -611,27 +317,27 @@
     </section>
 
     <section class="table-card">
-      <div class="topbar" style="margin-bottom:14px;">
+      <div class="topbar">
         <div class="topbar-left">
           <p class="page-kicker">Riesgo</p>
-          <h2 style="font-size:1.4rem; margin-bottom:0;">Usuarios con más adeudos</h2>
+          <h2>Usuarios con más adeudos</h2>
         </div>
       </div>
 
       {% if top_debtors %}
-      <div class="table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-        <table class="inventory-table table-mobile-cards" style="min-width:620px;">
+      <div class="table-wrap">
+        <table class="tabla">
           <thead>
             <tr>
               <th>Usuario</th>
-              <th>Adeudos abiertos</th>
+              <th class="num">Adeudos abiertos</th>
             </tr>
           </thead>
           <tbody>
             {% for d in top_debtors %}
             <tr>
-              <td data-label="Usuario">{{ d[0] }}</td>
-              <td data-label="Adeudos abiertos">{{ d[1] }}</td>
+              <td>{{ d[0] }}</td>
+              <td class="num">{{ d[1] }}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -639,7 +345,6 @@
       </div>
       {% else %}
       <section class="empty-state">
-        <i class="ph ph-warning-circle empty-icon"></i>
         <h3>Sin deudores</h3>
         <p>No hay adeudos abiertos actualmente.</p>
       </section>
@@ -647,27 +352,27 @@
     </section>
 
     <section class="table-card">
-      <div class="topbar" style="margin-bottom:14px;">
+      <div class="topbar">
         <div class="topbar-left">
           <p class="page-kicker">Uso</p>
-          <h2 style="font-size:1.4rem; margin-bottom:0;">Laboratorios más usados</h2>
+          <h2>Laboratorios más usados</h2>
         </div>
       </div>
 
       {% if top_rooms %}
-      <div class="table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-        <table class="inventory-table table-mobile-cards" style="min-width:620px;">
+      <div class="table-wrap">
+        <table class="tabla">
           <thead>
             <tr>
               <th>Salón/Lab</th>
-              <th>Reservas</th>
+              <th class="num">Reservas</th>
             </tr>
           </thead>
           <tbody>
             {% for room in top_rooms %}
             <tr>
-              <td data-label="Salón/Lab">{{ room[0] }}</td>
-              <td data-label="Reservas">{{ room[1] }}</td>
+              <td>{{ room[0] }}</td>
+              <td class="num">{{ room[1] }}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -675,7 +380,6 @@
       </div>
       {% else %}
       <section class="empty-state">
-        <i class="ph ph-buildings empty-icon"></i>
         <h3>Sin datos</h3>
         <p>No hay uso de laboratorios registrado.</p>
       </section>
@@ -684,17 +388,17 @@
   </section>
 </section>
 
-<section class="table-card" style="margin-top:18px;">
-  <div class="topbar" style="margin-bottom:14px;">
+<section class="table-card">
+  <div class="topbar">
     <div class="topbar-left">
       <p class="page-kicker">Adeudos</p>
-      <h2 style="font-size:1.4rem; margin-bottom:0;">Hoy y ayer</h2>
+      <h2>Hoy y ayer</h2>
     </div>
   </div>
 
   {% if recent_debts %}
-  <div class="table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-    <table class="inventory-table table-mobile-cards" style="min-width:980px;">
+  <div class="table-wrap">
+    <table class="tabla">
       <thead>
         <tr>
           <th>ID</th>
@@ -706,18 +410,14 @@
       </thead>
       <tbody>
         {% for d in recent_debts %}
-          {% set debt_badge = "status-ok" %}
-          {% if d.status == "PENDING" %}
-            {% set debt_badge = "status-bad" %}
-          {% endif %}
         <tr>
-          <td data-label="ID">#{{ d.id }}</td>
-          <td data-label="Usuario">{{ d.user.email if d.user else '-' }}</td>
-          <td data-label="Material">{{ d.material.name if d.material else '-' }}</td>
-          <td data-label="Estado">
-            <span class="status-badge {{ debt_badge }}">{{ d.status|status_label }}</span>
+          <td>#{{ d.id }}</td>
+          <td>{{ d.user.email if d.user else '-' }}</td>
+          <td>{{ d.material.name if d.material else '-' }}</td>
+          <td>
+            {{ estado(d.status) }}
           </td>
-          <td data-label="Fecha">{{ d.created_at.strftime('%Y-%m-%d') if d.created_at else '-' }}</td>
+          <td>{{ d.created_at.strftime('%Y-%m-%d') if d.created_at else '-' }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -725,7 +425,6 @@
   </div>
   {% else %}
   <section class="empty-state">
-    <i class="ph ph-warning empty-icon"></i>
     <h3>Sin adeudos recientes</h3>
     <p>No hay actividad reciente en adeudos.</p>
   </section>
@@ -735,11 +434,16 @@
 <script>
 const initialOpsSnapshot = {{ ops_snapshot | tojson }};
 
+const estadoTexto = {
+  OPEN: "Abierto", READY: "Listo", REQUESTED: "En revisión", QUOTED: "Cotizado",
+  IN_PROGRESS: "En proceso", READY_FOR_PICKUP: "Listo para recoger",
+};
+
 function renderOpsList(containerId, items, renderer) {
   const container = document.getElementById(containerId);
   if (!container) return;
   if (!items || !items.length) {
-    container.innerHTML = '<div class="ops-item" style="opacity:.7;">Sin elementos</div>';
+    container.innerHTML = '<div class="ops-item text-dim">Sin elementos</div>';
     return;
   }
   container.innerHTML = items.slice(0, 5).map(renderer).join("");
@@ -812,7 +516,7 @@ function renderOpsSnapshot(snapshot) {
     <div class="ops-item"><a href="${item.link}"><strong>#${item.id}</strong> · ${item.user}<br><span>${item.room} · ${item.date} ${item.time}</span></a></div>
   `);
   renderOpsList("opsActiveTicketsList", snapshot.active_material_requests, (item) => `
-    <div class="ops-item"><a href="${item.link}"><strong>Solicitud #${item.id}</strong> · ${item.user}<br><span>${item.status} · ${item.request_date}</span></a></div>
+    <div class="ops-item"><a href="${item.link}"><strong>Solicitud #${item.id}</strong> · ${item.user}<br><span>${estadoTexto[item.status] || item.status} · ${item.request_date}</span></a></div>
   `);
   renderOpsList("opsReadyItemsList", snapshot.ready_material_requests, (item) => `
     <div class="ops-item"><a href="${item.link}"><strong>Solicitud #${item.ticket_id}</strong> · ${item.material}<br><span>${item.user}</span></a></div>
@@ -821,7 +525,7 @@ function renderOpsSnapshot(snapshot) {
     <div class="ops-item"><a href="${item.link}"><strong>Adeudo #${item.id}</strong> · ${item.user}<br><span>${item.material}</span></a></div>
   `);
   renderOpsList("opsPrint3DList", snapshot.pending_print3d_recent, (item) => `
-    <div class="ops-item"><a href="${item.link}"><strong>3D #${item.id}</strong> · ${item.title}<br><span>${item.status}</span></a></div>
+    <div class="ops-item"><a href="${item.link}"><strong>3D #${item.id}</strong> · ${item.title}<br><span>${estadoTexto[item.status] || item.status}</span></a></div>
   `);
   renderOpsList("opsActivityList", snapshot.recent_activity, (item) => `
     <div class="ops-item"><a href="${item.link}"><strong>${item.title}</strong><br><span>${item.message}</span></a></div>

@@ -1,0 +1,12 @@
+{# Etiqueta de estado única para toda la app: {{ estado(codigo) }} #}
+{% macro estado(codigo, texto=None, id=None) -%}
+{%- set c = (codigo or '')|string|trim|upper -%}
+{%- if c in ['PENDING', 'REQUESTED', 'CLOSURE_REQUESTED', 'REPORTED'] -%}{%- set mod = 'pendiente' -%}
+{%- elif c in ['APPROVED', 'PAID', 'CLOSED', 'DELIVERED', 'RETURNED', 'COMPLETED', 'READY_FOR_PICKUP'] -%}{%- set mod = 'aprobado' -%}
+{%- elif c in ['REJECTED', 'CLOSED_WITH_DEBT'] -%}{%- set mod = 'rechazado' -%}
+{%- elif c == 'EXPIRED' -%}{%- set mod = 'vencido' -%}
+{%- elif c in ['CANCELLED', 'CANCELED'] -%}{%- set mod = 'cancelado' -%}
+{%- else -%}{%- set mod = 'activo' -%}
+{%- endif -%}
+<span class="estado estado--{{ mod }}"{% if id %} id="{{ id }}"{% endif %}>{{ texto if texto else ('Vencido' if c == 'EXPIRED' else c|status_label) }}</span>
+{%- endmacro %}

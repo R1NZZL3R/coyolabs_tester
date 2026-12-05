@@ -12,11 +12,10 @@
 </header>
 
 <section class="toolbar-card">
-  <div class="toolbar" style="grid-template-columns:1fr;">
-    <div class="toolbar-group" style="margin:0;">
+  <div class="toolbar">
+    <div class="toolbar-group">
       <label for="quickSearchInput">Buscar</label>
       <div class="search-box">
-        <i class="ph ph-magnifying-glass search-icon"></i>
         <input
           id="quickSearchInput"
           type="text"
@@ -29,9 +28,9 @@
   </div>
 </section>
 
-<section class="table-card" style="margin-top:14px;">
-  <h2 style="margin-bottom:10px;">Inventario</h2>
-  <div class="mini-list" data-search-block>
+<section class="table-card">
+  <h2>Inventario</h2>
+  <div class="lista" data-search-block>
     {% for item in inventory_items %}
       {% set search_blob = [
         item.name or '',
@@ -42,45 +41,45 @@
         item.status or '',
         (item.career.name if item.career else ''),
       ] | join(' ') %}
-      <article class="mini-item" data-search-item data-search-text="{{ search_blob|lower }}">
-        <div class="mini-top">
+      <article class="lista__item" data-search-item data-search-text="{{ search_blob|lower }}">
+        <div class="fila-entre">
           <strong>{{ item.name }}</strong>
-          <span class="status-chip">{{ item.status or "Sin estado" }}</span>
+          <span class="estado">{{ item.status or "Sin estado" }}</span>
         </div>
         <div class="mini-meta">
           <span>Código: {{ item.code or "—" }}</span>
           <span>Ubicación: {{ item.location or "—" }}</span>
           <span>Carrera: {{ item.career.name if item.career else "—" }}</span>
         </div>
-        <a class="btn btn-ghost" style="margin-top:8px;" href="{{ url_for('inventory.material_detail', material_id=item.id) }}">Ver material</a>
+        <a class="btn btn-secundario btn-sm" href="{{ url_for('inventory.material_detail', material_id=item.id) }}">Ver material</a>
       </article>
     {% endfor %}
   </div>
   <p class="empty-state" data-empty-state style="display:none; margin-top:10px;">Sin coincidencias en Inventario.</p>
 </section>
 
-<section class="table-card" style="margin-top:14px;">
-  <h2 style="margin-bottom:10px;">Reportes</h2>
-  <div class="mini-list" data-search-block>
+<section class="table-card">
+  <h2>Reportes</h2>
+  <div class="lista" data-search-block>
     {% for report in report_items %}
       {% set search_blob = [report.title, report.description, report.tags] | join(' ') %}
-      <article class="mini-item" data-search-item data-search-text="{{ search_blob|lower }}">
-        <div class="mini-top">
+      <article class="lista__item" data-search-item data-search-text="{{ search_blob|lower }}">
+        <div class="fila-entre">
           <strong>{{ report.title }}</strong>
         </div>
         <div class="mini-meta">
           <span>{{ report.description }}</span>
         </div>
-        <a class="btn btn-ghost" style="margin-top:8px;" href="{{ report.link }}">Abrir reporte</a>
+        <a class="btn btn-secundario btn-sm" href="{{ report.link }}">Abrir reporte</a>
       </article>
     {% endfor %}
   </div>
   <p class="empty-state" data-empty-state style="display:none; margin-top:10px;">Sin coincidencias en Reportes.</p>
 </section>
 
-<section class="table-card" style="margin-top:14px;">
-  <h2 style="margin-bottom:10px;">Software</h2>
-  <div class="mini-list" data-search-block>
+<section class="table-card">
+  <h2>Software</h2>
+  <div class="lista" data-search-block>
     {% for item in software_items %}
       {% set search_blob = [
         item.name or '',
@@ -91,10 +90,10 @@
         ('actualización solicitada' if item.update_requested else 'sin seguimiento'),
         (item.lab.name if item.lab else ''),
       ] | join(' ') %}
-      <article class="mini-item" data-search-item data-search-text="{{ search_blob|lower }}">
-        <div class="mini-top">
+      <article class="lista__item" data-search-item data-search-text="{{ search_blob|lower }}">
+        <div class="fila-entre">
           <strong>{{ item.name }}</strong>
-          <span class="status-chip {% if item.update_requested %}status-warn{% endif %}">
+          <span class="estado {% if item.update_requested %}estado--pendiente{% endif %}">
             {% if item.update_requested %}Seguimiento solicitado{% else %}Sin seguimiento{% endif %}
           </span>
         </div>
@@ -103,7 +102,7 @@
           <span>Versión: {{ item.version or "—" }}</span>
           <span>Licencia: {{ item.license_type or "—" }}</span>
         </div>
-        <a class="btn btn-ghost" style="margin-top:8px;" href="{{ url_for('software.list_software', lab_id=item.lab_id) if item.lab_id else url_for('software.list_software') }}">Ver software</a>
+        <a class="btn btn-secundario btn-sm" href="{{ url_for('software.list_software', lab_id=item.lab_id) if item.lab_id else url_for('software.list_software') }}">Ver software</a>
       </article>
     {% endfor %}
   </div>
