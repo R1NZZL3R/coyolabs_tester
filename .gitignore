@@ -4,3 +4,16 @@ __pycache__/
 
 # Sensitive database dumps
 sqldump/*.sql
+
+# Entornos virtuales y cachés
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Registros y bases locales
+*.log
+*.db
+
+# Archivos que suben los usuarios (los ya versionados se conservan)
+app/static/uploads/
