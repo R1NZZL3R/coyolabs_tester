@@ -11,7 +11,7 @@ main{
 .legal-doc-topline{ display:none; }
 .legal-doc-meta-row{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; margin-bottom:24px; }
 .legal-doc-brand{ display:flex; align-items:center; gap:14px; }
-.legal-doc-system span{ color:var(--terracota); }
+.legal-doc-system span{ color:var(--marca); }
 .legal-doc-brand-text{ display:flex; flex-direction:column; }
 .legal-doc-system{ font-family:var(--serif); font-size:22px; font-weight:700; }
 .legal-doc-org,
@@ -20,11 +20,11 @@ main{
 .legal-doc-titleblock{ display:grid; gap:10px; }
 .legal-doc-subtitle{ color:var(--piedra); max-width:70ch; }
 .legal-doc-divider{ margin-top:16px; border-top:1px solid var(--filete); }
-.legal-doc-divider::after{ content:""; display:block; width:48px; height:3px; background:var(--terracota); margin-top:-1px; }
+.legal-doc-divider::after{ content:""; display:block; width:48px; height:3px; background:var(--marca); margin-top:-1px; }
 
 section{ counter-reset:apartado; display:grid; gap:16px; line-height:1.7; }
 section h2{ counter-increment:apartado; margin-top:20px; padding-bottom:8px; border-bottom:1px solid var(--filete); font-size:20px; }
-section h2::before{ content:counter(apartado) ". "; color:var(--terracota); }
+section h2::before{ content:counter(apartado) ". "; color:var(--marca); }
 section ul, section ol{ display:grid; gap:8px; }
 .last-update{ margin-top:12px; padding-top:12px; border-top:1px solid var(--filete); color:var(--piedra); font-size:13px; }
 

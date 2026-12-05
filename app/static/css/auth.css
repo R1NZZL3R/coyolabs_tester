@@ -8,14 +8,14 @@
   background:var(--noche); color:var(--arena);
 }
 .auth-logo{ font-family:var(--serif); font-size:clamp(40px, 5vw, 64px); font-weight:700; line-height:1.1; }
-.auth-logo span{ color:var(--terracota); }
+.auth-logo span{ color:var(--ocre); }
 .auth-lema{ font-family:var(--serif); font-style:italic; font-size:20px; max-width:24ch; }
 .auth-sello{ position:absolute; left:48px; bottom:32px; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
 
 .auth-contenido{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; padding:48px 24px; min-width:0; }
 .card{ width:min(420px, 100%); }
 .title{ font-size:34px; }
-.title::after{ content:""; display:block; width:48px; height:3px; margin-top:10px; background:var(--terracota); }
+.title::after{ content:""; display:block; width:48px; height:3px; margin-top:10px; background:var(--marca); }
 .subtitle{ color:var(--piedra); margin:10px 0 20px; }
 
 .auth-tabs{ display:flex; gap:24px; border-bottom:1px solid var(--filete); margin-bottom:20px; }
@@ -24,7 +24,7 @@
   background:none; border:0; border-bottom:2px solid transparent;
   color:var(--piedra); font-size:14px; font-weight:600; cursor:pointer;
 }
-.auth-tab[aria-pressed="true"]{ color:var(--noche); border-bottom-color:var(--terracota); }
+.auth-tab[aria-pressed="true"]{ color:var(--noche); border-bottom-color:var(--marca); }
 
 .form{ display:flex; flex-direction:column; gap:14px; }
 body.mode-login .form-register{ display:none; }
@@ -43,11 +43,11 @@ body.mode-register .form-login{ display:none; }
   background:none; border:0; color:var(--piedra); cursor:pointer;
 }
 .toggle-pass svg{ width:18px; height:18px; fill:currentColor; }
-.toggle-pass.is-on{ color:var(--terracota); }
+.toggle-pass.is-on{ color:var(--marca); }
 
 .switch{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; font-size:14px; }
 .switch--fin{ justify-content:flex-end; }
-.link{ background:none; border:0; color:var(--terracota); cursor:pointer; }
+.link{ background:none; border:0; color:var(--marca); cursor:pointer; }
 .link:hover{ text-decoration:underline; }
 .note{ color:var(--piedra); font-size:13px; }
 .consent-check{ display:flex; gap:10px; align-items:flex-start; font-size:13px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--noche); }
