@@ -1,0 +1,5 @@
+<nav class="pestanas" aria-label="Reservas por estado">
+  {% for endpoint, texto in [('reservations.admin_queue', 'Pendientes'), ('reservations.admin_approved', 'En curso'), ('reservations.admin_approved_history', 'Historial')] %}
+  <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ texto }}</a>
+  {% endfor %}
+</nav>

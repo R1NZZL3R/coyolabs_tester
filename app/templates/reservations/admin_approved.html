@@ -10,14 +10,10 @@
   </div>
 </header>
 
+{% include "components/pestanas_reservas.html" %}
+
 <section class="toolbar-card">
   <div class="toolbar-actions">
-    <a class="btn btn-secundario" href="{{ url_for('reservations.admin_queue') }}">
-      Ver reservas pendientes
-    </a>
-    <a class="btn btn-secundario" href="{{ url_for('reservations.admin_approved_history') }}">
-      Ver historial
-    </a>
     <a class="btn btn-secundario" href="{{ url_for('inventory_requests.admin_daily_requests') }}">
       Solicitudes de material
     </a>

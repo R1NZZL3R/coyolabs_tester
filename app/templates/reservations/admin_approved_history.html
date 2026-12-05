@@ -11,6 +11,8 @@
   </div>
 </header>
 
+{% include "components/pestanas_reservas.html" %}
+
 <section class="toolbar-card">
   <form method="get" class="toolbar">
     <div class="toolbar-group">
@@ -32,16 +34,6 @@
   </form>
 </section>
 
-<section class="toolbar-card">
-  <div class="toolbar-actions">
-    <a class="btn btn-secundario" href="{{ url_for('reservations.admin_approved') }}">
-      Volver a reservas en curso de hoy
-    </a>
-    <a class="btn btn-secundario" href="{{ url_for('reservations.admin_queue') }}">
-      Ver pendientes
-    </a>
-  </div>
-</section>
 
 <div id="reservations-admin-approved-history-container">
 {% if reservations|length == 0 %}
