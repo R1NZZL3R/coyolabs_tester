@@ -686,15 +686,15 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--fondo); col
 .users-admin-quick-actions{ display:flex; flex-wrap:wrap; gap:4px; min-width:180px; }
 [data-autocompletar]{ position:relative; }
 .autocomplete-list{ position:absolute; top:100%; left:0; right:0; z-index:30; max-height:240px; overflow:auto; background:var(--superficie); }
-.autocomplete-list:not(:empty){ border:1px solid var(--texto); }
+.autocomplete-list:not(:empty){ border:1px solid var(--borde-campo); border-radius:var(--radio-campo); box-shadow:var(--sombra-modal); }
 .autocomplete-item{ display:block; width:100%; padding:8px 12px; background:none; border:0; border-bottom:1px solid var(--linea); text-align:left; cursor:pointer; }
 .autocomplete-item:hover{ background:var(--relleno); }
 .autocomplete-item strong, .autocomplete-item-title{ display:block; font-weight:600; }
 .autocomplete-item-meta{ color:var(--texto-2); font-size:13px; }
 .autocomplete-empty{ padding:10px 12px; color:var(--texto-2); }
 
-.profile-layout{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0 32px; }
-.profile-panel{ min-width:0; }
+.profile-layout{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:24px; align-items:start; margin-bottom:24px; }
+.profile-panel{ min-width:0; padding:20px; background:var(--superficie); border:1px solid var(--linea); border-radius:var(--radio-tarjeta); box-shadow:var(--sombra); }
 .profile-panel-subtitle{ margin-bottom:12px; color:var(--texto-2); }
 .profile-section-title{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
 .profile-kv-item{ display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--linea); }
@@ -705,6 +705,7 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--fondo); col
 
 .pagina-completar{ padding:32px 16px; }
 .completar{ max-width:720px; margin:0 auto; }
+.completar > .topbar h1{ color:var(--bosque); }
 .panel-titulo{ margin-bottom:6px; }
 .completar .seccion .aviso{ margin-top:12px; }
 .completar form{ margin-top:20px; }
