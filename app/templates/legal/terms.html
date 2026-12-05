@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Términos y condiciones | CoyoLabs</title>
+  {% include "components/brand_head.html" %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&display=swap">
@@ -210,6 +211,8 @@
       <a href="{{ url_for('legal.privacy_notice') }}" class="btn btn-secundario">
         Ver aviso de privacidad
       </a>
+
+      {% include "components/powered_by.html" %}
     </footer>
 
   </main>

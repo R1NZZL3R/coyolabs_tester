@@ -402,6 +402,21 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--arena-2); c
   font-family:var(--serif); font-style:italic; font-size:12px;
 }
 .pie__legal{ margin-top:4px; }
+.pie__sello{ margin-top:10px; }
+
+/* Sello ApeByte: usa los colores de su logo, no los de la paleta. */
+.sello-apebyte{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 14px 6px 8px;
+  background:#FFFFFF; border:1px solid var(--filete); border-radius:999px;
+  font-family:"Plus Jakarta Sans", var(--sans); font-style:normal;
+  letter-spacing:normal; text-transform:none; line-height:1; white-space:nowrap;
+}
+.sello-apebyte img{ width:36px; height:36px; flex:none; }
+.sello-apebyte__texto{ font-size:12px; font-weight:500; color:#5B6B60; }
+.sello-apebyte__ape, .sello-apebyte__byte{ font-size:17px; font-weight:800; }
+.sello-apebyte__ape{ color:#051025; }
+.sello-apebyte__byte{ color:#0560F8; }
 
 /* ---------- Centro de notificaciones y avisos flash ---------- */
 .notification-center{ display:none; position:absolute; top:calc(100% + 8px); right:0; z-index:120; width:min(420px, calc(100vw - 32px)); }

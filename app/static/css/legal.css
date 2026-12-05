@@ -34,7 +34,8 @@ section ul, section ol{ display:grid; gap:8px; }
 main table{ width:100%; border-collapse:collapse; }
 main th, main td{ padding:10px 12px; border-bottom:1px solid var(--filete); text-align:left; }
 
-main footer{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; padding-top:20px; border-top:3px double var(--filete-fuerte); }
+main footer .sello-apebyte{ margin-left:auto; }
+main footer{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:32px; padding-top:20px; border-top:3px double var(--filete-fuerte); }
 
 @media (max-width: 860px){
   main{ width:calc(100% - 20px); margin:16px auto; padding:24px 16px; }
