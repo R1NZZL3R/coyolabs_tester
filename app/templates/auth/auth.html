@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
 </head>
@@ -17,15 +18,23 @@
   <div class="auth-layout">
     <aside class="auth-panel">
       <p class="auth-logo">C<span>o</span>yoLabs</p>
-      <p class="auth-lema">Los laboratorios de la UTPN, en orden.</p>
-      <p class="auth-sello">{% include "components/powered_by.html" %}</p>
+      <div>
+        <p class="auth-lema">Tu laboratorio <em>te espera.</em></p>
+        <p class="auth-intro">Reserva salones, sigue tus solicitudes y mantén tus pendientes al día en la UTPN.</p>
+        <div class="auth-fichas">
+          <div class="auth-ficha"><i class="ph ph-calendar-blank" aria-hidden="true"></i><b>Reserva</b><small>Aparta tu salón</small></div>
+          <div class="auth-ficha"><i class="ph ph-check-circle" aria-hidden="true"></i><b>Sigue</b><small>Estado al momento</small></div>
+          <div class="auth-ficha"><i class="ph ph-bell" aria-hidden="true"></i><b>Recibe</b><small>Avisos importantes</small></div>
+        </div>
+      </div>
+      <div class="auth-sello"><span>Universidad Tecnológica Paso del Norte</span>{% include "components/powered_by.html" %}</div>
     </aside>
 
     <div class="auth-contenido">
     <main class="card" role="main">
 
-      <h1 class="title" id="title">Iniciar sesión</h1>
-      <p class="subtitle" id="subtitle">Acceso institucional</p>
+      <h1 class="title" id="title">¡Hola de nuevo!</h1>
+      <p class="subtitle" id="subtitle">Entra con tu correo institucional.</p>
 
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
@@ -108,11 +117,13 @@
             <button type="button" class="link" id="toRegister">Registrarme</button>
           </div>
 
-          <p class="note">Nota: Si tu cuenta no está verificada, no podrás iniciar sesión.</p>
+          <div class="auth-aviso">
+            <p>Nota: Si tu cuenta no está verificada, no podrás iniciar sesión.</p>
 
-          <p class="note">
+          <p>
             Si tu registro expiró por no verificar el correo a tiempo, debes registrarte nuevamente.
           </p>
+          </div>
         </form>
 
         <form
@@ -224,13 +235,12 @@
   <p class="note">Después de registrarte, revisa tu correo institucional para verificar tu cuenta.</p>
 </form>
       </div>
-    </main>
-
-    <footer class="auth-footer">
+      <footer class="auth-footer">
       <a href="{{ url_for('legal.privacy_notice') }}">Aviso de privacidad</a>
       <span>•</span>
       <a href="{{ url_for('legal.terms_and_conditions') }}">Términos y condiciones</a>
     </footer>
+    </main>
     </div>
   </div>
 

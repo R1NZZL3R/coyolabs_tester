@@ -34,8 +34,8 @@
     } else {
       body.classList.remove("mode-register");
       body.classList.add("mode-login");
-      title.textContent = "Iniciar sesión";
-      subtitle.textContent = "CoyoLabs Universidad — Acceso institucional";
+      title.textContent = "¡Hola de nuevo!";
+      subtitle.textContent = "Entra con tu correo institucional.";
     }
     tabs.forEach((tab) => {
       tab.setAttribute("aria-pressed", String(tab.dataset.mode === (mode === "register" ? "register" : "login")));
