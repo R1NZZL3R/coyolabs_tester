@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aviso de privacidad | CoyoLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/legal.css') }}">
 </head>
@@ -247,12 +250,12 @@
 
     <footer>
       {% if current_user.is_authenticated %}
-        <a href="{{ url_for('root_home') }}" class="btn btn-gold">Volver al inicio</a>
+        <a href="{{ url_for('root_home') }}" class="btn btn-primario">Volver al inicio</a>
       {% else %}
-        <a href="{{ url_for('auth.auth_page') }}" class="btn btn-gold">Volver al acceso</a>
+        <a href="{{ url_for('auth.auth_page') }}" class="btn btn-primario">Volver a iniciar sesión</a>
       {% endif %}
 
-      <a href="{{ url_for('legal.terms_and_conditions') }}" class="btn btn-ghost">
+      <a href="{{ url_for('legal.terms_and_conditions') }}" class="btn btn-secundario">
         Ver términos y condiciones
       </a>
     </footer>

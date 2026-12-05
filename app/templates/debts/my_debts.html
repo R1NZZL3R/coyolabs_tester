@@ -2,6 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Mis adeudos", url_for('debts.my_debts'))] %}
 {% block title %}Mis adeudos{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
 <header class="topbar">
   <div class="topbar-left">
@@ -13,11 +14,11 @@
 
   {% if current_user.is_authenticated and is_staff_role(current_user.role) %}
     <div class="topbar-actions">
-    <a href="{{ url_for('debts.admin_list') }}" class="btn btn-ghost">
+    <a href="{{ url_for('debts.admin_list') }}" class="btn btn-secundario">
       <i class="ph ph-list-bullets"></i>
       <span>Administrar adeudos</span>
     </a>
-    <a href="{{ url_for('debts.admin_create') }}" class="btn btn-gold">
+    <a href="{{ url_for('debts.admin_create') }}" class="btn btn-primario">
       <i class="ph ph-plus-circle"></i>
       <span>Crear adeudo</span>
     </a>
@@ -28,14 +29,13 @@
 <div id="debts-my-list-container">
   {% if debts|length == 0 %}
     <section class="empty-state">
-      <i class="ph ph-check-circle empty-icon"></i>
       <h3>Sin adeudos</h3>
       <p>No tienes adeudos registrados.</p>
     </section>
   {% else %}
     <section class="table-card">
-      <div class="table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-        <table class="inventory-table table-mobile-cards" style="min-width: 900px;">
+      <div class="table-wrap">
+        <table class="tabla">
           <thead>
             <tr>
               <th>Estado</th>
@@ -47,20 +47,18 @@
           <tbody>
             {% for d in debts %}
               <tr>
-                <td data-label="Estado">
-                  <span class="status-badge {% if d.status == 'PENDING' %}status-bad{% else %}status-ok{% endif %}">
-                    {{ d.status|status_label }}
-                  </span>
+                <td>
+                  {{ estado(d.status) }}
                 </td>
-                <td data-label="Material">
+                <td>
                   {% if d.material %}
                     {{ d.material.name | smart_title }} (ID {{ d.material.id }})
                   {% else %}
                     -
                   {% endif %}
                 </td>
-                <td data-label="Razón">{{ d.reason or 'Sin comentario' }}</td>
-                <td data-label="Creado">{{ d.created_at.strftime('%Y-%m-%d') if d.created_at else '-' }}</td>
+                <td>{{ d.reason or 'Sin comentario' }}</td>
+                <td>{{ d.created_at.strftime('%Y-%m-%d') if d.created_at else '-' }}</td>
               </tr>
             {% endfor %}
           </tbody>

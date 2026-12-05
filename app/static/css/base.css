@@ -660,3 +660,42 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--arena-2); c
   .profile-kv-item{ flex-direction:column; gap:2px; }
   .profile-kv-item span{ text-align:left; }
 }
+
+/* ---------- Adeudos ---------- */
+.material-search, .student-search{ position:relative; }
+.form-layout{ display:grid; gap:16px; }
+.cart-container{ display:flex; flex-direction:column; margin-top:8px; }
+.cart-empty{ padding:14px; border:1px dashed var(--borde-campo); color:var(--piedra); }
+.cart-item{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--filete); }
+.cart-item-left{ display:flex; flex-direction:column; min-width:0; }
+.cart-item-name{ font-weight:600; overflow-wrap:anywhere; }
+.cart-item-meta{ font-size:13px; color:var(--piedra); }
+.cart-controls{ display:flex; align-items:center; gap:8px; }
+.qty-btn{ min-width:36px; }
+.qty-value{ min-width:24px; text-align:center; font-weight:600; font-variant-numeric:tabular-nums; }
+.cart-summary{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:12px 0; border-top:1px solid var(--noche); }
+.stat-card strong.indicador__cifra--texto{ font-size:19px; line-height:1.3; }
+
+/* ---------- Notificaciones ---------- */
+.notifications-container{ max-width:760px; }
+.notifications-list{ border-top:1px solid var(--noche); }
+.notification-card{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 12px; border-bottom:1px solid var(--filete); border-left:4px solid transparent; }
+.notification-card.is-unread{ background:var(--papel); border-left-color:var(--terracota); }
+.notification-content{ flex:1; min-width:0; overflow-wrap:anywhere; }
+.notification-header{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px; }
+.notification-title{ font-size:17px; }
+.notification-date{ margin-top:4px; font-size:13px; color:var(--piedra); }
+.notification-action{ flex-shrink:0; }
+
+/* ---------- Reportes ---------- */
+.reports-page .lista__item{ align-items:center; }
+.tabla.tabla--compacta{ min-width:0; }
+.report-columns-card{ margin-top:16px; }
+.report-columns-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:8px; margin-top:12px; }
+.report-view-page .toolbar-actions{ margin-top:16px; }
+.report-table-wrap{ max-height:72vh; overflow:auto; }
+.report-table th{ position:sticky; top:0; background:var(--papel); white-space:nowrap; }
+.report-table td{ vertical-align:top; overflow-wrap:anywhere; }
+.report-table{ min-width:900px; }
+.form-control.input-corto{ width:100px; }
+.form-control.input-medio{ width:100%; max-width:340px; }

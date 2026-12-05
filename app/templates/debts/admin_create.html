@@ -3,210 +3,6 @@
 {% block title %}Crear adeudo{% endblock %}
 
 {% block content %}
-<style>
-.debt-create-shell .topbar h1{
-  font-size: clamp(1.55rem, 2.2vw, 2rem);
-}
-.debt-create-shell .page-subtitle{
-  color: #526357;
-  max-width: 70ch;
-}
-
-.debt-create-shell .table-card{
-  border: 1px solid rgba(33, 76, 54, .16);
-  box-shadow: 0 14px 28px rgba(17, 38, 27, .07);
-}
-
-.material-search {
-  position: relative;
-  margin-bottom: 12px;
-}
-
-.student-search {
-  position: relative;
-}
-
-#debtMaterialSearch {
-  min-height: 54px;
-}
-
-.autocomplete-list {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  width: 100%;
-  background: #fff;
-  border-radius: 10px;
-  max-height: 220px;
-  overflow: auto;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-  z-index: 20;
-  border: 1px solid rgba(0,0,0,0.08);
-  padding: 6px;
-}
-
-.autocomplete-item {
-  width: 100%;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  padding: 11px 12px;
-  cursor: pointer;
-  transition: background .15s ease;
-  display: grid;
-  gap: 2px;
-  border-radius: 8px;
-}
-
-.autocomplete-item + .autocomplete-item {
-  margin-top: 4px;
-}
-
-.autocomplete-item-title {
-  font-weight: 650;
-  color: #1f2e25;
-  line-height: 1.25;
-}
-
-.autocomplete-item-meta {
-  font-size: 12px;
-  color: var(--text-dim, #728078);
-}
-
-.autocomplete-item:hover {
-  background: #f1ede4;
-}
-
-.autocomplete-empty {
-  padding: 10px 12px;
-  color: var(--text-dim, #728078);
-  font-size: 13px;
-}
-
-.cart-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cart-empty {
-  padding: 14px;
-  border: 1px dashed rgba(0,0,0,0.12);
-  border-radius: 10px;
-  color: var(--text-dim, #728078);
-  background: rgba(255,255,255,0.65);
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #f7f4ec;
-  border: 1px solid rgba(0,0,0,0.05);
-}
-
-.cart-item-left {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.cart-item-name {
-  font-weight: 700;
-  color: var(--text);
-  word-break: break-word;
-}
-
-.cart-item-meta {
-  font-size: 12px;
-  color: var(--text-dim, #728078);
-}
-
-.cart-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.qty-btn {
-  width: 32px;
-  min-height: 32px;
-  height: 32px;
-  border-radius: 10px;
-  padding: 0;
-  cursor: pointer;
-  font-weight: 800;
-}
-
-.qty-value {
-  min-width: 24px;
-  text-align: center;
-  font-weight: 700;
-}
-
-.cart-summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(255,255,255,0.72);
-  border: 1px solid rgba(0,0,0,0.05);
-}
-
-.form-layout {
-  display:grid;
-  gap:14px;
-}
-
-.readonly-field-clean {
-  background: #f1f3f5 !important;
-  border: 1px solid rgba(31, 46, 37, 0.14) !important;
-  color: #1f2e25 !important;
-  cursor: default;
-}
-
-.readonly-field-clean:focus {
-  outline: none !important;
-  box-shadow: none !important;
-  border: 1px solid rgba(31, 46, 37, 0.14) !important;
-}
-
-.readonly-wrapper-clean {
-  background: #f1f3f5 !important;
-  border: 1px solid rgba(31, 46, 37, 0.14) !important;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  box-shadow: none !important;
-}
-
-.readonly-wrapper-clean .search-icon {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-.readonly-wrapper-clean .readonly-field-clean {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  width: 100%;
-}
-
-.readonly-wrapper-clean .readonly-field-clean:focus {
-  outline: none !important;
-  box-shadow: none !important;
-  border: 0 !important;
-}
-</style>
 
 <div class="debt-create-shell">
   <header class="topbar">
@@ -223,7 +19,6 @@
         <label for="studentSearch">Alumno (matrícula o nombre)</label>
         <div class="student-search">
           <div class="search-box">
-            <i class="ph ph-user search-icon"></i>
             <input type="text" id="studentSearch" placeholder="Buscar por matrícula o nombre" autocomplete="off" required>
             <input type="hidden" id="debtUserId" name="user_id">
             <input type="hidden" id="debtUserEmail" name="email">
@@ -234,17 +29,15 @@
 
       <div class="toolbar-group">
         <label for="studentCareer">Carrera</label>
-        <div class="search-box readonly-wrapper-clean">
-          <i class="ph ph-graduation-cap search-icon"></i>
-          <input type="text" id="studentCareer" class="readonly-field-clean" placeholder="Se autocompleta al seleccionar alumno" readonly>
+        <div class="search-box">
+          <input type="text" id="studentCareer" placeholder="Se autocompleta al seleccionar alumno" readonly>
         </div>
       </div>
 
       <div class="toolbar-group">
         <label for="studentMatricula">Matrícula</label>
-        <div class="search-box readonly-wrapper-clean">
-          <i class="ph ph-identification-card search-icon"></i>
-          <input type="text" id="studentMatricula" class="readonly-field-clean" placeholder="Se autocompleta al seleccionar alumno" readonly>
+        <div class="search-box">
+          <input type="text" id="studentMatricula" placeholder="Se autocompleta al seleccionar alumno" readonly>
         </div>
       </div>
 
@@ -257,7 +50,6 @@
         <label>Materiales adeudados</label>
         <div class="material-search">
           <div class="search-box">
-            <i class="ph ph-magnifying-glass search-icon"></i>
             <input type="text" id="debtMaterialSearch" placeholder="Buscar material por nombre o ID">
           </div>
           <div id="debtAutocompleteList" class="autocomplete-list"></div>
@@ -273,9 +65,9 @@
         </div>
       </div>
 
-      <div class="toolbar-actions" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
-        <a href="{{ url_for('debts.admin_list') }}" class="btn btn-ghost"><i class="ph ph-arrow-left"></i><span>Volver</span></a>
-        <button type="submit" class="btn btn-gold"><i class="ph ph-plus-circle"></i><span>Crear adeudo</span></button>
+      <div class="fila-entre">
+        <a href="{{ url_for('debts.admin_list') }}" class="btn btn-secundario"><i class="ph ph-arrow-left"></i><span>Volver</span></a>
+        <button type="submit" class="btn btn-primario"><i class="ph ph-plus-circle"></i><span>Crear adeudo</span></button>
       </div>
 
       <div id="debtHiddenInputs"></div>
@@ -390,10 +182,10 @@
             <span class="cart-item-meta">Material ID ${entry.id}</span>
           </div>
           <div class="cart-controls">
-            <button type="button" class="btn btn-ghost qty-btn" data-action="minus">-</button>
+            <button type="button" class="btn btn-secundario qty-btn" data-action="minus">-</button>
             <span class="qty-value">${entry.qty}</span>
-            <button type="button" class="btn btn-ghost qty-btn" data-action="plus">+</button>
-            <button type="button" class="btn btn-ghost" data-action="remove">Quitar</button>
+            <button type="button" class="btn btn-secundario qty-btn" data-action="plus">+</button>
+            <button type="button" class="btn btn-secundario" data-action="remove">Quitar</button>
           </div>
         </article>
       `);

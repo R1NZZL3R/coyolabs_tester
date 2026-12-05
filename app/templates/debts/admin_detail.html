@@ -2,6 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Adeudos", url_for('debts.admin_list')), ("Detalle", url_for('debts.admin_detail', debt_id=debt.id))] %}
 {% block title %}Detalle de adeudo{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
 <header class="topbar">
   <div class="topbar-left">
@@ -10,31 +11,31 @@
     <p class="page-subtitle">Flujo administrativo por material, compatible con adeudos singulares previos.</p>
   </div>
   <div class="topbar-actions">
-    <a href="{{ url_for('debts.admin_list') }}" class="btn btn-ghost">Volver a listado</a>
+    <a href="{{ url_for('debts.admin_list') }}" class="btn btn-secundario">Volver a listado</a>
   </div>
 </header>
 
 <section class="stats-row">
   <article class="stat-card">
     <span class="stat-label">Caso</span>
-    <strong>{{ case_visible_id }}</strong>
+    <strong class="indicador__cifra--texto">{{ case_visible_id }}</strong>
   </article>
   <article class="stat-card">
     <span class="stat-label">Usuario</span>
-    <strong>{{ debt.user.email if debt.user else '-' }}</strong>
+    <strong class="indicador__cifra--texto">{{ debt.user.email if debt.user else '-' }}</strong>
   </article>
   <article class="stat-card">
     <span class="stat-label">Carrera</span>
-    <strong>{{ user_career_name or '-' }}</strong>
+    <strong class="indicador__cifra--texto">{{ user_career_name or '-' }}</strong>
   </article>
   <article class="stat-card">
     <span class="stat-label">Flujo</span>
-    <strong><span class="status-badge status-neutral">{{ case_flow }}</span></strong>
+    <strong><span class="etiqueta">{{ case_flow }}</span></strong>
   </article>
   <article class="stat-card">
     <span class="stat-label">Estado global</span>
     <strong>
-      <span class="status-badge {% if case_status == 'PENDING' %}status-bad{% else %}status-ok{% endif %}">{{ case_status|status_label }}</span>
+      {{ estado(case_status) }}
     </strong>
   </article>
   <article class="stat-card">
@@ -52,30 +53,28 @@
   {% if case_flow == 'Conjunto' %}
   <article class="stat-card">
     <span class="stat-label">Progreso por items</span>
-    <strong>{{ paid_items }} / {{ total_items }} pagados ({{ progress_pct }}%)</strong>
+    <strong class="indicador__cifra--texto">{{ paid_items }} / {{ total_items }} pagados ({{ progress_pct }}%)</strong>
   </article>
   {% endif %}
 </section>
 
-<section class="toolbar-card" style="margin-top:16px;">
+<section class="toolbar-card">
   <div><strong>Razón general:</strong> {{ debt.reason or '-' }}</div>
-  <div style="margin-top:6px;">
-    <span class="status-badge status-neutral">
-      El caso permanece pendiente mientras exista al menos un material con saldo pendiente.
-    </span>
+  <div>
+    <span class="field-hint">El caso permanece pendiente mientras exista al menos un material con saldo pendiente.</span>
   </div>
 </section>
 
-<section class="table-card" style="margin-top:16px;">
-  <h3 style="margin:0 0 12px 0;">Items/materiales del caso</h3>
-  <div class="table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-    <table class="inventory-table table-mobile-cards" style="min-width: 940px;">
+<section class="table-card">
+  <h2>Items/materiales del caso</h2>
+  <div class="table-wrap">
+    <table class="tabla">
       <thead>
         <tr>
           <th>Adeudo</th>
           <th>Material</th>
-          <th>Cant. original</th>
-          <th>Cant. pendiente</th>
+          <th class="num">Cant. original</th>
+          <th class="num">Cant. pendiente</th>
           <th>Estado</th>
           <th>Razón</th>
           <th>Abono parcial</th>
@@ -84,19 +83,19 @@
       <tbody>
       {% for item in case_debts %}
         <tr>
-          <td data-label="Adeudo">#{{ item.id }}</td>
-          <td data-label="Material">{{ item.material.name if item.material else '-' }}</td>
-          <td data-label="Cant. original">{{ ((item.original_amount if item.original_amount is not none else item.amount) or 0)|int }}</td>
-          <td data-label="Cant. pendiente">{{ ((item.remaining_amount if item.remaining_amount is not none else item.amount) or 0)|int }}</td>
-          <td data-label="Estado">
-            <span class="status-badge {% if item.status == 'PENDING' %}status-warn{% else %}status-ok{% endif %}">{{ item.status|status_label }}</span>
+          <td>#{{ item.id }}</td>
+          <td>{{ item.material.name if item.material else '-' }}</td>
+          <td class="num">{{ ((item.original_amount if item.original_amount is not none else item.amount) or 0)|int }}</td>
+          <td class="num">{{ ((item.remaining_amount if item.remaining_amount is not none else item.amount) or 0)|int }}</td>
+          <td>
+            {{ estado(item.status) }}
           </td>
-          <td data-label="Razón">{{ item.reason or '-' }}</td>
-          <td data-label="Abono parcial">
+          <td>{{ item.reason or '-' }}</td>
+          <td>
             {% if item.status == 'PENDING' %}
             <form method="post" action="{{ url_for('debts.admin_close', debt_id=item.id) }}">
               <input type="hidden" name="return_to" value="detail">
-              <div style="display:flex; gap:6px; align-items:center;">
+              <div class="form-en-linea">
                 <input
                   type="number"
                   name="payment_amount"
@@ -104,15 +103,14 @@
                   step="1"
                   max="{{ ((item.remaining_amount if item.remaining_amount is not none else item.amount) or 0)|int }}"
                   value="{{ ((item.remaining_amount if item.remaining_amount is not none else item.amount) or 0)|int }}"
-                  class="form-control"
-                  style="max-width:120px;"
+                  class="form-control input-corto"
                   required
                 >
-                <button type="submit" class="btn btn-gold">Registrar</button>
+                <button type="submit" class="btn btn-primario">Registrar</button>
               </div>
             </form>
             {% else %}
-            <span class="status-badge status-neutral">Saldado</span>
+            <span class="etiqueta">Saldado</span>
             {% endif %}
           </td>
         </tr>
