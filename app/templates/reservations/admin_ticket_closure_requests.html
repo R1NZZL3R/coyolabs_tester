@@ -2,6 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Reservas admin", url_for('reservations.admin_queue')), ("Cierres solicitados", url_for('reservations.admin_ticket_closure_requests'))] %}
 {% block title %}Solicitudes de cierre de ticket{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
 <header class="topbar">
   <div class="topbar-left">
@@ -13,21 +14,20 @@
 
 <section class="toolbar-card">
   <div class="toolbar-actions">
-    <a class="btn btn-ghost" href="{{ url_for('reservations.admin_approved') }}">Volver a reservas en curso</a>
+    <a class="btn btn-secundario" href="{{ url_for('reservations.admin_approved') }}">Volver a reservas en curso</a>
   </div>
 </section>
 
 <div id="reservations-admin-closure-requests-container">
 {% if tickets|length == 0 %}
   <section class="empty-state">
-    <i class="ph ph-check-circle empty-icon"></i>
     <h3>Sin solicitudes pendientes</h3>
     <p>No hay tickets con cierre solicitado en este momento.</p>
   </section>
 {% else %}
   <section class="table-card">
     <div class="table-wrap">
-      <table class="inventory-table" style="min-width:1300px;">
+      <table class="tabla">
       <thead>
         <tr>
           <th>Ticket</th>
@@ -48,10 +48,10 @@
           <td>{{ ticket.owner_user.email if ticket.owner_user else '-' }}</td>
           <td>{{ ticket.room or '-' }}</td>
           <td>{{ ticket.date or '-' }}</td>
-          <td><span class="status-badge status-warn">{{ ticket.status|status_label }}</span></td>
+          <td>{{ estado(ticket.status) }}</td>
           <td>
             {% if ticket.items %}
-              <ul style="padding-left:16px; margin:0;">
+              <ul>
                 {% for item in ticket.items[:3] %}
                   <li>{{ item.material.name if item.material else ('ID ' ~ item.material_id) }} ({{ item.quantity_requested }})</li>
                 {% endfor %}
@@ -64,7 +64,7 @@
             {% endif %}
           </td>
           <td>
-            <a class="btn btn-gold" href="{{ url_for('reservations.admin_ticket_detail', ticket_id=ticket.id) }}">
+            <a class="btn btn-primario btn-sm" href="{{ url_for('reservations.admin_ticket_detail', ticket_id=ticket.id) }}">
               Revisar y cerrar
             </a>
           </td>

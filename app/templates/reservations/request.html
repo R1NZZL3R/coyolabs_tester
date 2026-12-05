@@ -11,189 +11,14 @@
   </div>
   {% if current_user.role in ["ADMIN", "SUPERADMIN"] %}
   <div class="topbar-actions">
-    <a class="btn btn-gold" href="{{ url_for('reservations.admin_queue') }}">Administrar solicitudes</a>
+    <a class="btn btn-primario" href="{{ url_for('reservations.admin_queue') }}">Administrar solicitudes</a>
   </div>
   {% endif %}
 </header>
 
-<style>
-.datetime-helper {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.82rem;
-  color: var(--text-dim, #728078);
-}
-
-.calendar-toggle {
-  margin: 20px 0 24px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px solid rgba(55, 71, 79, 0.28);
-  background: linear-gradient(135deg, rgba(55, 71, 79, 0.12), rgba(96, 125, 139, 0.16));
-  color: #263238;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  box-shadow: 0 10px 22px rgba(55, 71, 79, 0.15);
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-}
-
-.calendar-toggle:hover {
-  transform: translateY(-1px);
-  border-color: rgba(55, 71, 79, 0.4);
-  box-shadow: 0 14px 30px rgba(55, 71, 79, 0.2);
-}
-
-.calendar-toggle-main {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.calendar-toggle-main i {
-  font-size: 1.1rem;
-}
-
-.calendar-toggle-caret {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(55, 71, 79, 0.12);
-  transition: transform .2s ease, background .2s ease;
-}
-
-.calendar-toggle[aria-expanded="true"] .calendar-toggle-caret {
-  transform: rotate(180deg);
-  background: rgba(55, 71, 79, 0.2);
-}
-
-#calendarContainer {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: max-height 0.32s ease, opacity 0.25s ease;
-}
-
-#calendarContainer.open {
-  max-height: var(--calendar-max-height, 0px);
-  opacity: 1;
-  overflow: visible;
-}
-
-.time-range-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.signature-container {
-  border: 1px solid var(--stroke, rgba(44, 54, 61, .18));
-  border-radius: 14px;
-  padding: 14px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(246, 248, 249, 0.94));
-}
-
-.canvas-wrapper {
-  position: relative;
-  border: 1px dashed var(--stroke-strong, rgba(0,0,0,0.2));
-  border-radius: 12px;
-  min-height: 200px;
-  background: #fff;
-  overflow: hidden;
-}
-
-#signaturePad {
-  width: 100%;
-  height: 200px;
-  display: block;
-  touch-action: none;
-}
-
-.signature-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-dim, #728078);
-  font-size: .92rem;
-  pointer-events: none;
-}
-
-.signature-guide-line {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 44px;
-  border-bottom: 1px solid rgba(99, 114, 122, .45);
-  pointer-events: none;
-}
-
-.signature-preview-panel {
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(44, 54, 61, .16);
-  background: rgba(255, 255, 255, .92);
-}
-
-.signature-preview {
-  display: none;
-  width: 100%;
-  max-height: 190px;
-  object-fit: contain;
-  border-radius: 8px;
-  border: 1px solid rgba(44, 54, 61, .2);
-  background: #fff;
-}
-
-.signature-hint {
-  margin-top: 8px;
-  font-size: .82rem;
-  color: var(--text-dim, #728078);
-}
-
-@media (max-width: 900px) {
-  .reservation-request-form {
-    grid-template-columns: 1fr !important;
-  }
-
-  .reservation-calendar-filter {
-    width: 100%;
-    justify-content: stretch;
-  }
-
-  .reservation-calendar-filter .toolbar-group,
-  .reservation-calendar-filter .btn {
-    width: 100%;
-  }
-
-  .time-range-row {
-    grid-template-columns: 1fr;
-  }
-  #reservationFormSection .toolbar-actions .btn{
-    width: 100%;
-  }
-  #signaturePad{
-    height: 165px;
-  }
-  .calendar-toggle{
-    padding: 12px 14px;
-  }
-}
-</style>
 
 <div class="calendar-toggle" onclick="toggleCalendar()" role="button" tabindex="0" aria-expanded="false" aria-controls="calendarContainer">
-  <span class="calendar-toggle-main">
-    <i class="ph ph-calendar-blank"></i>
-    <span>Ver ocupación semanal de laboratorios</span>
-  </span>
+  <span>Ver ocupación semanal de laboratorios</span>
   <span class="calendar-toggle-caret" aria-hidden="true"><i class="ph ph-caret-down"></i></span>
 </div>
 <div id="calendarContainer" class="collapsed">
@@ -203,7 +28,7 @@
 </div>
 
 <section class="toolbar-card" id="reservationFormSection">
-  <form method="post" class="toolbar reservation-request-form" style="grid-template-columns: repeat(2, minmax(280px, 1fr));" data-form-mode="create">
+  <form method="post" class="toolbar reservation-request-form" data-form-mode="create">
     <div class="toolbar-group">
       <label>Laboratorio</label>
       <div class="select-wrap">
@@ -222,7 +47,7 @@
       {% if is_professor %}
         {% if professor_subjects %}
           <div class="select-wrap">
-            <select name="subject" id="subjectSelect" required style="text-transform: uppercase;">
+            <select name="subject" id="subjectSelect" required class="always-uppercase">
               <option value="">Selecciona una materia</option>
               {% for professor_subject in professor_subjects %}
               <option value="{{ professor_subject }}">{{ professor_subject }}</option>
@@ -232,17 +57,15 @@
           </div>
         {% else %}
           <div class="search-box">
-            <i class="ph ph-warning-circle search-icon"></i>
             <input type="text" value="No tienes materias asignadas" readonly>
           </div>
-          <small style="display:block; margin-top:6px; opacity:.8;">
+          <small class="datetime-helper">
             Completa/actualiza tus materias para poder reservar como profesor.
           </small>
         {% endif %}
       {% else %}
         <div class="search-box">
-          <i class="ph ph-book search-icon"></i>
-          <input type="text" name="subject" placeholder="Ejemplo: Programación Web" required style="text-transform: uppercase;">
+          <input type="text" name="subject" placeholder="Ejemplo: Programación Web" required class="always-uppercase">
         </div>
       {% endif %}
     </div>
@@ -252,20 +75,18 @@
       {% if is_professor %}
         {% if professor_subjects %}
           <div class="select-wrap">
-            <select name="group_name" id="groupSelect" required style="text-transform: uppercase;">
+            <select name="group_name" id="groupSelect" required class="always-uppercase">
               <option value="">Selecciona un grupo</option>
             </select>
             <i class="ph ph-caret-down select-arrow"></i>
           </div>
         {% else %}
           <div class="search-box">
-            <i class="ph ph-warning-circle search-icon"></i>
             <input type="text" value="No tienes grupos asignados" readonly>
           </div>
         {% endif %}
       {% else %}
         <div class="search-box">
-          <i class="ph ph-users search-icon"></i>
           <input type="text" value="{{ student_group_name }}" readonly>
         </div>
         <input type="hidden" name="group_name" value="{{ student_group_name|upper }}">
@@ -275,7 +96,6 @@
     <div class="toolbar-group">
       <label>Solicitante</label>
       <div class="search-box">
-        <i class="ph ph-user search-icon"></i>
         <input
           type="text"
           value="{{ (current_user.full_name or '')|trim or current_user.email }}"
@@ -287,7 +107,6 @@
     <div class="toolbar-group">
       <label>Fecha de uso</label>
       <div class="search-box">
-        <i class="ph ph-calendar search-icon"></i>
         <input type="date" id="reservationDateInput" name="date" value="{{ today.isoformat() }}" min="{{ today.isoformat() }}" required aria-describedby="reservationDateHelp">
       </div>
       <small id="reservationDateHelp" class="datetime-helper">Selecciona la fecha en formato local del navegador.</small>
@@ -297,7 +116,6 @@
       <div>
         <label>Hora de inicio</label>
         <div class="search-box time-picker-input-wrap">
-          <i class="ph ph-clock search-icon"></i>
           <input type="time" id="startTimeInput" name="start_time" required min="08:00" max="21:00" step="1800" aria-describedby="reservationTimeHelp" class="clock-time-input">
           <button type="button" class="time-picker-open-btn" data-target="startTimeInput" aria-label="Abrir selector radial de hora de inicio">
             <i class="ph ph-clock-afternoon"></i>
@@ -308,7 +126,6 @@
       <div>
         <label>Hora de finalización</label>
         <div class="search-box time-picker-input-wrap">
-          <i class="ph ph-clock-countdown search-icon"></i>
           <input type="time" id="endTimeInput" name="end_time" required min="08:00" max="21:00" step="1800" aria-describedby="reservationTimeHelp" class="clock-time-input">
           <button type="button" class="time-picker-open-btn" data-target="endTimeInput" aria-label="Abrir selector radial de hora de finalización">
             <i class="ph ph-clock-afternoon"></i>
@@ -318,12 +135,12 @@
       <small id="reservationTimeHelp" class="datetime-helper">Rango sugerido: 08:00 a 21:00 (formato 24 horas).</small>
     </div>
 
-    <div class="toolbar-group" style="grid-column:1/-1;">
+    <div class="toolbar-group toolbar-group-grow">
       <label>Motivo (opcional)</label>
       <textarea class="form-control" name="purpose" rows="3" placeholder="Objetivo de la práctica o actividad"></textarea>
     </div>
 
-    <div class="toolbar-group" style="grid-column:1/-1;">
+    <div class="toolbar-group toolbar-group-grow">
       <label>Firma digital del solicitante</label>
       <div class="signature-container">
         <div class="canvas-wrapper">
@@ -332,9 +149,9 @@
           <div class="signature-guide-line"></div>
         </div>
         <input type="hidden" id="signatureDataInput" name="signature_data">
-        <div class="toolbar-actions" style="margin-top:10px;">
-          <button type="button" id="clearSignatureBtn" class="btn btn-ghost">Borrar</button>
-          <button type="button" id="saveSignatureBtn" class="btn btn-gold">Guardar firma</button>
+        <div class="toolbar-actions">
+          <button type="button" id="clearSignatureBtn" class="btn btn-secundario">Borrar</button>
+          <button type="button" id="saveSignatureBtn" class="btn btn-primario">Guardar firma</button>
         </div>
         <div class="signature-preview-panel">
           <img id="signaturePreview" class="signature-preview" alt="Vista previa de firma digital">
@@ -343,9 +160,9 @@
       </div>
     </div>
 
-    <div class="toolbar-actions" style="grid-column:1/-1;">
-      <button type="submit" id="submitReservationBtn" class="btn btn-gold" {% if is_professor and not professor_subjects %}disabled title="No tienes materias asignadas"{% endif %}>Enviar solicitud</button>
-      <a href="{{ url_for('reservations.my_reservations') }}" class="btn btn-ghost">Cancelar</a>
+    <div class="toolbar-actions toolbar-group-grow">
+      <button type="submit" id="submitReservationBtn" class="btn btn-primario" {% if is_professor and not professor_subjects %}disabled title="No tienes materias asignadas"{% endif %}>Enviar solicitud</button>
+      <a href="{{ url_for('reservations.my_reservations') }}" class="btn btn-secundario">Cancelar</a>
     </div>
   </form>
 </section>
@@ -370,8 +187,8 @@
     </div>
     <small class="datetime-helper" id="clockPickerHelp">Rango permitido del campo: 08:00 a 21:00.</small>
     <div class="clock-picker-actions">
-      <button type="button" class="btn btn-ghost" id="clockCancelBtn">Cancelar</button>
-      <button type="button" class="btn btn-gold" id="clockConfirmBtn">Confirmar</button>
+      <button type="button" class="btn btn-secundario" id="clockCancelBtn">Cancelar</button>
+      <button type="button" class="btn btn-primario" id="clockConfirmBtn">Confirmar</button>
     </div>
   </div>
 </div>
@@ -432,7 +249,7 @@ function resizeCanvas() {
   signatureCtx.lineWidth = 2.2;
   signatureCtx.lineCap = "round";
   signatureCtx.lineJoin = "round";
-  signatureCtx.strokeStyle = "#2c2c2c";
+  signatureCtx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--noche").trim();
   signatureHasStroke = false;
   signatureSaved = false;
   signatureDataInput.value = "";
@@ -537,7 +354,7 @@ function bindCalendarAsyncFilters() {
 
   const buildingSelect = form.querySelector("#buildingSelect");
   const roomSelect = form.querySelector("#roomSelect");
-  const clearBtn = form.querySelector('a.btn.btn-ghost:last-of-type');
+  const clearBtn = form.querySelector('a.btn.btn-secundario:last-of-type');
   const container = document.getElementById("calendarContainer");
 
   const syncRoomOptionsByBuilding = () => {

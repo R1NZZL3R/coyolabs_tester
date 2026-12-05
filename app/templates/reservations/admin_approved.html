@@ -12,13 +12,13 @@
 
 <section class="toolbar-card">
   <div class="toolbar-actions">
-    <a class="btn btn-ghost" href="{{ url_for('reservations.admin_queue') }}">
+    <a class="btn btn-secundario" href="{{ url_for('reservations.admin_queue') }}">
       Ver reservas pendientes
     </a>
-    <a class="btn btn-ghost" href="{{ url_for('reservations.admin_approved_history') }}">
+    <a class="btn btn-secundario" href="{{ url_for('reservations.admin_approved_history') }}">
       Ver historial
     </a>
-    <a class="btn btn-ghost" href="{{ url_for('inventory_requests.admin_daily_requests') }}">
+    <a class="btn btn-secundario" href="{{ url_for('inventory_requests.admin_daily_requests') }}">
       Solicitudes de material
     </a>
   </div>
@@ -27,14 +27,13 @@
 <div id="reservations-admin-approved-container">
   {% if reservations|length == 0 %}
     <section class="empty-state">
-      <i class="ph ph-calendar-check empty-icon"></i>
       <h3>Sin reservas en curso</h3>
       <p>No hay reservas en curso.</p>
     </section>
   {% else %}
   <section class="table-card">
     <div class="table-wrap">
-      <table class="inventory-table table-mobile-cards" style="min-width: 1100px;">
+      <table class="tabla">
         <thead>
           <tr>
             <th>Solicitante</th>
@@ -50,15 +49,15 @@
         <tbody>
           {% for r in reservations %}
           <tr>
-            <td data-label="Solicitante">{{ (r.user.full_name or '')|trim or r.user.email }}</td>
-            <td data-label="Usuario">{{ r.user.email }}</td>
-            <td data-label="Grupo">{{ r.group_name }}</td>
-            <td data-label="Fecha">{{ r.date }}</td>
-            <td data-label="Inicio">{{ r.start_time }}</td>
-            <td data-label="Fin">{{ r.end_time }}</td>
-            <td data-label="Motivo">{{ r.purpose or '-' }}</td>
-            <td data-label="Estado">
-              <span class="status-badge {% if r.operation_state == 'FINALIZADO' %}status-neutral{% else %}status-ok{% endif %}">
+            <td>{{ (r.user.full_name or '')|trim or r.user.email }}</td>
+            <td>{{ r.user.email }}</td>
+            <td>{{ r.group_name }}</td>
+            <td>{{ r.date }}</td>
+            <td>{{ r.start_time }}</td>
+            <td>{{ r.end_time }}</td>
+            <td>{{ r.purpose or '-' }}</td>
+            <td>
+              <span class="estado estado--{% if r.operation_state == 'FINALIZADO' %}vencido{% else %}activo{% endif %}">
                 {{ 'Finalizado' if r.operation_state == 'FINALIZADO' else 'En progreso' }}
               </span>
             </td>

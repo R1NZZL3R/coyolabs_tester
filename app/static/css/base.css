@@ -265,7 +265,7 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--arena-2); c
 .aviso--atencion{ border-left-color:var(--ocre); }
 
 /* ---------- Modal ---------- */
-.modal{ position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:16px; }
+.modal{ position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:16px; }
 .modal__velo{ position:absolute; inset:0; background:var(--velo); }
 .modal__caja{
   position:relative;
@@ -515,4 +515,110 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--arena-2); c
 }
 @media (max-width: 420px){
   .labs-grid, .accesos--lista{ grid-template-columns:minmax(0, 1fr); }
+}
+
+/* ---------- Reservaciones ---------- */
+.modal__caja > .fila-entre{ margin-bottom:12px; }
+.signature-preview-wrap{ display:flex; align-items:center; justify-content:center; min-height:220px; overflow:auto; }
+#signatureModal .signature-preview, #queueSignaturePreview{ display:block; width:100%; max-height:70vh; object-fit:contain; border:1px solid var(--filete); }
+.signature-empty{ display:none; padding:24px; color:var(--piedra); }
+.reservation-admin-action-form{ display:grid; gap:6px; min-width:240px; }
+.reservation-admin-action-form textarea.form-control{ min-height:60px; }
+.reservation-admin-row-actions{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+#reservations-admin-queue-container .tabla tbody tr{ vertical-align:top; }
+#reservations-admin-queue-container .tabla td{ vertical-align:top; }
+
+.datos{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0 24px; }
+.datos > div{ padding:8px 0; border-bottom:1px solid var(--filete); overflow-wrap:anywhere; }
+.datos strong{ display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--piedra); }
+.tabla ul{ padding-left:16px; }
+.input-mini input{ width:84px !important; text-align:center; }
+.input-notes{ min-width:200px; }
+.row-ok{ box-shadow:inset 4px 0 0 var(--verde); }
+.row-missing{ box-shadow:inset 4px 0 0 var(--carmin); }
+.pie-formulario{ padding-top:16px; align-items:center; }
+.pie-formulario > .btn{ margin-left:auto; }
+
+.always-uppercase{ text-transform:uppercase; }
+.datetime-helper, .signature-hint{ display:block; margin-top:6px; color:var(--piedra); font-size:13px; }
+.reservation-request-form{ grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:start; }
+.time-range-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.time-range-row > small{ grid-column:1 / -1; }
+.calendar-toggle{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  margin-bottom:20px; padding:12px 0;
+  border-top:1px solid var(--filete-fuerte); border-bottom:1px solid var(--filete);
+  font-family:var(--serif); font-size:19px; font-weight:600; cursor:pointer;
+}
+.calendar-toggle[aria-expanded="true"] .calendar-toggle-caret{ transform:rotate(180deg); }
+#calendarContainer{ display:none; }
+#calendarContainer.open{ display:block; }
+
+.signature-container{ display:grid; gap:10px; }
+.canvas-wrapper{ position:relative; min-height:200px; background:var(--papel); border:1px dashed var(--borde-campo); }
+#signaturePad{ display:block; width:100%; height:200px; touch-action:none; }
+.signature-placeholder{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--piedra); pointer-events:none; }
+.signature-guide-line{ position:absolute; left:24px; right:24px; bottom:44px; border-bottom:1px solid var(--filete); pointer-events:none; }
+#reservationFormSection .signature-preview{ display:none; width:100%; max-height:190px; object-fit:contain; border:1px solid var(--filete); background:var(--papel); }
+
+.time-picker-input-wrap input[type="time"]{ padding-right:48px; cursor:pointer; }
+.time-picker-open-btn{ position:absolute; right:4px; top:50%; transform:translateY(-50%); width:32px; height:32px; background:none; border:0; font-size:18px; cursor:pointer; }
+.clock-picker-modal{ position:fixed; inset:0; z-index:200; display:none; overflow:auto; }
+.clock-picker-modal.is-open{ display:block; }
+.clock-picker-backdrop{ position:fixed; inset:0; background:var(--velo); }
+.clock-picker-dialog{ position:relative; width:min(380px, calc(100vw - 24px)); margin:32px auto; padding:20px; background:var(--papel); border-top:4px solid var(--noche); box-shadow:var(--sombra-modal); }
+.clock-picker-current{ font-family:var(--serif); font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; }
+.clock-picker-face-wrap{ display:flex; justify-content:center; margin:16px 0; }
+.clock-picker-face{ position:relative; width:290px; height:290px; border:1px solid var(--filete); border-radius:var(--radio); touch-action:none; }
+.clock-marker{
+  position:absolute; left:50%; top:50%;
+  width:40px; height:40px; margin:-20px 0 0 -20px;
+  transform:rotate(var(--angle)) translateX(0) translateY(-122px);
+  background:none; border:0; font-weight:600; cursor:pointer; touch-action:none;
+}
+.clock-marker.is-half{ width:26px; height:26px; margin:-13px 0 0 -13px; }
+.half-dot{ display:inline-block; width:5px; height:5px; background:var(--piedra); }
+.clock-picker-hand{ position:absolute; left:50%; top:50%; width:2px; height:100px; background:var(--terracota); transform-origin:50% 100%; transform:translate(-50%, -100%) rotate(-90deg); }
+.clock-picker-center-dot{ position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; background:var(--terracota); }
+.clock-picker-period, .clock-picker-actions{ display:flex; gap:8px; justify-content:center; margin-top:12px; }
+.clock-picker-actions{ justify-content:flex-end; }
+.clock-period-btn{ min-width:80px; height:36px; background:none; border:1px solid var(--noche); border-radius:var(--radio); font-weight:600; cursor:pointer; }
+.clock-period-btn.is-active{ background:var(--noche); color:var(--arena); }
+
+/* Calendario semanal */
+.res-week-header{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:12px; }
+.res-week-nav{ display:flex; flex-wrap:wrap; gap:8px; }
+.reservation-calendar-filter{ display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin-bottom:12px; }
+.reservation-calendar-filter .toolbar-group{ min-width:200px; }
+.res-legend{ display:flex; flex-wrap:wrap; gap:6px 16px; margin-bottom:12px; font-size:13px; }
+.res-legend-item{ display:inline-flex; align-items:center; gap:6px; }
+.res-legend-dot{ width:12px; height:12px; border:1px solid var(--borde-campo); }
+.res-dot-available{ background:var(--papel); }
+.res-dot-occupied{ background:var(--verde); border-color:var(--verde); }
+.res-dot-pending{ background:var(--ocre); border-color:var(--ocre); }
+.res-dot-progress{ background:var(--terracota); border-color:var(--terracota); }
+.res-dot-past{ background:var(--arena-2); }
+.res-week-grid-wrap{ overflow-x:auto; }
+.res-week-grid{ display:grid; background:var(--papel); border-top:1px solid var(--filete-fuerte); }
+.res-week-grid.day-filter-active{ min-width:360px; }
+.res-week-grid.week-filter-active{ min-width:1100px; }
+.res-room-col-head, .res-day-col-head, .res-room-label-card, .res-day-cell{ padding:8px; border-bottom:1px solid var(--filete); border-right:1px solid var(--filete); }
+.res-room-col-head, .res-day-col-head{ font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--piedra); border-bottom-color:var(--filete-fuerte); }
+.res-day-col-head small{ display:block; letter-spacing:0; font-variant-numeric:tabular-nums; }
+.res-day-cell{ min-height:140px; }
+.time-slot{ display:block; width:100%; margin-bottom:2px; padding:4px; border:1px solid transparent; border-radius:var(--radio); background:none; text-align:center; font-size:12px; font-variant-numeric:tabular-nums; }
+.time-slot.available{ border-bottom-color:var(--filete); }
+.time-slot.occupied{ background:var(--verde); color:var(--arena); }
+.time-slot.pending{ background:var(--ocre); color:var(--noche); }
+.time-slot.in_progress{ background:var(--terracota); color:var(--arena); }
+.time-slot.is-past{ background:var(--arena-2); color:var(--piedra); cursor:not-allowed; }
+.time-slot.slot-clickable{ cursor:pointer; }
+
+@media (max-width: 860px){
+  .reservation-request-form{ grid-template-columns:minmax(0, 1fr); }
+  .reservation-calendar-filter .toolbar-group, .reservation-calendar-filter .btn{ width:100%; }
+}
+@media (max-width: 420px){
+  .time-range-row{ grid-template-columns:minmax(0, 1fr); }
+  .clock-picker-dialog{ padding:12px; }
 }

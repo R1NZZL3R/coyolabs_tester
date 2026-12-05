@@ -2,6 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Mis reservas", url_for('reservations.my_reservations')), ("Ticket activo #" ~ ticket.id, url_for('reservations.my_active_ticket', reservation_id=reservation.id))] %}
 {% block title %}Ticket activo #{{ ticket.id }}{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
 <header class="topbar">
   <div class="topbar-left">
@@ -13,17 +14,15 @@
 
 <div id="ticket-my-container">
   <section class="table-card">
-    <div class="table-wrap" style="padding: 18px 22px;">
-      <div style="display:grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap:12px;">
+    <div>
+      <div class="datos">
         <div><strong>Reserva:</strong> #{{ reservation.id }}</div>
         <div><strong>Salón/Lab:</strong> {{ reservation.room }}</div>
         <div><strong>Fecha:</strong> {{ reservation.date }}</div>
         <div><strong>Horario:</strong> {{ reservation.start_time }} - {{ reservation.end_time }}</div>
         <div>
           <strong>Estado ticket:</strong>
-          <span class="status-badge {% if ticket.status in ['OPEN', 'READY_FOR_PICKUP', 'CLOSURE_REQUESTED'] %}status-warn{% elif ticket.status == 'CLOSED' %}status-ok{% else %}status-bad{% endif %}">
-            {{ ticket.status|status_label }}
-          </span>
+          {{ estado(ticket.status) }}
         </div>
         <div><strong>Abierto:</strong> {{ ticket.opened_at or '-' }}</div>
       </div>
@@ -31,9 +30,9 @@
   </section>
 
   {% if ticket.status in ['OPEN', 'READY_FOR_PICKUP'] %}
-  <section class="toolbar-card" style="margin-top:18px;">
-    <form method="post" class="toolbar" style="grid-template-columns: minmax(260px, 2fr) minmax(160px, 1fr) auto;">
-      <div class="toolbar-group" style="margin:0;">
+  <section class="toolbar-card">
+    <form method="post" class="toolbar">
+      <div class="toolbar-group">
         <label>Agregar material al ticket</label>
         <div class="select-wrap">
           <select name="material_id" required>
@@ -46,46 +45,45 @@
         </div>
       </div>
 
-      <div class="toolbar-group" style="margin:0;">
+      <div class="toolbar-group">
         <label>Cantidad</label>
         <div class="search-box">
-          <i class="ph ph-hash search-icon"></i>
           <input type="number" name="quantity" min="1" value="1" required>
         </div>
       </div>
 
-      <div class="toolbar-actions" style="align-items:flex-end;">
-        <button type="submit" class="btn btn-gold">Agregar al ticket</button>
+      <div class="toolbar-actions">
+        <button type="submit" class="btn btn-primario">Agregar al ticket</button>
       </div>
     </form>
   </section>
   {% endif %}
 
   {% if ticket.status in ['OPEN', 'READY_FOR_PICKUP'] %}
-  <section class="toolbar-card" style="margin-top:18px;">
+  <section class="toolbar-card">
     <div class="toolbar-actions">
       <form method="post" action="{{ url_for('reservations.my_ticket_request_close', ticket_id=ticket.id) }}">
-        <button type="submit" class="btn btn-ghost">Solicitar cierre</button>
+        <button type="submit" class="btn btn-secundario">Solicitar cierre</button>
       </form>
     </div>
   </section>
   {% elif ticket.status == 'CLOSURE_REQUESTED' %}
-  <section class="toolbar-card" style="margin-top:18px;">
-    <p style="margin:0; font-weight:600;">
+  <section class="toolbar-card">
+    <p class="aviso aviso--atencion">
       Tu solicitud de cierre ya fue enviada. El administrador debe confirmar el cierre final.
     </p>
   </section>
   {% endif %}
 
-  <section class="table-card" style="margin-top:18px;">
+  <section class="table-card">
     <div class="table-wrap">
-      <table class="inventory-table">
+      <table class="tabla">
         <thead>
           <tr>
             <th>Material</th>
-            <th>Solicitado</th>
-            <th>Entregado</th>
-            <th>Devuelto</th>
+            <th class="num">Solicitado</th>
+            <th class="num">Entregado</th>
+            <th class="num">Devuelto</th>
             <th>Estado</th>
             <th>Notas</th>
           </tr>
@@ -94,13 +92,11 @@
           {% for item in ticket.items %}
           <tr>
             <td>{{ item.material.name if item.material else ('ID ' ~ item.material_id) }}</td>
-            <td>{{ item.quantity_requested }}</td>
-            <td>{{ item.quantity_delivered }}</td>
-            <td>{{ item.quantity_returned }}</td>
+            <td class="num">{{ item.quantity_requested }}</td>
+            <td class="num">{{ item.quantity_delivered }}</td>
+            <td class="num">{{ item.quantity_returned }}</td>
             <td>
-              <span class="status-badge {% if item.status == 'READY_FOR_PICKUP' %}status-ok{% elif item.status in ['PENDING', 'REQUESTED', 'DELIVERED'] %}status-warn{% else %}status-bad{% endif %}">
-                {{ item.status|status_label }}
-              </span>
+              {{ estado(item.status) }}
             </td>
             <td>{{ item.notes or '-' }}</td>
           </tr>
@@ -110,9 +106,9 @@
     </div>
   </section>
 
-  <section class="toolbar-card" style="margin-top:18px;">
+  <section class="toolbar-card">
     <div class="toolbar-actions">
-      <a class="btn btn-ghost" href="{{ url_for('reservations.my_reservations') }}">Volver a mis reservas</a>
+      <a class="btn btn-secundario" href="{{ url_for('reservations.my_reservations') }}">Volver a mis reservas</a>
     </div>
   </section>
 </div>

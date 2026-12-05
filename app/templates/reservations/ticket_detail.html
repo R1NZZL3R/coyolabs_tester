@@ -2,44 +2,9 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Reservas en curso", url_for('reservations.admin_approved')), ("Ticket #" ~ ticket.id, url_for('reservations.admin_ticket_detail', ticket_id=ticket.id))] %}
 {% block title %}Ticket #{{ ticket.id }}{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
 
-<style>
-.row-ok { background: rgba(46, 163, 106, 0.08); transition: all .2s ease; }
-.row-missing { background: rgba(211, 47, 47, 0.08); transition: all .2s ease; }
-
-.input-mini input {
-  width: 78px; height: 42px; border-radius: 12px;
-  border: 1px solid var(--stroke);
-  background: rgba(255,255,255,0.48); text-align: center;
-  font-weight: 600; transition: all .2s ease;
-  color: var(--text);
-}
-.input-mini input:focus {
-  outline: none; border-color: rgba(199,159,51,0.35);
-  background: rgba(255,255,255,0.72); box-shadow: 0 0 0 4px rgba(199,159,51,0.08);
-}
-
-.input-notes {
-  width: 240px; height: 42px; border-radius: 12px;
-  border: 1px solid var(--stroke);
-  background: rgba(255,255,255,0.48); padding: 0 12px;
-  color: var(--text);
-}
-.input-notes:focus {
-  outline: none; border-color: rgba(199,159,51,0.35);
-  background: rgba(255,255,255,0.72); box-shadow: 0 0 0 4px rgba(199,159,51,0.08);
-}
-
-.input-notes::placeholder { color: var(--text-dim); }
-
-.fade-in { animation: fadeIn .3s ease; }
-@keyframes fadeIn { from {opacity:0; transform: translateY(5px);} to {opacity:1;} }
-
-@media (max-width: 768px) {
-  .input-notes { width: 100%; min-width: 180px; }
-}
-</style>
 
 <header class="topbar">
   <div class="topbar-left">
@@ -51,16 +16,14 @@
 
 <div id="ticket-detail-container">
   <section class="table-card">
-    <div class="table-wrap" style="padding: 18px 22px;">
-      <div style="display:grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap:14px;">
+    <div>
+      <div class="datos">
         <div><strong>Reserva:</strong> {{ ticket.reservation_id or '-' }}</div>
         <div><strong>Responsable:</strong> {{ ticket.owner_user.email if ticket.owner_user else '-' }}</div>
         <div><strong>Salón/Lab:</strong> {{ ticket.room or '-' }}</div>
         <div><strong>Fecha:</strong> {{ ticket.date or '-' }}</div>
         <div><strong>Estado:</strong>
-          <span class="status-badge {% if ticket.status in ['OPEN', 'READY_FOR_PICKUP', 'CLOSURE_REQUESTED'] %}status-warn{% elif ticket.status == 'CLOSED' %}status-ok{% else %}status-bad{% endif %}">
-            {{ ticket.status|status_label }}
-          </span>
+          {{ estado(ticket.status) }}
         </div>
         <div><strong>Abierto:</strong> {{ ticket.opened_at or '-' }}</div>
 
@@ -92,18 +55,18 @@
     </div>
   </section>
 
-  <section class="table-card" style="margin-top: 20px;">
+  <section class="table-card">
     <div class="table-wrap">
 
     <form id="mainForm" method="POST" action="{{ url_for('reservations.admin_ticket_update_all', ticket_id=ticket.id) }}">
 
-      <table class="inventory-table">
+      <table class="tabla">
         <thead>
           <tr>
             <th>Material</th>
-            <th>Solicitado</th>
-            <th>Entregado</th>
-            <th>Devuelto</th>
+            <th class="num">Solicitado</th>
+            <th class="num">Entregado</th>
+            <th class="num">Devuelto</th>
             <th>Estado</th>
             <th>Notas</th>
             <th>Operación</th>
@@ -112,13 +75,13 @@
 
         <tbody>
           {% for item in ticket.items %}
-          <tr class="fade-in">
+          <tr>
             <td>
               {{ item.material.name if item.material else ('ID ' ~ item.material_id) }}
               <input type="hidden" name="item_id[]" value="{{ item.id }}">
             </td>
 
-            <td>{{ item.quantity_requested }}</td>
+            <td class="num">{{ item.quantity_requested }}</td>
 
             <td>
               <div class="input-mini">
@@ -133,8 +96,8 @@
             </td>
 
             <td>
-              <span class="status-badge">{{ item.status|status_label }}</span>
-              <div class="missing-label" style="font-size:12px; color:#D32F2F; display:none;"></div>
+              {{ estado(item.status) }}
+              <div class="missing-label field-error" style="display:none;"></div>
             </td>
 
             <td>
@@ -147,7 +110,7 @@
                   type="submit"
                   formaction="{{ url_for('reservations.admin_ticket_item_mark_ready', item_id=item.id) }}"
                   formmethod="post"
-                  class="btn btn-ghost"
+                  class="btn btn-secundario"
                 >
                   Marcar listo
                 </button>
@@ -159,7 +122,7 @@
           {% endfor %}
           {% if ticket.items|length == 0 %}
           <tr>
-            <td colspan="7" style="text-align:center; opacity:.8;">
+            <td colspan="7" class="td-center text-dim">
               Este ticket no tiene materiales registrados. Puedes cerrarlo si no requiere préstamo.
             </td>
           </tr>
@@ -167,12 +130,12 @@
         </tbody>
       </table>
 
-      <div style="padding:16px; display:flex; justify-content:space-between;">
-        <div id="debtWarning" style="display:none; padding:10px; background:#fff3cd; border-radius:8px;">
-          ⚠ Este ticket generará adeudos
+      <div class="fila-entre pie-formulario">
+        <div id="debtWarning" class="aviso aviso--atencion" style="display:none;">
+          Este ticket generará adeudos
         </div>
 
-        <button type="submit" class="btn btn-gold">Guardar todo</button>
+        <button type="submit" class="btn btn-primario">Guardar todo</button>
       </div>
 
     </form>
@@ -181,14 +144,14 @@
   </div>
   </section>
 
-  <section class="toolbar-card" style="margin-top: 20px;">
+  <section class="toolbar-card">
     <div class="toolbar-actions">
 
       {% if ticket.status in ['OPEN', 'READY_FOR_PICKUP', 'CLOSURE_REQUESTED'] %}
-      <button type="button" class="btn btn-gold" onclick="saveAndClose()">Guardar + Confirmar cierre</button>
+      <button type="button" class="btn btn-primario" onclick="saveAndClose()">Guardar + Confirmar cierre</button>
       {% endif %}
 
-      <a class="btn btn-ghost" href="{{ url_for('reservations.admin_approved') }}">Volver</a>
+      <a class="btn btn-secundario" href="{{ url_for('reservations.admin_approved') }}">Volver</a>
     </div>
   </section>
 </div>

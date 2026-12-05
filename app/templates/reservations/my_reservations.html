@@ -2,77 +2,8 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Mis reservas", url_for('reservations.my_reservations'))] %}
 {% block title %}Mis reservas{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
-<style>
-.signature-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-.signature-modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.72);
-}
-.signature-modal-content {
-  position: relative;
-  width: min(880px, 100%);
-  max-height: min(92vh, 720px);
-  border-radius: 14px;
-  background: #fff;
-  padding: 14px;
-  box-shadow: 0 24px 50px rgba(0,0,0,.28);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow: hidden;
-}
-.signature-preview-wrap{
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: auto;
-  border-radius: 10px;
-  background: #fafafa;
-}
-.signature-preview {
-  width: 100%;
-  max-width: 100%;
-  max-height: 80vh;
-  object-fit: contain;
-  border-radius: 10px;
-  border: 1px solid rgba(0,0,0,.08);
-  background: #fafafa;
-}
-.signature-empty{
-  display:none;
-  padding:24px;
-  color:var(--text-dim);
-  font-weight:600;
-}
-@media (max-width: 768px){
-  .signature-modal{
-    padding: 10px;
-  }
-  .signature-modal-content{
-    width: 100%;
-    max-height: 94vh;
-    padding: 12px;
-  }
-  .signature-preview{
-    max-height: 72vh;
-  }
-  #reservations-my-list-container .table-wrap{
-    border: none;
-    background: transparent;
-  }
-}
-</style>
 <header class="topbar">
   <div class="topbar-left">
     <p class="page-kicker">Reservaciones</p>
@@ -83,9 +14,9 @@
 
 <section class="toolbar-card">
   <div class="toolbar-actions">
-    <a class="btn btn-gold" href="{{ url_for('reservations.request_reservation') }}">Solicitar reserva</a>
+    <a class="btn btn-primario" href="{{ url_for('reservations.request_reservation') }}">Solicitar reserva</a>
     {% if is_admin_role(current_user.role) %}
-      <a class="btn btn-ghost" href="{{ url_for('reservations.admin_queue') }}">Cola admin</a>
+      <a class="btn btn-secundario" href="{{ url_for('reservations.admin_queue') }}">Cola admin</a>
     {% endif %}
   </div>
 </section>
@@ -93,14 +24,13 @@
 <div id="reservations-my-list-container">
   {% if reservations|length == 0 %}
     <section class="empty-state">
-      <i class="ph ph-calendar-x empty-icon"></i>
       <h3>Sin reservas</h3>
       <p>No tienes reservas registradas.</p>
     </section>
   {% else %}
   <section class="table-card">
     <div class="table-wrap">
-      <table class="inventory-table table-mobile-cards" style="min-width: 1400px;">
+      <table class="tabla">
         <thead>
           <tr>
             <th>Salón/Lab</th>
@@ -117,30 +47,28 @@
         <tbody>
           {% for r in reservations %}
           <tr>
-            <td data-label="Salón/Lab">{{ r.room }}</td>
-            <td data-label="Fecha">{{ r.date }}</td>
-            <td data-label="Inicio">{{ r.start_time }}</td>
-            <td data-label="Fin">{{ r.end_time }}</td>
-            <td data-label="Materia">{{ r.subject }}</td>
-            <td data-label="Grupo">{{ r.group_name }}</td>
-            <td data-label="Firma">
+            <td>{{ r.room }}</td>
+            <td>{{ r.date }}</td>
+            <td>{{ r.start_time }}</td>
+            <td>{{ r.end_time }}</td>
+            <td>{{ r.subject }}</td>
+            <td>{{ r.group_name }}</td>
+            <td>
               {% set sign_url = signature_url_map.get(r.id) if signature_url_map else None %}
               {% if sign_url %}
-                <button type="button" class="btn btn-ghost" onclick="openSignature('{{ sign_url }}')">Ver firma</button>
+                <button type="button" class="btn btn-secundario btn-sm" onclick="openSignature('{{ sign_url }}')">Ver firma</button>
               {% elif r.signed %}
-                <span class="status-badge status-warn">Firma no disponible</span>
+                <span class="estado estado--pendiente">Firma no disponible</span>
               {% else %}
-                <span class="status-badge status-bad">Sin firma</span>
+                <span class="estado estado--rechazado">Sin firma</span>
               {% endif %}
             </td>
 
-            <td data-label="Estado">
-              <span class="status-badge {% if r.status == 'APPROVED' %}status-ok{% elif r.status == 'PENDING' %}status-warn{% else %}status-bad{% endif %}">
-                {{ r.status|status_label }}
-              </span>
+            <td>
+              {{ estado(r.status) }}
             </td>
 
-            <td data-label="Nota admin">{{ r.admin_note or '-' }}</td>
+            <td>{{ r.admin_note or '-' }}</td>
           </tr>
           {% endfor %}
         </tbody>
@@ -150,12 +78,12 @@
   {% endif %}
 </div>
 
-<div id="signatureModal" class="signature-modal" style="display:none;" aria-hidden="true">
-  <div class="signature-modal-backdrop" onclick="closeSignature()"></div>
-  <div class="signature-modal-content" role="dialog" aria-modal="true" aria-label="Firma digital">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-      <h3 style="margin:0;">Firma digital</h3>
-      <button type="button" class="btn btn-ghost" onclick="closeSignature()">Cerrar</button>
+<div id="signatureModal" class="modal" style="display:none;" aria-hidden="true">
+  <div class="modal__velo" onclick="closeSignature()"></div>
+  <div class="modal__caja" role="dialog" aria-modal="true" aria-label="Firma digital">
+    <div class="fila-entre">
+      <h3>Firma digital</h3>
+      <button type="button" class="btn btn-secundario" onclick="closeSignature()">Cerrar</button>
     </div>
     <div class="signature-preview-wrap">
       <img id="signaturePreview" class="signature-preview" src="" alt="Firma digital">
@@ -213,9 +141,9 @@ function closeSignature() {
   }
 }
 </script>
-<section class="toolbar-card" style="margin-top:18px;">
+<section class="toolbar-card">
   <div class="toolbar-actions">
-    <a class="btn btn-ghost" href="{{ url_for('inventory_requests.my_daily_request') }}">Ir a Solicitud de material</a>
+    <a class="btn btn-secundario" href="{{ url_for('inventory_requests.my_daily_request') }}">Ir a Solicitud de material</a>
   </div>
 </section>
 {% endblock %}
