@@ -3,17 +3,54 @@
 {% block title %}{{ "Panel" if active_page == "dashboard" else "Inicio" }}{% endblock %}
 
 {% from "components/estado.html" import estado %}
+{% from "components/banner.html" import banner %}
 
 {% block content %}
-<header class="topbar">
-  <div class="topbar-left">
-    <p class="page-kicker">{{ "Panel general" if active_page == "dashboard" else "Inicio" }}</p>
-    <h1>{{ "Panel institucional" if active_page == "dashboard" else "Inicio institucional" }}</h1>
-    <p class="page-subtitle">
-      {{ "Resumen ejecutivo del sistema y accesos rápidos." if active_page == "dashboard" else "Resumen del sistema y accesos rápidos." }}
-    </p>
+{% call banner() %}
+  <p class="banner__frase">Hoy hay <span id="bannerHoy">{{ reservations_today }}</span> reservaciones y <span id="bannerPorAprobar">{{ ops_snapshot.counts.pending_reservations }}</span> solicitudes por aprobar.</p>
+  <div class="banner__acciones">
+    <a class="btn btn-dorado" href="{{ url_for('reservations.admin_queue') }}">Revisar solicitudes</a>
+    <a class="btn btn-contorno" href="{{ url_for('dashboard.dashboard_quick_search') }}">Búsqueda rápida</a>
   </div>
-</header>
+{% endcall %}
+
+<section class="kpi-grid">
+  <article class="kpi-card kpi-card--icono">
+    <i class="ph ph-package indicador__icono" aria-hidden="true"></i>
+    <div class="kpi-head">
+      <span class="kpi-label">Inventario total</span>
+    </div>
+    <div class="kpi-value" id="kpiTotalInventory">{{ total_inventory }}</div>
+    <div class="kpi-sub">Materiales registrados en el sistema</div>
+  </article>
+
+  <article class="kpi-card kpi-card--icono">
+    <i class="ph ph-calendar-check indicador__icono" aria-hidden="true"></i>
+    <div class="kpi-head">
+      <span class="kpi-label">Reservas hoy</span>
+    </div>
+    <div class="kpi-value" id="kpiReservationsToday">{{ reservations_today }}</div>
+    <div class="kpi-sub" id="kpiReservationsSub">{{ approved_today }} aprobadas · {{ pending_today }} pendientes</div>
+  </article>
+
+  <article class="kpi-card kpi-card--icono" style="display:none;">
+    <i class="ph ph-clipboard-text indicador__icono" aria-hidden="true"></i>
+    <div class="kpi-head">
+      <span class="kpi-label">Solicitudes de material</span>
+    </div>
+    <div class="kpi-value" id="kpiOpenTickets">{{ open_material_requests }}</div>
+    <div class="kpi-sub" id="kpiTicketsSub">{{ ready_material_requests }} listas para recoger</div>
+  </article>
+
+  <article class="kpi-card kpi-card--icono">
+    <i class="ph ph-warning-circle indicador__icono" aria-hidden="true"></i>
+    <div class="kpi-head">
+      <span class="kpi-label">Adeudos activos</span>
+    </div>
+    <div class="kpi-value" id="kpiOpenDebts">{{ open_debts }}</div>
+    <div class="kpi-sub" id="kpiDebtsSub">{{ low_stock_count }} materiales con stock bajo</div>
+  </article>
+</section>
 
 <section class="table-card">
   <div class="topbar">
@@ -135,40 +172,6 @@
       <span>Materiales que requieren revisión</span>
     </div>
   </a>
-</section>
-
-<section class="kpi-grid">
-  <article class="kpi-card">
-    <div class="kpi-head">
-      <span class="kpi-label">Inventario total</span>
-    </div>
-    <div class="kpi-value" id="kpiTotalInventory">{{ total_inventory }}</div>
-    <div class="kpi-sub">Materiales registrados en el sistema</div>
-  </article>
-
-  <article class="kpi-card">
-    <div class="kpi-head">
-      <span class="kpi-label">Reservas hoy</span>
-    </div>
-    <div class="kpi-value" id="kpiReservationsToday">{{ reservations_today }}</div>
-    <div class="kpi-sub" id="kpiReservationsSub">{{ approved_today }} aprobadas · {{ pending_today }} pendientes</div>
-  </article>
-
-  <article class="kpi-card" style="display:none;">
-    <div class="kpi-head">
-      <span class="kpi-label">Solicitudes de material</span>
-    </div>
-    <div class="kpi-value" id="kpiOpenTickets">{{ open_material_requests }}</div>
-    <div class="kpi-sub" id="kpiTicketsSub">{{ ready_material_requests }} listas para recoger</div>
-  </article>
-
-  <article class="kpi-card">
-    <div class="kpi-head">
-      <span class="kpi-label">Adeudos activos</span>
-    </div>
-    <div class="kpi-value" id="kpiOpenDebts">{{ open_debts }}</div>
-    <div class="kpi-sub" id="kpiDebtsSub">{{ low_stock_count }} materiales con stock bajo</div>
-  </article>
 </section>
 
 <section class="toolbar-card">
@@ -365,6 +368,7 @@
           <thead>
             <tr>
               <th>Salón/Lab</th>
+              <th>Ocupación</th>
               <th class="num">Reservas</th>
             </tr>
           </thead>
@@ -372,6 +376,7 @@
             {% for room in top_rooms %}
             <tr>
               <td>{{ room[0] }}</td>
+              <td><span class="barra" aria-hidden="true"><span style="width:{{ (100 * room[1] / (top_rooms|map(attribute=1)|max))|round|int }}%"></span></span></td>
               <td class="num">{{ room[1] }}</td>
             </tr>
             {% endfor %}
@@ -470,6 +475,10 @@ function renderOpsSnapshot(snapshot) {
   const noticeLowStock = document.getElementById("noticeLowStock");
   const noticeLowStockText = document.getElementById("noticeLowStockText");
 
+  const bannerHoy = document.getElementById("bannerHoy");
+  const bannerPorAprobar = document.getElementById("bannerPorAprobar");
+  if (bannerHoy) bannerHoy.textContent = summary.reservations_today ?? 0;
+  if (bannerPorAprobar) bannerPorAprobar.textContent = snapshot.counts.pending_reservations;
   if (kpiTotalInventory) kpiTotalInventory.textContent = summary.total_inventory ?? 0;
   if (kpiReservationsToday) kpiReservationsToday.textContent = summary.reservations_today ?? 0;
   if (kpiReservationsSub) {

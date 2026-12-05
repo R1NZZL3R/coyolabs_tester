@@ -1,11 +1,11 @@
 // Fecha de la franja, menú móvil y menús desplegables.
 (function () {
   const fecha = document.getElementById("fechaLarga");
-  if (fecha) {
-    fecha.textContent = new Intl.DateTimeFormat("es-MX", {
+  const texto = new Intl.DateTimeFormat("es-MX", {
       weekday: "long", day: "numeric", month: "long", year: "numeric",
-    }).format(new Date());
-  }
+  }).format(new Date());
+  if (fecha) fecha.textContent = texto;
+  document.querySelectorAll("[data-fecha]").forEach((el) => { el.textContent = texto; });
 
   const btnMenu = document.getElementById("btnMenu");
   const nav = document.getElementById("navPrincipal");

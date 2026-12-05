@@ -3,25 +3,22 @@
 {% block title %}Mi inicio{% endblock %}
 
 {% from "components/estado.html" import estado %}
+{% from "components/banner.html" import banner %}
 
 {% block content %}
-<header class="topbar">
-  <div class="topbar-left">
-    <p class="page-kicker">Inicio personal</p>
-    <h1>Hola, {{ current_user.full_name or current_user.email }}.</h1>
-    <p class="page-subtitle">Este es tu resumen personal: perfil, pendientes, reservas y disponibilidad de laboratorios.</p>
+{% call banner() %}
+  <p class="banner__frase">Tienes {{ upcoming_reservations|length }} reservas próximas y {{ my_open_debts|length }} adeudos activos.</p>
+  <div class="banner__acciones">
+    <a class="btn btn-dorado" href="{{ url_for('reservations.request_reservation') }}">Nueva reservación</a>
+    <a class="btn btn-contorno" href="{{ url_for('reservations.my_reservations') }}">Mis reservas</a>
+    <a class="btn btn-contorno" href="{{ url_for('profile.my_profile') }}">Mi perfil</a>
   </div>
-  <div class="topbar-actions">
-    <a class="btn btn-primario" href="{{ url_for('reservations.request_reservation') }}">Nueva reservación</a>
-    <a class="btn btn-secundario" href="{{ url_for('reservations.my_reservations') }}">Mis reservas</a>
-    <a class="btn btn-secundario" href="{{ url_for('profile.my_profile') }}">Mi perfil</a>
-  </div>
-</header>
+{% endcall %}
 
 <section class="indicadores" aria-label="Estado rápido">
-  <div class="indicador"><span class="indicador__cifra">{{ upcoming_reservations|length }}</span><span class="etiqueta">próximas reservas</span></div>
-  <div class="indicador"><span class="indicador__cifra">{{ my_open_debts|length }}</span><span class="etiqueta">adeudos activos</span></div>
-  <div class="indicador"><span class="indicador__cifra">{{ recent_material_requests|length }}</span><span class="etiqueta">solicitudes recientes</span></div>
+  <div class="indicador indicador--icono"><i class="ph ph-calendar-check indicador__icono" aria-hidden="true"></i><span class="indicador__cifra">{{ upcoming_reservations|length }}</span><span class="etiqueta">próximas reservas</span></div>
+  <div class="indicador indicador--icono"><i class="ph ph-warning-circle indicador__icono" aria-hidden="true"></i><span class="indicador__cifra">{{ my_open_debts|length }}</span><span class="etiqueta">adeudos activos</span></div>
+  <div class="indicador indicador--icono"><i class="ph ph-clipboard-text indicador__icono" aria-hidden="true"></i><span class="indicador__cifra">{{ recent_material_requests|length }}</span><span class="etiqueta">solicitudes recientes</span></div>
 </section>
 
 <section class="portada">

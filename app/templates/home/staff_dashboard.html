@@ -2,19 +2,21 @@
 {% set crumbs = [("Inicio", url_for('root_home'))] %}
 {% block title %}Panel de consulta{% endblock %}
 
+{% from "components/banner.html" import banner %}
+
 {% block content %}
-<header class="topbar">
-  <div class="topbar-left">
-    <p class="page-kicker">{{ current_user.role|role_label }}</p>
-    <h1>Panel de consulta</h1>
-    <p class="page-subtitle">Consulta institucional con acceso controlado y sin acciones administrativas.</p>
+{% call banner() %}
+  <p class="banner__frase">Tienes {{ header_notifications|length }} notificaciones recientes. Tu acceso es de solo consulta.</p>
+  <div class="banner__acciones">
+    <a class="btn btn-dorado" href="{{ url_for('inventory.inventory_list') }}">Ir a inventario</a>
+    <a class="btn btn-contorno" href="{{ url_for('reports.reports_home') }}">Ver reportes</a>
   </div>
-</header>
+{% endcall %}
 
 <section class="indicadores">
-  <div class="indicador"><span class="indicador__cifra">3</span><span class="etiqueta">Módulos disponibles</span></div>
-  <div class="indicador"><span class="indicador__cifra">{{ header_notifications|length }}</span><span class="etiqueta">Notificaciones recientes</span></div>
-  <div class="indicador"><span class="indicador__cifra indicador__cifra--texto">Solo lectura</span><span class="etiqueta">Modo de acceso</span></div>
+  <div class="indicador indicador--icono"><i class="ph ph-squares-four indicador__icono" aria-hidden="true"></i><span class="indicador__cifra">3</span><span class="etiqueta">Módulos disponibles</span></div>
+  <div class="indicador indicador--icono"><i class="ph ph-bell indicador__icono" aria-hidden="true"></i><span class="indicador__cifra">{{ header_notifications|length }}</span><span class="etiqueta">Notificaciones recientes</span></div>
+  <div class="indicador indicador--icono"><i class="ph ph-eye indicador__icono" aria-hidden="true"></i><span class="indicador__cifra indicador__cifra--texto">Solo lectura</span><span class="etiqueta">Modo de acceso</span></div>
 </section>
 
 <div class="portada">
