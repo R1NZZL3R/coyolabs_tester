@@ -5,12 +5,9 @@
 {% set _parent_from_crumbs = (crumbs[-2][1] if crumbs is defined and (crumbs | length) > 1 else None) %}
 {% set _resolved_back_href = back_href if back_href is defined else (_parent_from_crumbs or _parent_from_path) %}
 
-<section class="toolbar-card toolbar-card--compact back-nav">
-  <a
-    class="btn btn-ghost btn-back"
-    href="{{ _resolved_back_href }}"
-  >
-    <i class="ph ph-arrow-left"></i>
+<div class="back-nav">
+  <a class="btn btn-fantasma btn-sm btn-back" href="{{ _resolved_back_href }}">
+    <i class="ph ph-arrow-left" aria-hidden="true"></i>
     <span>{{ back_label if back_label is defined else "Volver" }}</span>
   </a>
-</section>
+</div>
