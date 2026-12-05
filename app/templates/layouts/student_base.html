@@ -15,6 +15,7 @@
   <script src="{{ url_for('static', filename='js/escape.js') }}"></script>
 </head>
 <body>
+  {% from "components/avatar.html" import avatar %}
   {% set is_auth = current_user.is_authenticated %}
   {% set current_role = (current_user.role or '')|upper if is_auth else '' %}
   {% set is_admin_nav = is_auth and is_admin_role(current_user.role) %}
@@ -63,8 +64,6 @@
 
   {% set user_email = current_user.email if is_auth else '' %}
   {% set user_name = (current_user.full_name if is_auth and current_user.full_name else (user_email.split('@')[0] if user_email else 'Usuario')) %}
-  {% set name_parts = user_name.replace('.', ' ').split() %}
-  {% set initials = ((name_parts[0][:1] ~ (name_parts[1][:1] if name_parts|length > 1 else ''))|upper) if name_parts else 'U' %}
 
   <div class="franja">
     <span id="fechaLarga"></span>
@@ -124,7 +123,7 @@
 
         <div class="desplegable">
           <button type="button" class="usuario" data-desplegable aria-expanded="false" aria-controls="menuUsuario">
-            <span class="usuario__avatar" aria-hidden="true">{{ initials }}</span>
+            {{ avatar(current_user.role, 36, etiqueta=True) }}
             <span class="usuario__datos">
               <strong>{{ user_name }}</strong>
               <span>{{ current_user.role|role_label }}</span>

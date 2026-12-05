@@ -21,7 +21,7 @@ from flask_login import current_user
 def create_app():
     app = Flask(__name__)
 
-    app.jinja_env.globals.update(is_admin_role=is_admin_role, is_staff_role=is_staff_role)
+    app.jinja_env.globals.update(is_admin_role=is_admin_role, is_staff_role=is_staff_role, normalize_role=normalize_role)
 
     from app.utils.text import (
         smart_title,

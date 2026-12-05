@@ -4,6 +4,7 @@
 
 
 {% from "components/estado.html" import estado %}
+{% from "components/avatar.html" import avatar %}
 {% block content %}
 <header class="topbar">
   <div class="topbar-left">
@@ -29,6 +30,7 @@
         {% endif %}
       </div>
       <p class="profile-panel-subtitle">Información principal de tu cuenta para uso institucional.</p>
+      {{ avatar(current_user.role, 72) }}
       {% set display_career = current_user.career_rel.name if current_user.career_rel else (current_user.career or '-') %}
       <div class="profile-kv">
         <div class="profile-kv-item"><strong>Nombre completo</strong><span>{{ current_user.full_name or '-' }}</span></div>

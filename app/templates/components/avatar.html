@@ -1,0 +1,12 @@
+{# Avatar predeterminado según el rol: ícono + color.
+   tamano: 28, 36 o 72 px. Por defecto es decorativo (el nombre del rol ya se escribe al lado);
+   con etiqueta=True se anuncia el rol a los lectores de pantalla. #}
+{% macro avatar(role, tamano=36, etiqueta=False) %}
+  {%- set rol = normalize_role(role) or '' -%}
+  {%- set iconos = {'STUDENT': 'ph-graduation-cap', 'TEACHER': 'ph-book-open', 'STAFF': 'ph-wrench',
+                    'ADMIN': 'ph-shield', 'SUPERADMIN': 'ph-shield-star', 'PENDING': 'ph-clock'} -%}
+  <span class="avatar avatar--{{ rol|lower if rol in iconos else 'otro' }} avatar--{{ tamano }}"
+        {% if etiqueta %}role="img" aria-label="{{ (rol|role_label) if rol in iconos else 'Usuario' }}"{% else %}aria-hidden="true"{% endif %}>
+    <i class="ph {{ iconos.get(rol, 'ph-user') }}" aria-hidden="true"></i>
+  </span>
+{%- endmacro %}

@@ -2,6 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Administración usuarios", url_for('users.admin_panel'))] %}
 {% block title %}Administración de usuarios{% endblock %}
 
+{% from "components/avatar.html" import avatar %}
 {% block content %}
 
 <header class="topbar">
@@ -72,7 +73,7 @@
       <tbody>
         {% for user in users %}
         <tr>
-          <td>{{ user.email }}</td>
+          <td><span class="con-avatar">{{ avatar(user.role, 28) }}<span>{{ user.email }}</span></span></td>
           <td>{{ user.full_name or '-' }}</td>
           <td>
             <span class="estado {% if user.role == 'PENDING' %}estado--pendiente{% endif %}" title="Rol actual">
