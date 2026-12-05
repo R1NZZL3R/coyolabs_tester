@@ -71,7 +71,7 @@
     }
 
     summary.textContent = `${files.length} archivo(s) seleccionado(s).`;
-    list.innerHTML = files.map((file) => `<li>${file.name}</li>`).join("");
+    list.innerHTML = files.map((file) => `<li>${escaparHTML(file.name)}</li>`).join("");
   }
 
   trigger.addEventListener("click", () => input.click());

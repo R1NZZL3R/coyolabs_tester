@@ -154,8 +154,8 @@
 
     autocomplete.innerHTML = matches.map((m) => {
       return `<div class="autocomplete-item" data-material-id="${m.id}" role="button" tabindex="0">`
-        + `<span class="autocomplete-item-title">${m.name}</span>`
-        + `<span class="autocomplete-item-meta">ID ${m.id} · ${(m.career || "Global").toString()}</span>`
+        + `<span class="autocomplete-item-title">${escaparHTML(m.name)}</span>`
+        + `<span class="autocomplete-item-meta">ID ${m.id} · ${escaparHTML(m.career || "Global")}</span>`
         + `</div>`;
     }).join("");
   };
@@ -178,7 +178,7 @@
       rows.push(`
         <article class="cart-item" data-material-id="${entry.id}">
           <div class="cart-item-left">
-            <span class="cart-item-name">${entry.name}</span>
+            <span class="cart-item-name">${escaparHTML(entry.name)}</span>
             <span class="cart-item-meta">Material ID ${entry.id}</span>
           </div>
           <div class="cart-controls">
@@ -235,8 +235,8 @@
       const title = `${s.matricula || "Sin matrícula"} / ${s.full_name || s.email || `Usuario #${s.id}`}`;
       const meta = s.career || "Sin carrera";
       return `<div class="autocomplete-item" data-student-id="${s.id}" role="button" tabindex="0">`
-        + `<span class="autocomplete-item-title">${title}</span>`
-        + `<span class="autocomplete-item-meta">${meta}</span>`
+        + `<span class="autocomplete-item-title">${escaparHTML(title)}</span>`
+        + `<span class="autocomplete-item-meta">${escaparHTML(meta)}</span>`
         + `</div>`;
     }).join("");
   };

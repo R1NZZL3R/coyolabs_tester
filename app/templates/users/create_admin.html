@@ -90,8 +90,8 @@
       return;
     }
     list.innerHTML = matches.map((u) => {
-      const title = (u.full_name || '').trim() || u.email;
-      const subtitle = `${u.email} · ${u.role}`;
+      const title = escaparHTML((u.full_name || '').trim() || u.email);
+      const subtitle = escaparHTML(`${u.email} · ${u.role}`);
       return `<button type="button" class="autocomplete-item" data-user-id="${u.id}">`
         + `<strong>${title}</strong>`
         + `<span class="autocomplete-item-meta">${subtitle}</span>`

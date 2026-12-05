@@ -1,5 +1,4 @@
 from datetime import datetime
-import json
 
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 from flask_login import current_user
@@ -246,14 +245,14 @@ def my_daily_request():
         .order_by(Material.name.asc())
         .all()
     )
-    materials_json = json.dumps([
+    materials_data = [
         {
             "id": m.id,
             "name": m.name,
             "pieces_qty": m.pieces_qty if m.pieces_qty is not None else 0,
         }
         for m in materials
-    ])
+    ]
 
     return render_template(
         "inventory_requests/my_daily_request.html",
@@ -262,7 +261,7 @@ def my_daily_request():
         history=history,
         history_meta=history_meta,
         materials=materials,
-        materials_json=materials_json,
+        materials_data=materials_data,
         reason_draft=session.pop("daily_request_reason_draft", "") if not clear_cart_on_load else "",
         clear_cart_on_load=clear_cart_on_load,
         active_page="inventory_requests",

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
   {% block extra_css %}{% endblock %}
+  <script src="{{ url_for('static', filename='js/escape.js') }}"></script>
 </head>
 <body>
   {% set is_auth = current_user.is_authenticated %}
@@ -85,7 +86,7 @@
         {% if secondary %}
           <div class="desplegable">
             <button type="button" class="nav__enlace desplegable__boton {% if active_page in secondary|map(attribute=0) %}active{% endif %}" data-desplegable aria-expanded="false" aria-controls="menuAdministracion">
-              <span>Administración</span><i class="ph ph-caret-down" aria-hidden="true"></i>
+              <span>{{ 'Administración' if is_admin_nav else 'Más' }}</span><i class="ph ph-caret-down" aria-hidden="true"></i>
             </button>
             <div id="menuAdministracion" class="desplegable__panel" hidden>
               {% for page, href, label, icon in secondary %}

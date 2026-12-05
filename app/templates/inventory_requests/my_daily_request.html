@@ -128,7 +128,7 @@
 <div id="toast" class="toast">Material agregado</div>
 
 <script>
-const materials = {{ materials_json | safe }};
+const materials = {{ materials_data | tojson }};
 const clearCartOnLoad = {{ "true" if clear_cart_on_load else "false" }};
 let cart = {};
 
@@ -170,7 +170,7 @@ function renderSuggestions(query = "") {
     item.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
         <div style="${isOut ? 'opacity:.5;' : ''}">
-          <div>${m.name}</div>
+          <div>${escaparHTML(m.name)}</div>
           <div style="font-size:12px; opacity:.7;">
             ${available} disponibles${inCart > 0 ? ` · en carrito: ${inCart}` : ""}
           </div>
@@ -287,7 +287,7 @@ function renderCart() {
     row.className = "cart-item";
     row.innerHTML = `
       <div class="cart-item-left">
-        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-name">${escaparHTML(item.name)}</div>
         <div class="cart-item-meta">Disponibles: ${item.pieces_qty}</div>
       </div>
       <div class="cart-controls">

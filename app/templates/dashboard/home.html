@@ -451,7 +451,7 @@ function renderOpsList(containerId, items, renderer) {
     container.innerHTML = '<div class="ops-item text-dim">Sin elementos</div>';
     return;
   }
-  container.innerHTML = items.slice(0, 5).map(renderer).join("");
+  container.innerHTML = items.slice(0, 5).map((item) => renderer(escaparCampos(item))).join("");
 }
 
 function renderOpsSnapshot(snapshot) {
