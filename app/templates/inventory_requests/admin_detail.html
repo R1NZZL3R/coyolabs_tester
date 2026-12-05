@@ -2,93 +2,8 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Solicitudes de material", url_for('inventory_requests.admin_daily_requests')), ("Solicitud #" ~ ticket.id, url_for('inventory_requests.admin_ticket_detail', ticket_id=ticket.id))] %}
 {% block title %}Solicitud #{{ ticket.id }}{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
-<style>
-.inventory-summary-card {
-  border: 1px solid rgba(32, 85, 59, 0.2);
-  border-radius: 14px;
-  background: linear-gradient(180deg, #ffffff, #f4f9f6);
-  box-shadow: 0 14px 28px rgba(20, 44, 32, 0.08);
-}
-
-.inventory-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(220px, 1fr));
-  gap: 12px;
-}
-
-.inventory-meta-item {
-  border: 1px solid rgba(32, 85, 59, 0.16);
-  border-radius: 12px;
-  padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.95);
-}
-
-.inventory-meta-label {
-  display: block;
-  font-size: .78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  color: #4d675a;
-  margin-bottom: 4px;
-}
-
-.inventory-meta-value {
-  color: #1d2a22;
-  font-weight: 700;
-  word-break: break-word;
-}
-
-.inventory-text-block {
-  border: 1px solid rgba(32, 85, 59, 0.16);
-  border-radius: 12px;
-  padding: 13px 14px;
-  background: #fff;
-}
-
-.admin-action-card {
-  border: 1px solid rgba(32, 85, 59, 0.18);
-  border-radius: 12px;
-  padding: 14px;
-  background: linear-gradient(180deg, #ffffff, #f8fbf9);
-  display: grid;
-  gap: 10px;
-}
-
-.inventory-summary-card .status-badge,
-.admin-action-card .status-badge {
-  font-weight: 700;
-  border: 1px solid transparent;
-}
-
-.inventory-summary-card .status-badge.status-warn,
-.admin-action-card .status-badge.status-warn {
-  background: #fff4cf;
-  border-color: #efc24e;
-  color: #7f5b00;
-}
-
-.inventory-summary-card .status-badge.status-ok,
-.admin-action-card .status-badge.status-ok {
-  background: #e6f6ee;
-  border-color: #8bc8a7;
-  color: #216746;
-}
-
-.inventory-summary-card .status-badge.status-bad,
-.admin-action-card .status-badge.status-bad {
-  background: #fdeaea;
-  border-color: #e8a4a4;
-  color: #9a2727;
-}
-
-@media (max-width: 900px) {
-  .inventory-summary-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
 <header class="topbar">
   <div class="topbar-left">
     <p class="page-kicker">Inventario</p>
@@ -99,20 +14,20 @@
 
 <section class="toolbar-card">
   <div class="toolbar-actions">
-    <a href="{{ url_for('inventory_requests.admin_daily_requests') }}" class="btn btn-ghost">Volver al listado</a>
+    <a href="{{ url_for('inventory_requests.admin_daily_requests') }}" class="btn btn-secundario">Volver al listado</a>
   </div>
 </section>
 
-<section class="table-card inventory-summary-card" style="margin-top:16px;">
+<section class="table-card inventory-summary-card">
   <h3 style="margin-top:0;">Resumen de la solicitud</h3>
   {% set closed_with_debt = ticket.status == 'CLOSED' and ticket.notes and '[CERRADO_CON_ADEUDO]' in ticket.notes %}
   {% set rejected = ticket.status == 'CLOSED' and ticket.notes and '[RECHAZADA]' in ticket.notes %}
 
-  <div class="inventory-summary-grid" style="margin-top:10px;">
+  <div class="inventory-summary-grid">
     <article class="inventory-meta-item">
       <span class="inventory-meta-label">Estado</span>
       <span class="inventory-meta-value">
-        <span class="status-badge {% if ticket.status == 'OPEN' %}status-warn{% elif ticket.status == 'READY' %}status-ok{% elif closed_with_debt or rejected %}status-bad{% else %}status-neutral{% endif %}">{{ 'Rechazada' if rejected else ('Cerrado con adeudo' if closed_with_debt else ticket.status|status_label) }}</span>
+        {{ estado('REJECTED' if rejected else ('CLOSED_WITH_DEBT' if closed_with_debt else ticket.status), 'Rechazada' if rejected else ('Cerrado con adeudo' if closed_with_debt else ticket.status|status_label)) }}
       </span>
     </article>
 
@@ -148,10 +63,10 @@
   </div>
 </section>
 
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <h3 style="margin-top:0;">Materiales solicitados</h3>
   <div class="table-wrap">
-    <table class="inventory-table" style="min-width:780px;">
+    <table class="tabla">
       <thead>
         <tr>
           <th>Material</th>
@@ -176,7 +91,7 @@
   </div>
 </section>
 
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <h3 style="margin-top:0;">Acciones administrativas</h3>
 
   {% if ticket.status == 'OPEN' %}
@@ -184,7 +99,7 @@
     <h4 style="margin:0;">Entrega de material</h4>
     <form method="post" action="{{ url_for('inventory_requests.admin_mark_ready', ticket_id=ticket.id) }}" style="display:grid; gap:10px;">
       <div class="table-wrap">
-        <table class="inventory-table" style="min-width:780px;">
+        <table class="tabla">
           <thead>
             <tr>
               <th>Material</th>
@@ -210,7 +125,7 @@
         <textarea id="partial_delivery_note" name="partial_delivery_note" rows="2" class="form-control" placeholder="Ejemplo: Se entregaron menos piezas por disponibilidad."></textarea>
       </div>
       <div class="toolbar-actions" style="justify-content:flex-end;">
-        <button type="submit" class="btn btn-gold">Entregar material y marcar listo para recoger</button>
+        <button type="submit" class="btn btn-primario">Entregar material y marcar listo para recoger</button>
       </div>
     </form>
   </div>
@@ -220,7 +135,7 @@
     <form method="post" action="{{ url_for('inventory_requests.admin_reject_ticket', ticket_id=ticket.id) }}" style="display:grid; gap:8px;">
       <textarea name="reject_reason" rows="2" class="form-control" placeholder="Motivo de rechazo (obligatorio)" required></textarea>
       <div class="toolbar-actions" style="justify-content:flex-end;">
-        <button type="submit" class="btn btn-ghost">Rechazar solicitud</button>
+        <button type="submit" class="btn btn-secundario">Rechazar solicitud</button>
       </div>
     </form>
   </div>
@@ -229,7 +144,7 @@
     <h4 style="margin:0;">Registrar devolución y cierre</h4>
     <form method="post" action="{{ url_for('inventory_requests.admin_register_return', ticket_id=ticket.id) }}" style="display:grid; gap:10px;">
       <div class="table-wrap">
-        <table class="inventory-table" style="min-width:780px;">
+        <table class="tabla">
           <thead>
             <tr>
               <th>Material</th>
@@ -255,7 +170,7 @@
         <textarea id="cancel_reason" name="cancel_reason" rows="2" class="form-control" placeholder="Motivo obligatorio" required></textarea>
       </div>
       <div class="toolbar-actions" style="justify-content:flex-end;">
-        <button type="submit" class="btn btn-gold">Guardar devolución (Cerrar)</button>
+        <button type="submit" class="btn btn-primario">Guardar devolución (Cerrar)</button>
       </div>
     </form>
   </div>

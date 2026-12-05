@@ -10,18 +10,11 @@
     <p class="page-subtitle">Consulta, filtra y administra materiales y equipos registrados.</p>
   </div>
 
-  <div class="topbar-right">
+  <div class="topbar-actions">
     <div class="toolbar-actions">
       {% if current_user.is_authenticated and is_admin_role(current_user.role) %}
-      <a href="{{ url_for('inventory.admin_new_material') }}" class="btn btn-gold"><i class="ph ph-plus-circle"></i><span>Nuevo material</span></a>
+      <a href="{{ url_for('inventory.admin_new_material') }}" class="btn btn-primario"><i class="ph ph-plus-circle"></i><span>Nuevo material</span></a>
       {% endif %}
-      <div class="user-chip">
-        <div class="user-avatar">{{ (current_user.email[0] if current_user.is_authenticated else 'U') | upper }}</div>
-        <div class="user-meta">
-          <strong>{{ (current_user.role|role_label) if current_user.is_authenticated else 'Usuario' }}</strong>
-          <span>Acceso institucional</span>
-        </div>
-      </div>
     </div>
   </div>
 </header>
@@ -31,7 +24,6 @@
     <div class="toolbar-group toolbar-group-grow">
       <label for="q">Búsqueda</label>
       <div class="search-box">
-        <i class="ph ph-magnifying-glass search-icon"></i>
         <input type="text" id="q" name="q" value="{{ q }}" placeholder="Buscar por nombre, ubicación, código, serie o notas" autocomplete="off">
       </div>
     </div>
@@ -62,8 +54,8 @@
     </div>
 
     <div class="toolbar-actions">
-      <button type="submit" class="btn btn-gold"><i class="ph ph-funnel"></i><span>Aplicar filtros</span></button>
-      <a href="{{ url_for('inventory.inventory_list') }}" class="btn btn-ghost"><i class="ph ph-x-circle"></i><span>Limpiar</span></a>
+      <button type="submit" class="btn btn-primario"><i class="ph ph-funnel"></i><span>Aplicar filtros</span></button>
+      <a href="{{ url_for('inventory.inventory_list') }}" class="btn btn-secundario"><i class="ph ph-x-circle"></i><span>Limpiar</span></a>
     </div>
 
     {% if current_user.is_authenticated and is_admin_role(current_user.role) %}
@@ -84,7 +76,7 @@
 {% if materials %}
 <section class="table-card">
   <div class="table-wrap">
-    <table class="inventory-table">
+    <table class="tabla">
       <thead>
         <tr>
           <th>Nombre</th><th>Imagen</th>
@@ -105,14 +97,14 @@
             <td>
               {% set preview_img = material_image_map.get(m.id) if material_image_map else None %}
               {% if preview_img %}
-                <img src="{{ preview_img }}" alt="{{ m.name }}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,.08);background:#fff;">
+                <img src="{{ preview_img }}" alt="{{ m.name }}" class="miniatura">
               {% else %}
-                <div style="width:44px;height:44px;border-radius:8px;border:1px dashed var(--stroke);background:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:.72rem;">IMG</div>
+                <div class="miniatura miniatura--vacia">IMG</div>
               {% endif %}
             </td>
             <td>{{ m.career.name if m.career else 'Sin carrera' }}</td>
             <td class="td-center">
-              <span class="status-badge {% if active_state|lower == 'alta' and condition|lower == 'bueno' %}status-ok{% elif active_state|lower == 'baja' %}status-bad{% else %}status-warn{% endif %}">
+              <span class="estado estado--{% if active_state|lower == 'alta' and condition|lower == 'bueno' %}aprobado{% elif active_state|lower == 'baja' %}rechazado{% else %}pendiente{% endif %}">
                 {{ active_state | smart_title }} · {{ condition | smart_title }}
               </span>
             </td>
@@ -136,13 +128,12 @@
 </section>
 {% else %}
 <section class="empty-state empty-state--inventory">
-  <i class="ph ph-package empty-icon"></i>
   <h3>No encontramos materiales con estos filtros</h3>
   <p>Prueba limpiar los filtros o realizar una búsqueda diferente para ver resultados.</p>
   <div class="toolbar-actions" style="justify-content:center; margin-top: 14px;">
-    <a href="{{ url_for('inventory.inventory_list') }}" class="btn btn-ghost"><i class="ph ph-arrow-counter-clockwise"></i><span>Limpiar filtros</span></a>
+    <a href="{{ url_for('inventory.inventory_list') }}" class="btn btn-secundario"><i class="ph ph-arrow-counter-clockwise"></i><span>Limpiar filtros</span></a>
     {% if current_user.is_authenticated and is_admin_role(current_user.role) %}
-    <a href="{{ url_for('inventory.admin_new_material') }}" class="btn btn-gold"><i class="ph ph-plus-circle"></i><span>Registrar material</span></a>
+    <a href="{{ url_for('inventory.admin_new_material') }}" class="btn btn-primario"><i class="ph ph-plus-circle"></i><span>Registrar material</span></a>
     {% endif %}
   </div>
 </section>

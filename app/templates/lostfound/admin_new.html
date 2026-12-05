@@ -3,33 +3,6 @@
 {% block title %}Nuevo registro de objetos{% endblock %}
 
 {% block content %}
-<style>
-.lostfound-file-box{
-  border:1px dashed rgba(0,0,0,.18);
-  border-radius: 12px;
-  padding: 12px;
-  background: rgba(255,255,255,.6);
-}
-
-.lostfound-file-trigger{
-  width: 100%;
-  justify-content: center;
-}
-
-.lostfound-file-summary{
-  margin-top: 10px;
-  font-size: .9rem;
-  color: var(--text-dim);
-}
-
-.lostfound-file-preview{
-  margin-top: 10px;
-  max-width: 260px;
-  border-radius: 10px;
-  border: 1px solid var(--stroke);
-  display: none;
-}
-</style>
 <header class="topbar">
   <div class="topbar-left">
     <p class="page-kicker">Objetos perdidos</p>
@@ -53,11 +26,11 @@
       <label for="evidence_file">Foto de evidencia (opcional)</label>
       <div class="lostfound-file-box">
         <input class="form-control" id="evidence_file" type="file" name="evidence_file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none;">
-        <button type="button" class="btn btn-ghost lostfound-file-trigger" id="lostfoundFileTrigger">Seleccionar imagen</button>
+        <button type="button" class="btn btn-secundario lostfound-file-trigger" id="lostfoundFileTrigger">Seleccionar imagen</button>
         <div class="lostfound-file-summary" id="lostfoundFileSummary">Sin imagen seleccionada.</div>
         <img id="lostfoundFilePreview" class="lostfound-file-preview" alt="Vista previa de evidencia">
       </div>
-      <small style="display:block; margin-top:6px; color:var(--text-dim);">Formatos permitidos: JPG, PNG, WEBP. Máximo 5 MB.</small>
+      <small class="field-hint">Formatos permitidos: JPG, PNG, WEBP. Máximo 5 MB.</small>
     </div>
 
     <div class="toolbar-group" style="grid-column: 1 / -1;">
@@ -66,8 +39,8 @@
     </div>
 
     <div class="toolbar-actions" style="grid-column: 1 / -1;">
-      <button type="submit" class="btn btn-gold"><i class="ph ph-plus-circle"></i><span>Crear</span></button>
-      <a class="btn btn-ghost" href="{{ url_for('lostfound.list_items') }}"><i class="ph ph-arrow-left"></i><span>Volver</span></a>
+      <button type="submit" class="btn btn-primario"><i class="ph ph-plus-circle"></i><span>Crear</span></button>
+      <a class="btn btn-secundario" href="{{ url_for('lostfound.list_items') }}"><i class="ph ph-arrow-left"></i><span>Volver</span></a>
     </div>
   </form>
 </section>

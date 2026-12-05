@@ -2,6 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Solicitud de material", url_for('inventory_requests.my_daily_request')), ("Detalle", url_for('inventory_requests.my_ticket_detail', ticket_id=ticket.id))] %}
 {% block title %}Detalle de solicitud{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
 <header class="topbar">
   <div class="topbar-left">
@@ -10,13 +11,13 @@
     <p class="page-subtitle">Consulta los materiales solicitados y el resultado del cierre.</p>
   </div>
   <div class="topbar-actions">
-    <a href="{{ url_for('inventory_requests.my_daily_request') }}" class="btn btn-ghost">Volver</a>
+    <a href="{{ url_for('inventory_requests.my_daily_request') }}" class="btn btn-secundario">Volver</a>
   </div>
 </header>
 
 <section class="table-card">
   {% set return_registered = ticket.notes and '[DEVOLUCION_REGISTRADA]' in ticket.notes %}
-  <p><strong>Estado:</strong> <span class="status-badge {% if ticket_meta.rejected %}status-bad{% elif ticket_meta.closed_with_debt %}status-warn{% elif ticket.status == 'READY' %}status-ok{% elif ticket.status == 'OPEN' %}status-warn{% else %}status-neutral{% endif %}">{{ ticket_meta.status_label }}</span></p>
+  <p><strong>Estado:</strong> {{ estado('REJECTED' if ticket_meta.rejected else ('CLOSED_WITH_DEBT' if ticket_meta.closed_with_debt else ticket.status), ticket_meta.status_label) }}</p>
   <p><strong>Motivo:</strong> {{ ticket_meta.base_reason }}</p>
   {% if ticket_meta.rejected_reason %}
   <p><strong>Motivo de rechazo:</strong> {{ ticket_meta.rejected_reason }}</p>
@@ -36,10 +37,10 @@
   </p>
 </section>
 
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <h3 style="margin:0 0 12px 0;">Materiales solicitados</h3>
   <div class="table-wrap">
-    <table class="inventory-table" style="min-width:760px;">
+    <table class="tabla">
       <thead>
         <tr>
           <th>Material</th>
@@ -65,13 +66,13 @@
   </div>
 </section>
 
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <h3 style="margin:0 0 12px 0;">Adeudos relacionados</h3>
   {% if related_debts|length == 0 %}
     <p>Sin adeudos relacionados a esta solicitud.</p>
   {% else %}
     <div class="table-wrap">
-      <table class="inventory-table" style="min-width:760px;">
+      <table class="tabla">
         <thead>
           <tr>
             <th>Material</th>

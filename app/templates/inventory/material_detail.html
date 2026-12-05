@@ -3,22 +3,6 @@
 {% block title %}Detalle de material{% endblock %}
 
 {% block content %}
-<style>
-  .material-detail-table td{
-    vertical-align: top;
-    word-break: break-word;
-  }
-  @media (max-width: 900px){
-    .material-detail-actions{
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .material-detail-actions .btn{
-      width: 100%;
-      justify-content: center;
-    }
-  }
-</style>
 <header class="topbar">
   <div class="topbar-left">
     <p class="page-kicker">Inventario</p>
@@ -37,13 +21,13 @@
 
 <section class="table-card" style="margin-bottom:18px;">
   <div class="toolbar-actions material-detail-actions" style="margin-bottom: 12px;">
-    <a class="btn btn-ghost" href="{{ url_for('inventory.inventory_list') }}"><i class="ph ph-arrow-left"></i><span>Volver al inventario</span></a>
+    <a class="btn btn-secundario" href="{{ url_for('inventory.inventory_list') }}"><i class="ph ph-arrow-left"></i><span>Volver al inventario</span></a>
     {% if current_user.is_authenticated and is_admin_role(current_user.role) %}
-    <a class="btn btn-gold" href="{{ url_for('inventory.admin_edit_material', material_id=material.id) }}"><i class="ph ph-pencil-simple"></i><span>Editar</span></a>
+    <a class="btn btn-primario" href="{{ url_for('inventory.admin_edit_material', material_id=material.id) }}"><i class="ph ph-pencil-simple"></i><span>Editar</span></a>
     {% endif %}
   </div>
   <div class="table-wrap">
-    <table class="inventory-table material-detail-table">
+    <table class="tabla material-detail-table">
       <tbody>
         <tr><td><strong>ID interno</strong></td><td>{{ material.id }}</td></tr>
         <tr><td><strong>Ubicación</strong></td><td>{{ material.location | smart_title }}</td></tr>
@@ -53,9 +37,9 @@
         <tr><td><strong>Serie</strong></td><td>{{ material.serial or '-' }}</td></tr>
         <tr><td><strong>Observaciones</strong></td><td>{{ material.notes or 'Sin observaciones' }}</td></tr>
         {% if material_image_src %}
-          <tr><td><strong>Imagen</strong></td><td><img src="{{ material_image_src }}" alt="{{ material.name }}" style="max-width:340px;width:100%;border-radius:10px;border:1px solid rgba(0,0,0,.08);background:#fff;"></td></tr>
+          <tr><td><strong>Imagen</strong></td><td><img src="{{ material_image_src }}" alt="{{ material.name }}" class="imagen-ficha"></td></tr>
         {% else %}
-          <tr><td><strong>Imagen</strong></td><td><div style="max-width:340px;width:100%;height:180px;border-radius:10px;border:1px dashed var(--stroke);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.45);color:var(--text-dim);">Sin imagen disponible</div></td></tr>
+          <tr><td><strong>Imagen</strong></td><td><div class="imagen-ficha miniatura--vacia imagen-ficha--vacia">Sin imagen disponible</div></td></tr>
         {% endif %}
         {% if material.tutorial_url %}
           <tr><td><strong>Manual</strong></td><td><a class="item-link" target="_blank" rel="noopener noreferrer" href="{{ material.tutorial_url }}">{{ material.tutorial_url }}</a></td></tr>

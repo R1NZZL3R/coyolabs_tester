@@ -699,3 +699,25 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--arena-2); c
 .report-table{ min-width:900px; }
 .form-control.input-corto{ width:100px; }
 .form-control.input-medio{ width:100%; max-width:340px; }
+
+/* ---------- Módulos por retirar (solo lo funcional) ---------- */
+.miniatura{ width:44px; height:44px; object-fit:cover; border:1px solid var(--filete); }
+.miniatura--vacia{ display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--piedra); border-style:dashed; }
+.texto-libre{ margin-top:8px; white-space:pre-wrap; }
+.aviso-flotante{ position:fixed; right:16px; bottom:16px; z-index:300; padding:10px 14px; background:var(--papel); border:1px solid var(--filete); border-left:4px solid var(--carmin); }
+#toast.toast{ position:fixed; right:16px; bottom:16px; z-index:300; padding:10px 14px; background:var(--papel); border:1px solid var(--filete); border-left:4px solid var(--verde); visibility:hidden; }
+#toast.toast.show{ visibility:visible; }
+.out-of-stock{ opacity:.5; cursor:not-allowed; }
+.material-image-block{ display:grid; grid-template-columns:120px minmax(0, 1fr); gap:12px; align-items:start; }
+.material-image-preview{ display:flex; align-items:center; justify-content:center; width:110px; height:110px; overflow:hidden; border:1px dashed var(--borde-campo); }
+.material-image-preview img{ width:100%; height:100%; object-fit:cover; }
+.material-file-input{ position:absolute; width:1px; height:1px; opacity:0; }
+.material-file-button{ display:inline-flex; padding:8px 14px; border:1px solid var(--noche); cursor:pointer; }
+.lostfound-file-preview{ display:none; max-width:260px; margin-top:8px; }
+.lostfound-evidence-img{ display:block; width:100%; max-width:760px; }
+.lostfound-feed{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:24px; }
+.lostfound-card{ display:flex; flex-direction:column; gap:8px; padding-top:8px; border-top:1px solid var(--filete-fuerte); }
+.lostfound-card-image{ width:100%; height:180px; object-fit:cover; }
+.imagen-ficha{ width:100%; max-width:340px; border:1px solid var(--filete); }
+.imagen-ficha--vacia{ height:180px; }
+small.field-hint{ display:block; margin-top:6px; }

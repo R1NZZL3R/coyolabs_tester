@@ -2,57 +2,8 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Impresiones 3D admin", url_for('print3d.admin_list')), ("Solicitud #" ~ job.id, url_for('print3d.admin_detail', job_id=job.id))] %}
 {% block title %}Gestionar solicitud 3D #{{ job.id }}{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
-<style>
-.print3d-summary-card {
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.75));
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
-}
-
-.print3d-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(220px, 1fr));
-  gap: 12px;
-}
-
-.print3d-meta-item {
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 12px;
-  padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.75);
-}
-
-.print3d-meta-label {
-  display: block;
-  font-size: .78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  color: var(--text-dim, #728078);
-  margin-bottom: 4px;
-}
-
-.print3d-meta-value {
-  color: var(--text, #1d2a22);
-  font-weight: 600;
-  word-break: break-word;
-}
-
-.print3d-text-block {
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 12px;
-  padding: 12px;
-  background: rgba(255, 255, 255, 0.78);
-}
-
-@media (max-width: 900px) {
-  .print3d-summary-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
 <header class="topbar">
   <div class="topbar-left">
     <p class="page-kicker">Impresiones 3D</p>
@@ -63,19 +14,19 @@
 
 <section class="toolbar-card">
   <div class="toolbar-actions">
-    <a href="{{ url_for('print3d.admin_list') }}" class="btn btn-ghost">Volver al listado</a>
-    <a href="{{ url_for('print3d.download_file', job_id=job.id) }}" class="btn btn-ghost">Descargar archivo</a>
+    <a href="{{ url_for('print3d.admin_list') }}" class="btn btn-secundario">Volver al listado</a>
+    <a href="{{ url_for('print3d.download_file', job_id=job.id) }}" class="btn btn-secundario">Descargar archivo</a>
   </div>
 </section>
 
-<section class="table-card print3d-summary-card" style="margin-top:16px;">
+<section class="table-card print3d-summary-card">
   <h3 style="margin-top:0;">Resumen de la solicitud</h3>
 
-  <div class="print3d-summary-grid" style="margin-top:10px;">
+  <div class="print3d-summary-grid">
     <article class="print3d-meta-item">
       <span class="print3d-meta-label">Estado</span>
       <span class="print3d-meta-value">
-        <span class="status-badge {{ status_badge_class(job.status) }}">{{ job.status|status_label }}</span>
+        {{ estado(job.status) }}
       </span>
     </article>
 
@@ -107,7 +58,7 @@
   </div>
 </section>
 
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <h3 style="margin-top:0;">Cotización (costo estimado)</h3>
   <p class="page-subtitle" style="margin-top:0;">Primero se cotiza (gramos y costo estimado), luego continúa a proceso, listo y entregado.</p>
   <form method="post" action="{{ url_for('print3d.admin_set_status', job_id=job.id) }}" class="toolbar" style="grid-template-columns: repeat(2, minmax(220px,1fr)); gap:10px;">
@@ -122,12 +73,12 @@
       <input class="form-control" type="text" value="{{ ('$' ~ ('%.2f'|format(job.total_estimated))) if job.total_estimated is not none else 'Se calcula automáticamente' }}" readonly>
     </div>
     <div class="toolbar-actions" style="grid-column:1/-1;">
-      <button type="submit" class="btn btn-gold">Guardar cotización</button>
+      <button type="submit" class="btn btn-primario">Guardar cotización</button>
     </div>
   </form>
 </section>
 
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <h3 style="margin-top:0;">Acciones de estado</h3>
   <div class="toolbar-actions" style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start;">
     {% if job.status == 'REQUESTED' %}
@@ -135,7 +86,7 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="status" value="QUOTED">
       <input type="hidden" name="estimated_grams" value="{{ ('%.2f'|format(job.grams_estimated)) if job.grams_estimated is not none else '' }}">
-      <button type="submit" class="btn btn-gold">Marcar como cotizado</button>
+      <button type="submit" class="btn btn-primario">Marcar como cotizado</button>
     </form>
     {% endif %}
 
@@ -144,7 +95,7 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="status" value="IN_PROGRESS">
       <input type="hidden" name="estimated_grams" value="{{ ('%.2f'|format(job.grams_estimated)) if job.grams_estimated is not none else '' }}">
-      <button type="submit" class="btn btn-gold">Iniciar impresión</button>
+      <button type="submit" class="btn btn-primario">Iniciar impresión</button>
     </form>
     {% endif %}
 
@@ -153,7 +104,7 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="status" value="READY">
       <input type="hidden" name="estimated_grams" value="{{ ('%.2f'|format(job.grams_estimated)) if job.grams_estimated is not none else '' }}">
-      <button type="submit" class="btn btn-gold">Marcar listo</button>
+      <button type="submit" class="btn btn-primario">Marcar listo</button>
     </form>
     {% endif %}
 
@@ -162,7 +113,7 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="status" value="READY_FOR_PICKUP">
       <input type="hidden" name="estimated_grams" value="{{ ('%.2f'|format(job.grams_estimated)) if job.grams_estimated is not none else '' }}">
-      <button type="submit" class="btn btn-gold">Listo para recoger</button>
+      <button type="submit" class="btn btn-primario">Listo para recoger</button>
     </form>
     {% endif %}
 
@@ -170,16 +121,16 @@
     <form method="post" action="{{ url_for('print3d.admin_set_status', job_id=job.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="status" value="DELIVERED">
-      <button type="submit" class="btn btn-gold">Marcar entregado</button>
+      <button type="submit" class="btn btn-primario">Marcar entregado</button>
     </form>
     {% endif %}
 
     {% if 'CANCELED' in allowed_next %}
-    <form method="post" action="{{ url_for('print3d.admin_set_status', job_id=job.id) }}" style="min-width:320px;">
+    <form method="post" action="{{ url_for('print3d.admin_set_status', job_id=job.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="status" value="CANCELED">
       <textarea class="form-control" name="admin_note" rows="2" placeholder="Motivo de rechazo/cancelación" required></textarea>
-      <button type="submit" class="btn btn-ghost" style="margin-top:6px;">Rechazar / Cancelar</button>
+      <button type="submit" class="btn btn-secundario" style="margin-top:6px;">Rechazar / Cancelar</button>
     </form>
     {% endif %}
   </div>

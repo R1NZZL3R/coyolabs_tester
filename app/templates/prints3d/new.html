@@ -3,37 +3,6 @@
 {% block title %}Nueva solicitud 3D{% endblock %}
 
 {% block content %}
-<style>
-.print3d-file-box{
-  border:1px dashed rgba(0,0,0,.18);
-  border-radius: 12px;
-  padding: 12px;
-  background: rgba(255,255,255,.6);
-}
-
-.print3d-file-trigger{
-  width: 100%;
-  justify-content: center;
-}
-
-.print3d-file-summary{
-  margin-top: 10px;
-  font-size: .9rem;
-  color: var(--text-dim);
-}
-
-.print3d-file-list{
-  margin-top: 8px;
-  padding-left: 16px;
-  display:flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.print3d-file-list li{
-  line-height: 1.25;
-}
-</style>
 <header class="topbar">
   <div class="topbar-left">
     <p class="page-kicker">Impresiones 3D</p>
@@ -48,7 +17,6 @@
     <div class="toolbar-group">
       <label for="title">Título de la solicitud</label>
       <div class="search-box">
-        <i class="ph ph-cube search-icon"></i>
         <input id="title" type="text" name="title" maxlength="180" required placeholder="Ejemplo: Soporte para sensor">
       </div>
     </div>
@@ -62,17 +30,17 @@
       <label for="model_file">Archivo 3D</label>
       <div class="print3d-file-box">
         <input class="form-control" id="model_file" type="file" name="model_file" required accept=".stl,.obj,.3mf,.gcode" multiple style="display:none;">
-        <button type="button" class="btn btn-ghost print3d-file-trigger" id="print3dFileTrigger">Seleccionar archivos (.stl, .obj, etc.)</button>
+        <button type="button" class="btn btn-secundario print3d-file-trigger" id="print3dFileTrigger">Seleccionar archivos (.stl, .obj, etc.)</button>
         <div class="print3d-file-summary" id="print3dFileSummary">Sin archivos seleccionados.</div>
         <ul class="print3d-file-list" id="print3dFileList"></ul>
       </div>
-      <small style="display:block; margin-top:6px; color:var(--text-dim);">Formatos permitidos: STL, OBJ, 3MF, GCODE. Máximo 25 MB por archivo. Hasta 15 archivos por solicitud.</small>
-      <small style="display:block; margin-top:6px; color:var(--text-dim); font-weight:600;">Límite operativo actual: máximo 2 solicitudes activas por usuario.</small>
+      <small class="field-hint">Formatos permitidos: STL, OBJ, 3MF, GCODE. Máximo 25 MB por archivo. Hasta 15 archivos por solicitud.</small>
+      <small class="field-hint">Límite operativo actual: máximo 2 solicitudes activas por usuario.</small>
     </div>
 
     <div class="toolbar-actions">
-      <button type="submit" class="btn btn-gold">Crear solicitud</button>
-      <a href="{{ url_for('print3d.my_jobs') }}" class="btn btn-ghost">Cancelar</a>
+      <button type="submit" class="btn btn-primario">Crear solicitud</button>
+      <a href="{{ url_for('print3d.my_jobs') }}" class="btn btn-secundario">Cancelar</a>
     </div>
   </form>
 </section>
@@ -89,15 +57,7 @@
   function showToast(message) {
     const toast = document.createElement("div");
     toast.textContent = message;
-    toast.style.position = "fixed";
-    toast.style.right = "16px";
-    toast.style.bottom = "16px";
-    toast.style.padding = "10px 14px";
-    toast.style.background = "#c85b5b";
-    toast.style.color = "#fff";
-    toast.style.borderRadius = "10px";
-    toast.style.zIndex = "9999";
-    toast.style.boxShadow = "0 10px 24px rgba(0,0,0,.2)";
+    toast.className = "aviso-flotante";
     document.body.appendChild(toast);
     setTimeout(() => toast.remove(), 1700);
   }

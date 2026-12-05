@@ -3,24 +3,6 @@
 {% block title %}Nueva publicación{% endblock %}
 
 {% block content %}
-<style>
-.forum-new-form{
-  display: grid;
-  gap: 12px;
-}
-
-.forum-new-actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-@media (max-width: 768px){
-  .forum-new-actions .btn{
-    width: 100%;
-  }
-}
-</style>
 <header class="topbar">
   <div class="topbar-left">
     <p class="page-kicker">Foro</p>
@@ -33,7 +15,6 @@
     <div class="toolbar-group">
       <label for="post_title">Título</label>
       <div class="search-box">
-        <i class="ph ph-note-pencil search-icon"></i>
         <input id="post_title" type="text" name="title" maxlength="180" required>
       </div>
     </div>
@@ -56,8 +37,8 @@
     </div>
 
     <div class="forum-new-actions">
-      <button class="btn btn-gold" type="submit">Publicar</button>
-      <a class="btn btn-ghost" href="{{ url_for('forum.forum_home') }}">Cancelar</a>
+      <button class="btn btn-primario" type="submit">Publicar</button>
+      <a class="btn btn-secundario" href="{{ url_for('forum.forum_home') }}">Cancelar</a>
     </div>
   </form>
 </section>

@@ -2,6 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Solicitud de material", url_for('inventory_requests.my_daily_request'))] %}
 {% block title %}Solicitud de material{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
 <header class="topbar">
   <div class="topbar-left">
@@ -11,183 +12,18 @@
   </div>
   {% if is_admin_role(current_user.role) %}
   <div class="topbar-actions">
-    <a href="{{ url_for('inventory_requests.admin_daily_requests') }}" class="btn btn-gold">Administrar solicitudes de material</a>
-    <a href="{{ url_for('inventory_requests.admin_daily_requests') }}" class="btn btn-ghost">Abrir cola operativa</a>
+    <a href="{{ url_for('inventory_requests.admin_daily_requests') }}" class="btn btn-primario">Administrar solicitudes de material</a>
+    <a href="{{ url_for('inventory_requests.admin_daily_requests') }}" class="btn btn-secundario">Abrir cola operativa</a>
   </div>
   {% endif %}
 </header>
 
-<style>
-.material-search {
-  position: relative;
-  margin-bottom: 12px;
-}
-
-#materialSearch { min-height: 54px; }
-
-.autocomplete-list {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  width: 100%;
-  background: white;
-  border-radius: 10px;
-  max-height: 220px;
-  overflow: auto;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-  z-index: 20;
-  border: 1px solid rgba(0,0,0,0.06);
-}
-
-.autocomplete-item {
-  padding: 10px 12px;
-  cursor: pointer;
-  transition: background .15s ease;
-}
-
-.autocomplete-item:hover {
-  background: #f1ede4;
-}
-
-.autocomplete-empty {
-  padding: 10px 12px;
-  color: var(--text-dim, #728078);
-  font-size: 13px;
-}
-
-.autocomplete-item.out-of-stock {
-  cursor: not-allowed;
-  background: rgba(207, 77, 77, 0.06);
-}
-
-.autocomplete-item.out-of-stock:hover {
-  background: rgba(207, 77, 77, 0.1);
-}
-
-.cart-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cart-empty {
-  padding: 14px;
-  border: 1px dashed rgba(0,0,0,0.12);
-  border-radius: 10px;
-  color: var(--text-dim, #728078);
-  background: rgba(255,255,255,0.5);
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #f7f4ec;
-  margin-bottom: 2px;
-  animation: fadeIn .2s ease;
-  border: 1px solid rgba(0,0,0,0.05);
-}
-
-.cart-item-left {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.cart-item-name {
-  font-weight: 600;
-  color: var(--text);
-  word-break: break-word;
-}
-
-.cart-item-meta {
-  font-size: 12px;
-  color: var(--text-dim, #728078);
-}
-
-.cart-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.qty-btn {
-  width: 32px;
-  min-height: 32px;
-  height: 32px;
-  border-radius: 10px;
-  padding: 0;
-  cursor: pointer;
-  font-weight: 800;
-  transition: transform .12s ease;
-}
-
-.qty-btn:hover {
-  transform: translateY(-1px);
-}
-
-.qty-btn:active {
-  transform: scale(0.96);
-}
-
-.qty-value {
-  min-width: 24px;
-  text-align: center;
-  font-weight: 700;
-}
-
-.cart-summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(255,255,255,0.65);
-  border: 1px solid rgba(0,0,0,0.05);
-}
-
-.cart-summary strong {
-  color: var(--text);
-}
-
-.toast {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  background: #1f7a4f;
-  color: white;
-  padding: 10px 16px;
-  border-radius: 8px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px);
-  transition: .25s ease;
-  z-index: 50;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-</style>
 
 <section class="table-card">
   <h3 style="margin:0 0 12px 0;">Agregar materiales a la solicitud</h3>
   <form method="post" action="{{ url_for('inventory_requests.add_to_daily_request') }}" data-form-mode="create">
     <div class="material-search">
       <div class="search-box">
-        <i class="ph ph-magnifying-glass search-icon"></i>
         <input type="text" id="materialSearch" placeholder="Buscar material por nombre, código o ubicación">
       </div>
       <div id="autocompleteList" class="autocomplete-list"></div>
@@ -208,20 +44,20 @@
     </div>
 
     <div style="display:flex; justify-content:flex-end; margin-top:10px; gap:8px;">
-      <button type="button" id="clearCartBtn" class="btn btn-ghost">Vaciar carrito</button>
-      <button type="submit" class="btn btn-gold">Guardar solicitud</button>
+      <button type="button" id="clearCartBtn" class="btn btn-secundario">Vaciar carrito</button>
+      <button type="submit" class="btn btn-primario">Guardar solicitud</button>
     </div>
 
     <div id="cartHiddenInputs"></div>
   </form>
 </section>
 
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <h3 style="margin:0 0 12px 0;">Última solicitud activa</h3>
   {% if not today_ticket %}
     <p>No tienes solicitudes activas por el momento.</p>
   {% else %}
-    <p><strong>Solicitud #{{ today_ticket.id }}</strong> · Estado: <span class="status-badge {% if today_ticket_meta.rejected %}status-bad{% elif today_ticket_meta.closed_with_debt %}status-warn{% elif today_ticket.status == 'READY' %}status-ok{% elif today_ticket.status == 'OPEN' %}status-warn{% else %}status-neutral{% endif %}">{{ today_ticket_meta.status_label }}</span></p>
+    <p><strong>Solicitud #{{ today_ticket.id }}</strong> · Estado: {{ estado('REJECTED' if today_ticket_meta.rejected else ('CLOSED_WITH_DEBT' if today_ticket_meta.closed_with_debt else today_ticket.status), today_ticket_meta.status_label) }}</p>
     <p><strong>Motivo:</strong> {{ today_ticket_meta.base_reason }}</p>
     {% if today_ticket_meta.rejected_reason %}
     <p><strong>Motivo de rechazo:</strong> {{ today_ticket_meta.rejected_reason }}</p>
@@ -230,7 +66,7 @@
     <p><strong>Nota administrativa:</strong> {{ today_ticket_meta.partial_delivery_note }}</p>
     {% endif %}
     <div class="table-wrap">
-      <table class="inventory-table" style="min-width:700px;">
+      <table class="tabla">
         <thead>
           <tr>
             <th>Material</th>
@@ -250,13 +86,13 @@
   {% endif %}
 </section>
 
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <h3 style="margin:0 0 12px 0;">Historial reciente</h3>
   {% if history|length == 0 %}
     <p>Sin historial de solicitudes.</p>
   {% else %}
     <div class="table-wrap">
-      <table class="inventory-table" style="min-width:850px;">
+      <table class="tabla">
         <thead>
           <tr>
             <th>Solicitud</th>
@@ -274,12 +110,12 @@
             <td>{{ t.request_date }}</td>
             {% set m = history_meta.get(t.id) %}
             <td>
-              <span class="status-badge {% if m and m.rejected %}status-bad{% elif m and m.closed_with_debt %}status-warn{% elif t.status == 'READY' %}status-ok{% elif t.status == 'OPEN' %}status-warn{% else %}status-neutral{% endif %}">{{ m.status_label if m else (t.status|status_label) }}</span>
+              {{ estado('REJECTED' if m and m.rejected else ('CLOSED_WITH_DEBT' if m and m.closed_with_debt else t.status), m.status_label if m else (t.status|status_label)) }}
             </td>
             <td>{{ m.base_reason if m else '-' }}</td>
             <td>{{ t.items|length }}</td>
             <td>
-              <a href="{{ url_for('inventory_requests.my_ticket_detail', ticket_id=t.id) }}" class="btn btn-ghost" style="min-height:34px; padding:6px 10px;">Consultar</a>
+              <a href="{{ url_for('inventory_requests.my_ticket_detail', ticket_id=t.id) }}" class="btn btn-secundario btn-sm">Consultar</a>
             </td>
           </tr>
           {% endfor %}
@@ -339,7 +175,7 @@ function renderSuggestions(query = "") {
             ${available} disponibles${inCart > 0 ? ` · en carrito: ${inCart}` : ""}
           </div>
         </div>
-        <div style="font-size:12px; font-weight:600; ${isOut ? 'color:#cf4d4d;' : 'opacity:.7;'}">
+        <div class="${isOut ? 'error-text' : 'field-hint'}">
           ${isOut ? 'Sin stock' : 'Agregar'}
         </div>
       </div>
@@ -455,9 +291,9 @@ function renderCart() {
         <div class="cart-item-meta">Disponibles: ${item.pieces_qty}</div>
       </div>
       <div class="cart-controls">
-        <button type="button" class="btn btn-ghost qty-btn" data-action="dec" data-id="${id}">-</button>
+        <button type="button" class="btn btn-secundario qty-btn" data-action="dec" data-id="${id}">-</button>
         <span class="qty-value">${item.qty}</span>
-        <button type="button" class="btn btn-ghost qty-btn" data-action="inc" data-id="${id}">+</button>
+        <button type="button" class="btn btn-secundario qty-btn" data-action="inc" data-id="${id}">+</button>
       </div>
     `;
 

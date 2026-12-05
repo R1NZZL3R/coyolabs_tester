@@ -2,7 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Software", url_for('software.list_software')), ("Nuevo", url_for('software.admin_new'))] %}
 {% block title %}Nuevo software{% endblock %}
 {% block content %}
-<header class="topbar"><div class="topbar-left"><p class="page-kicker">Software instalado</p><h1>Registrar software por salón/laboratorio</h1><p class="page-subtitle">Registra software instalado en espacios como B003, B004 y otros laboratorios.</p></div><div class="topbar-actions"><a href="{{ url_for('software.list_software') }}" class="btn btn-ghost">Catálogo de software</a></div></header>
+<header class="topbar"><div class="topbar-left"><p class="page-kicker">Software instalado</p><h1>Registrar software por salón/laboratorio</h1><p class="page-subtitle">Registra software instalado en espacios como B003, B004 y otros laboratorios.</p></div><div class="topbar-actions"><a href="{{ url_for('software.list_software') }}" class="btn btn-secundario">Catálogo de software</a></div></header>
 
 <section class="toolbar-card">
   <form method="post" class="toolbar" style="grid-template-columns: repeat(2, minmax(280px, 1fr));" data-form-mode="create">
@@ -11,7 +11,7 @@
     <div class="toolbar-group"><label for="version">Versión (opcional)</label><div class="search-box"><i class="ph ph-git-branch search-icon"></i><input id="version" type="text" name="version" placeholder="Ejemplo: 2026.1"></div></div>
     <div class="toolbar-group"><label for="license_type">Tipo de licencia (opcional)</label><div class="search-box"><i class="ph ph-seal-check search-icon"></i><input id="license_type" type="text" name="license_type" placeholder="Ejemplo: Institucional"></div></div>
     <div class="toolbar-group" style="grid-column: 1 / -1;"><label for="notes">Notas (opcional)</label><textarea class="form-control" id="notes" name="notes" rows="4" placeholder="Detalles adicionales, requisitos o comentarios"></textarea></div>
-    <div class="toolbar-actions" style="grid-column: 1 / -1;"><button type="submit" class="btn btn-gold">Guardar</button><a href="{{ url_for('software.list_software') }}" class="btn btn-ghost">Volver</a></div>
+    <div class="toolbar-actions" style="grid-column: 1 / -1;"><button type="submit" class="btn btn-primario">Guardar</button><a href="{{ url_for('software.list_software') }}" class="btn btn-secundario">Volver</a></div>
   </form>
 </section>
 {% endblock %}
