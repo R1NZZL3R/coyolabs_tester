@@ -759,7 +759,7 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--fondo); col
 .form-control.input-medio{ width:100%; max-width:340px; }
 
 /* ---------- Módulos por retirar (solo lo funcional) ---------- */
-.miniatura{ width:44px; height:44px; object-fit:cover; border:1px solid var(--linea); }
+.miniatura{ width:44px; height:44px; object-fit:cover; border:1px solid var(--linea); border-radius:var(--radio); }
 .miniatura--vacia{ display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--texto-2); border-style:dashed; }
 .texto-libre{ margin-top:8px; white-space:pre-wrap; }
 .aviso-flotante{ position:fixed; right:16px; bottom:16px; z-index:300; padding:10px 14px; background:var(--superficie); border:1px solid var(--linea); border-left:4px solid var(--error); }
@@ -767,15 +767,18 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--fondo); col
 #toast.toast.show{ visibility:visible; }
 .out-of-stock{ opacity:.5; cursor:not-allowed; }
 .material-image-block{ display:grid; grid-template-columns:120px minmax(0, 1fr); gap:12px; align-items:start; }
-.material-image-preview{ display:flex; align-items:center; justify-content:center; width:110px; height:110px; overflow:hidden; border:1px dashed var(--borde-campo); }
+.material-image-preview{ border-radius:var(--radio-campo); display:flex; align-items:center; justify-content:center; width:110px; height:110px; overflow:hidden; border:1px dashed var(--borde-campo); }
 .material-image-preview img{ width:100%; height:100%; object-fit:cover; }
 .material-file-input{ position:absolute; width:1px; height:1px; opacity:0; }
-.material-file-button{ display:inline-flex; padding:8px 14px; border:1px solid var(--texto); cursor:pointer; }
+.material-file-button{ display:inline-flex; padding:8px 14px; border:1px solid var(--verde); border-radius:var(--radio); color:var(--bosque); cursor:pointer; }
 .lostfound-file-preview{ display:none; max-width:260px; margin-top:8px; }
 .lostfound-evidence-img{ display:block; width:100%; max-width:760px; }
-.lostfound-feed{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:24px; }
-.lostfound-card{ display:flex; flex-direction:column; gap:8px; padding-top:8px; border-top:1px solid var(--linea); }
-.lostfound-card-image{ width:100%; height:180px; object-fit:cover; }
+.lostfound-feed{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap:16px; margin-bottom:24px; }
+.lostfound-card{ display:flex; flex-direction:column; gap:8px; min-width:0; padding:14px; background:var(--superficie); border:1px solid var(--linea); border-radius:var(--radio-tarjeta); box-shadow:var(--sombra); }
+.lostfound-card-image{ width:100%; height:180px; object-fit:cover; border-radius:var(--radio-campo); }
 .imagen-ficha{ width:100%; max-width:340px; border:1px solid var(--linea); }
 .imagen-ficha--vacia{ height:180px; }
 small.field-hint{ display:block; margin-top:6px; }
+/* Tarjetas anidadas (foro): sin doble sombra. */
+.table-card .toolbar-card{ box-shadow:none; }
+a.toolbar-card{ display:block; color:var(--texto); }
