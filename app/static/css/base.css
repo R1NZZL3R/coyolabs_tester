@@ -622,3 +622,41 @@ input:disabled, select:disabled, textarea:disabled{ background:var(--arena-2); c
   .time-range-row{ grid-template-columns:minmax(0, 1fr); }
   .clock-picker-dialog{ padding:12px; }
 }
+
+/* ---------- Usuarios, perfiles y administración ---------- */
+.form-en-linea{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.form-en-linea .select-wrap{ min-width:180px; }
+.users-admin-quick-actions{ display:flex; flex-wrap:wrap; gap:4px; min-width:180px; }
+[data-autocompletar]{ position:relative; }
+.autocomplete-list{ position:absolute; top:100%; left:0; right:0; z-index:30; max-height:240px; overflow:auto; background:var(--papel); }
+.autocomplete-list:not(:empty){ border:1px solid var(--noche); }
+.autocomplete-item{ display:block; width:100%; padding:8px 12px; background:none; border:0; border-bottom:1px solid var(--filete); text-align:left; cursor:pointer; }
+.autocomplete-item:hover{ background:var(--arena-2); }
+.autocomplete-item strong, .autocomplete-item-title{ display:block; font-weight:600; }
+.autocomplete-item-meta{ color:var(--piedra); font-size:13px; }
+.autocomplete-empty{ padding:10px 12px; color:var(--piedra); }
+
+.profile-layout{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0 32px; }
+.profile-panel{ min-width:0; }
+.profile-panel-subtitle{ margin-bottom:12px; color:var(--piedra); }
+.profile-section-title{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+.profile-kv-item{ display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--filete); }
+.profile-kv-item strong{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--piedra); }
+.profile-kv-item span{ text-align:right; overflow-wrap:anywhere; }
+.profile-panel .toolbar{ grid-template-columns:minmax(0, 1fr); margin-bottom:12px; }
+.separador{ margin:16px 0; border:0; border-top:1px solid var(--filete); }
+
+.pagina-completar{ padding:32px 16px; }
+.completar{ max-width:720px; margin:0 auto; }
+.panel-titulo{ margin-bottom:6px; }
+.completar .seccion .aviso{ margin-top:12px; }
+.completar form{ margin-top:20px; }
+.checkbox-inline{ display:flex; gap:10px; align-items:flex-start; font-size:14px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--noche); }
+
+@media (max-width: 860px){
+  .profile-layout{ grid-template-columns:minmax(0, 1fr); }
+}
+@media (max-width: 420px){
+  .profile-kv-item{ flex-direction:column; gap:2px; }
+  .profile-kv-item span{ text-align:left; }
+}

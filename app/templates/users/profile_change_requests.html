@@ -2,6 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Administración usuarios", url_for('users.admin_panel')), ("Solicitudes perfil", url_for('users.profile_change_requests'))] %}
 {% block title %}Solicitudes de perfil{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
 <header class="topbar">
   <div class="topbar-left">
@@ -10,7 +11,7 @@
     <p class="page-subtitle">Revisa y autoriza solicitudes de actualización de datos.</p>
   </div>
   <div class="topbar-actions">
-    <a href="{{ url_for('users.admin_panel') }}" class="btn btn-ghost">Volver a usuarios</a>
+    <a href="{{ url_for('users.admin_panel') }}" class="btn btn-secundario">Volver a usuarios</a>
   </div>
 </header>
 
@@ -19,7 +20,7 @@
     <p>No hay solicitudes registradas.</p>
   {% else %}
   <div class="table-wrap">
-    <table class="inventory-table" style="min-width: 980px;">
+    <table class="tabla">
       <thead>
         <tr>
           <th>ID</th>
@@ -41,23 +42,21 @@
           <td>{{ req.requested_phone or '-' }}</td>
           <td>{{ req.reason or '-' }}</td>
           <td>
-            <span class="status-badge {% if req.status == 'PENDING' %}status-warn{% elif req.status == 'APPROVED' %}status-ok{% else %}status-bad{% endif %}">
-              {{ req.status|status_label }}
-            </span>
+            {{ estado(req.status) }}
           </td>
           <td>{{ req.created_at.strftime('%Y-%m-%d') if req.created_at else '-' }}</td>
           <td>
             {% if req.status == 'PENDING' %}
-            <div style="display:flex; gap:6px;">
+            <div class="form-en-linea">
               <form method="post" action="{{ url_for('users.approve_profile_change_request', request_id=req.id) }}">
-                <button class="btn btn-gold" type="submit">Aprobar</button>
+                <button class="btn btn-primario btn-sm" type="submit">Aprobar</button>
               </form>
               <form method="post" action="{{ url_for('users.reject_profile_change_request', request_id=req.id) }}">
-                <button class="btn btn-ghost" type="submit">Rechazar</button>
+                <button class="btn btn-peligro btn-sm" type="submit">Rechazar</button>
               </form>
             </div>
             {% else %}
-              <span style="opacity:.7;">Procesada</span>
+              <span class="text-dim">Procesada</span>
             {% endif %}
           </td>
         </tr>

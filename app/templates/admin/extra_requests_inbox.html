@@ -2,6 +2,7 @@
 {% set crumbs = [("Inicio", url_for('root_home')), ("Inbox solicitudes extra", url_for('admin_extra_requests.admin_extra_requests_inbox'))] %}
 {% block title %}Vista consolidada · Solicitudes extra{% endblock %}
 
+{% from "components/estado.html" import estado %}
 {% block content %}
 <header class="topbar">
   <div class="topbar-left">
@@ -12,10 +13,9 @@
 </header>
 
 <section class="toolbar-card">
-  <form method="get" class="toolbar" style="grid-template-columns: 1.4fr repeat(2, minmax(170px, .9fr)) auto; gap:10px;">
+  <form method="get" class="toolbar">
     <div class="search-box">
-      <i class="ph ph-magnifying-glass search-icon"></i>
-      <input type="text" name="q" class="search-input" placeholder="Buscar por solicitante, resumen o módulo" value="{{ q }}">
+      <input type="text" name="q" placeholder="Buscar por solicitante, resumen o módulo" value="{{ q }}">
     </div>
 
     <select class="form-control" name="type">
@@ -32,23 +32,22 @@
       {% endfor %}
     </select>
 
-    <div class="toolbar-actions" style="justify-content:flex-end;">
-      <button type="submit" class="btn btn-gold">Filtrar</button>
-      <a href="{{ url_for('admin_extra_requests.admin_extra_requests_inbox') }}" class="btn btn-ghost">Limpiar</a>
+    <div class="toolbar-actions">
+      <button type="submit" class="btn btn-primario">Filtrar</button>
+      <a href="{{ url_for('admin_extra_requests.admin_extra_requests_inbox') }}" class="btn btn-secundario">Limpiar</a>
     </div>
   </form>
 </section>
 
 {% if rows|length == 0 %}
 <section class="empty-state">
-  <i class="ph ph-inbox empty-icon"></i>
   <h3>Sin resultados</h3>
   <p>No hay solicitudes que coincidan con los filtros.</p>
 </section>
 {% else %}
 <section class="table-card">
   <div class="table-wrap">
-    <table class="inventory-table" style="min-width: 1200px;">
+    <table class="tabla">
       <thead>
         <tr>
           <th>Tipo</th>
@@ -64,20 +63,20 @@
       <tbody>
       {% for row in rows %}
         <tr>
-          <td><span class="status-badge status-neutral">{{ row.type }}</span></td>
+          <td><span class="etiqueta">{{ row.type }}</span></td>
           <td>#{{ row.id }}</td>
           <td>{{ row.requester }}</td>
-          <td><span class="status-badge status-warn">{{ row.status|status_label }}</span></td>
+          <td>{{ estado(row.status) }}</td>
           <td>{{ row.summary }}</td>
           <td>{{ row.module }}</td>
           <td>{{ row.created_at.strftime('%Y-%m-%d') if row.created_at else '-' }}</td>
           <td>
-            <div class="toolbar-actions" style="justify-content:flex-start; gap:6px;">
+            <div class="toolbar-actions">
               {% if row.link_admin %}
-                <a href="{{ row.link_admin }}" class="btn btn-ghost">Admin</a>
+                <a href="{{ row.link_admin }}" class="btn btn-secundario btn-sm">Admin</a>
               {% endif %}
               {% if row.link_user %}
-                <a href="{{ row.link_user }}" class="btn btn-ghost">Usuario</a>
+                <a href="{{ row.link_user }}" class="btn btn-secundario btn-sm">Usuario</a>
               {% endif %}
             </div>
           </td>

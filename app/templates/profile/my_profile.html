@@ -3,118 +3,8 @@
 {% block title %}Mi perfil{% endblock %}
 
 
+{% from "components/estado.html" import estado %}
 {% block content %}
-<style>.always-uppercase{text-transform:uppercase;}</style>
-<style>
-  .profile-layout{
-    display:grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap:16px;
-  }
-  .profile-panel{
-    border:1px solid var(--stroke);
-    border-radius:14px;
-    padding:14px;
-    background:rgba(255,255,255,.02);
-  }
-  .profile-panel h3{
-    margin:0 0 4px 0;
-  }
-  .profile-panel-subtitle{
-    margin:0 0 12px 0;
-    color:var(--text-dim);
-    font-size:.93rem;
-  }
-  .profile-kv{
-    display:grid;
-    grid-template-columns: 1fr;
-    gap:8px;
-  }
-  .profile-kv-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    padding:8px 10px;
-    border-radius:10px;
-    background:rgba(255,255,255,.03);
-  }
-  .profile-kv-item strong{
-    color:var(--text-dim);
-    font-weight:600;
-  }
-  .profile-kv-item span{
-    text-align:right;
-    overflow-wrap:anywhere;
-  }
-  .profile-chip{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    border-radius:999px;
-    padding:5px 10px;
-    font-size:.82rem;
-    border:1px solid var(--stroke);
-  }
-  .profile-chip-ok{
-    color:#0f5132;
-    background:#d1fae5;
-    border-color:#86efac;
-  }
-  .profile-chip-warn{
-    color:#7a3e02;
-    background:#ffedd5;
-    border-color:#fdba74;
-  }
-  .profile-section-title{
-    margin:0 0 12px 0;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  .activity-block{
-    margin-top:16px;
-  }
-@media (max-width: 980px){
-  .profile-phone-form,
-  .profile-admin-basic-form,
-  .profile-filter-form,
-  .profile-add-load-form{
-    grid-template-columns: 1fr !important;
-  }
-
-  .profile-phone-form .toolbar-actions,
-  .profile-admin-basic-form .toolbar-actions,
-  .profile-filter-form .toolbar-actions,
-  .profile-add-load-form .toolbar-actions{
-    width: 100%;
-    justify-content: stretch;
-  }
-
-  .profile-phone-form .toolbar-actions .btn,
-  .profile-admin-basic-form .toolbar-actions .btn,
-  .profile-filter-form .toolbar-actions .btn,
-  .profile-add-load-form .toolbar-actions .btn{
-    width: 100%;
-  }
-  .profile-group-form,
-  .profile-password-form{
-    grid-template-columns: 1fr !important;
-  }
-  .profile-layout{
-    grid-template-columns: 1fr;
-  }
-  .profile-kv-item{
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .profile-kv-item span{
-    text-align:left;
-  }
-}
-</style>
 <header class="topbar">
   <div class="topbar-left">
     <p class="page-kicker">Cuenta</p>
@@ -129,12 +19,12 @@
       <div class="profile-section-title">
         <h3>Datos personales</h3>
         {% if current_user.profile_completed %}
-          <span class="profile-chip profile-chip-ok">
-            <i class="ph ph-check-circle"></i> Perfil completo
+          <span class="estado estado--aprobado">
+            Perfil completo
           </span>
         {% else %}
-          <span class="profile-chip profile-chip-warn">
-            <i class="ph ph-warning-circle"></i> Perfil pendiente
+          <span class="estado estado--pendiente">
+            Perfil pendiente
           </span>
         {% endif %}
       </div>
@@ -163,93 +53,87 @@
       <h3>Seguridad y actualización de cuenta</h3>
       <p class="profile-panel-subtitle">Gestiona cambios permitidos para tu rol y protege el acceso a tu cuenta.</p>
       {% if is_admin_role(current_user.role) %}
-        <p style="margin-top:0; color:var(--text-dim);">
+        <p class="profile-panel-subtitle">
           Como {{ current_user.role|role_label }}, puedes editar directamente nombre y teléfono.
         </p>
-        <form method="post" action="{{ url_for('profile.update_basic_profile') }}" class="toolbar profile-admin-basic-form" style="grid-template-columns:1fr 1fr auto;">
+        <form method="post" action="{{ url_for('profile.update_basic_profile') }}" class="toolbar profile-admin-basic-form">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <div class="toolbar-group">
             <label>Nombre completo</label>
             <div class="search-box">
-              <i class="ph ph-user search-icon"></i>
               <input type="text" name="full_name" value="{{ current_user.full_name or '' }}" placeholder="Ej.: Nombre Apellido" required>
             </div>
           </div>
           <div class="toolbar-group">
             <label>Teléfono de contacto</label>
             <div class="search-box">
-              <i class="ph ph-phone search-icon"></i>
               <input type="text" name="phone" value="{{ current_user.phone or '' }}" placeholder="Ej.: 656-123-4567" required>
             </div>
           </div>
-          <div class="toolbar-actions" style="align-self:end;">
-            <button type="submit" class="btn btn-gold">Guardar cambios</button>
+          <div class="toolbar-actions">
+            <button type="submit" class="btn btn-primario">Guardar cambios</button>
           </div>
         </form>
       {% elif is_professor %}
-        <p style="margin-top:0; color:var(--text-dim);">
+        <p class="profile-panel-subtitle">
           Como profesor, puedes actualizar directamente tu teléfono.
         </p>
-        <form method="post" action="{{ url_for('profile.update_phone') }}" class="toolbar profile-phone-form" style="grid-template-columns:1fr auto;">
+        <form method="post" action="{{ url_for('profile.update_phone') }}" class="toolbar profile-phone-form">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <div class="toolbar-group">
             <label>Teléfono de contacto</label>
             <div class="search-box">
-              <i class="ph ph-phone search-icon"></i>
               <input type="text" name="phone" value="{{ current_user.phone or '' }}" placeholder="Ej.: 656-123-4567" required>
             </div>
           </div>
-          <div class="toolbar-actions" style="align-self:end;">
-            <button type="submit" class="btn btn-gold">Actualizar teléfono</button>
+          <div class="toolbar-actions">
+            <button type="submit" class="btn btn-primario">Actualizar teléfono</button>
           </div>
         </form>
       {% else %}
-        <p style="margin-top:0; color:var(--text-dim);">
+        <p class="profile-panel-subtitle">
           Puedes actualizar directamente tu teléfono de contacto.
         </p>
-        <form method="post" action="{{ url_for('profile.update_phone') }}" class="toolbar profile-phone-form" style="grid-template-columns:1fr auto;">
+        <form method="post" action="{{ url_for('profile.update_phone') }}" class="toolbar profile-phone-form">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <div class="toolbar-group">
             <label>Teléfono de contacto</label>
             <div class="search-box">
-              <i class="ph ph-phone search-icon"></i>
               <input type="text" name="phone" value="{{ current_user.phone or '' }}" placeholder="Ej.: 555-123-4567" required>
             </div>
           </div>
-          <div class="toolbar-actions" style="align-self:end;">
-            <button type="submit" class="btn btn-gold">Actualizar teléfono</button>
+          <div class="toolbar-actions">
+            <button type="submit" class="btn btn-primario">Actualizar teléfono</button>
           </div>
         </form>
         {% if current_user.role|upper == 'STUDENT' %}
-        <hr style="margin:16px 0; border:none; border-top:1px solid var(--stroke);">
-        <p style="margin-top:0; color:var(--text-dim);">
+        <hr class="separador">
+        <p class="profile-panel-subtitle">
           Puedes actualizar tu grupo cuando cambie tu asignación académica.
         </p>
-        <form method="post" action="{{ url_for('profile.update_group_name') }}" class="toolbar profile-group-form" style="grid-template-columns:1fr auto;">
+        <form method="post" action="{{ url_for('profile.update_group_name') }}" class="toolbar profile-group-form">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <div class="toolbar-group">
             <label>Grupo</label>
             <div class="search-box">
-              <i class="ph ph-users search-icon"></i>
               <input type="text" name="group_name" value="{{ current_user.group_name or '' }}" placeholder="Ej. TIDSM31 / REDES-3A / etc." maxlength="80">
             </div>
           </div>
-          <div class="toolbar-actions" style="align-self:end;">
-            <button type="submit" class="btn btn-gold">Actualizar grupo</button>
+          <div class="toolbar-actions">
+            <button type="submit" class="btn btn-primario">Actualizar grupo</button>
           </div>
         </form>
         {% endif %}
       {% endif %}
 
-      <hr style="margin:16px 0; border:none; border-top:1px solid var(--stroke);">
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <form id="passwordChangeForm" method="post" action="{{ url_for('profile.change_password') }}" class="toolbar profile-password-form" style="grid-template-columns:1fr;">
+      <hr class="separador">
+      <div class="pila">
+        <form id="passwordChangeForm" method="post" action="{{ url_for('profile.change_password') }}" class="toolbar profile-password-form">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
           <div class="toolbar-group">
             <label>Contraseña actual</label>
             <div class="search-box">
-              <i class="ph ph-lock search-icon"></i>
               <input type="password" name="current_password" required>
             </div>
           </div>
@@ -257,7 +141,6 @@
           <div class="toolbar-group">
             <label>Nueva contraseña</label>
             <div class="search-box">
-              <i class="ph ph-key search-icon"></i>
               <input type="password" name="new_password" minlength="6" required>
             </div>
           </div>
@@ -265,13 +148,12 @@
           <div class="toolbar-group">
             <label>Confirmar nueva contraseña</label>
             <div class="search-box">
-              <i class="ph ph-key search-icon"></i>
               <input type="password" name="confirm_new_password" minlength="6" required>
             </div>
           </div>
 
           <div class="toolbar-actions">
-            <button type="submit" class="btn btn-gold">Actualizar contraseña</button>
+            <button type="submit" class="btn btn-primario">Actualizar contraseña</button>
           </div>
         </form>
       </div>
@@ -280,21 +162,20 @@
 </section>
 
 {% if is_professor %}
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <div class="profile-section-title">
-    <h3 style="margin:0;">Carga académica</h3>
-    <span class="profile-chip">{{ teacher_loads|length }} asignaciones</span>
+    <h3>Carga académica</h3>
+    <span class="etiqueta">{{ teacher_loads|length }} asignaciones</span>
   </div>
-  <p style="margin:0 0 12px 0; color:var(--text-dim);">
+  <p class="profile-panel-subtitle">
     Captura materia y grupo manualmente para agregar tu asignación. No se permiten duplicados de la misma materia y grupo.
   </p>
 
-  <form method="post" action="{{ url_for('profile.add_teaching_load') }}" class="toolbar profile-add-load-form" style="grid-template-columns: 1.2fr .8fr auto; margin-top:12px;">
+  <form method="post" action="{{ url_for('profile.add_teaching_load') }}" class="toolbar profile-add-load-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <div class="toolbar-group">
       <label>Materia</label>
       <div class="search-box">
-        <i class="ph ph-book-open search-icon"></i>
         <input type="text" name="subject_name" placeholder="Ej.: Programación Web" maxlength="160" required class="always-uppercase">
       </div>
     </div>
@@ -302,19 +183,18 @@
     <div class="toolbar-group">
       <label>Grupo (en mayúsculas)</label>
       <div class="search-box">
-        <i class="ph ph-users search-icon"></i>
         <input type="text" name="group_code" placeholder="Ej.: 3A" required class="always-uppercase">
       </div>
     </div>
 
-  <div class="toolbar-actions" style="align-self:end;">
-      <button type="submit" class="btn btn-gold">Agregar asignación</button>
+  <div class="toolbar-actions">
+      <button type="submit" class="btn btn-primario">Agregar asignación</button>
     </div>
   </form>
 
   {% if teacher_loads %}
-  <div class="table-wrap" style="margin-top:12px;">
-    <table class="inventory-table" style="min-width: 860px;">
+  <div class="table-wrap">
+    <table class="tabla">
       <thead>
         <tr>
           <th>Materia</th>
@@ -332,7 +212,7 @@
           <td>
             <form method="post" action="{{ url_for('profile.remove_teaching_load', load_id=load.id) }}">
               <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-              <button type="submit" class="btn btn-ghost">Quitar</button>
+              <button type="submit" class="btn btn-peligro btn-sm">Quitar</button>
             </form>
           </td>
         </tr>
@@ -341,25 +221,25 @@
     </table>
   </div>
   {% else %}
-    <p style="margin-top:10px;">Aún no registras materias ni grupos.</p>
+    <p>Aún no registras materias ni grupos.</p>
   {% endif %}
 </section>
 {% endif %}
 
-<section class="table-card activity-block">
+<section class="table-card">
   <div class="profile-section-title">
-    <h3 style="margin:0;">Historial y actividad</h3>
-    <span class="profile-chip">Últimos movimientos</span>
+    <h3>Historial y actividad</h3>
+    <span class="etiqueta">Últimos movimientos</span>
   </div>
 </section>
 
-<section class="table-card activity-block">
-  <h3 style="margin:0 0 12px 0;">Reservaciones</h3>
+<section class="table-card">
+  <h3>Reservaciones</h3>
   {% if reservations|length == 0 %}
     <p>No tienes reservaciones registradas.</p>
   {% else %}
   <div class="table-wrap">
-    <table class="inventory-table" style="min-width: 900px;">
+    <table class="tabla">
       <thead>
         <tr>
           <th>ID</th>
@@ -380,9 +260,7 @@
           <td>{{ r.start_time }}</td>
           <td>{{ r.end_time }}</td>
           <td>
-            <span class="status-badge {% if r.status == 'APPROVED' %}status-ok{% elif r.status == 'PENDING' %}status-warn{% else %}status-bad{% endif %}">
-              {{ r.status|status_label }}
-            </span>
+            {{ estado(r.status) }}
           </td>
           <td>{{ r.purpose or '-' }}</td>
         </tr>
@@ -393,13 +271,13 @@
   {% endif %}
 </section>
 
-<section class="table-card activity-block">
-  <h3 style="margin:0 0 12px 0;">Solicitudes de material</h3>
+<section class="table-card">
+  <h3>Solicitudes de material</h3>
   {% if material_requests|length == 0 %}
     <p>No tienes solicitudes de material registradas.</p>
   {% else %}
   <div class="table-wrap">
-    <table class="inventory-table" style="min-width: 1000px;">
+    <table class="tabla">
       <thead>
         <tr>
           <th>ID de solicitud</th>
@@ -416,9 +294,7 @@
           <td>{{ request_item.id }}</td>
           <td>{{ request_item.request_date }}</td>
           <td>
-            <span class="status-badge {% if request_item.status == 'OPEN' %}status-warn{% elif request_item.status == 'READY' %}status-ok{% else %}status-bad{% endif %}">
-              {{ request_item.status|status_label }}
-            </span>
+            {{ estado(request_item.status) }}
           </td>
           <td>{{ request_item.created_at.strftime('%Y-%m-%d') if request_item.created_at else '-' }}</td>
           <td>{{ request_item.closed_at or '-' }}</td>
@@ -431,13 +307,13 @@
   {% endif %}
 </section>
 
-<section class="table-card activity-block">
-  <h3 style="margin:0 0 12px 0;">Adeudos</h3>
+<section class="table-card">
+  <h3>Adeudos</h3>
   {% if debts|length == 0 %}
     <p>No tienes adeudos registrados.</p>
   {% else %}
   <div class="table-wrap">
-    <table class="inventory-table" style="min-width: 1000px;">
+    <table class="tabla">
       <thead>
         <tr>
           <th>Material</th>
@@ -453,9 +329,7 @@
           <td>{{ d.material.name if d.material else '-' }}</td>
           <td>{{ d.reason or '-' }}</td>
           <td>
-            <span class="status-badge {% if d.status == 'PENDING' %}status-bad{% else %}status-ok{% endif %}">
-              {{ d.status|status_label }}
-            </span>
+            {{ estado(d.status) }}
           </td>
           <td>{{ d.created_at.strftime('%Y-%m-%d') if d.created_at else '-' }}</td>
           <td>{{ 'Abierto' if d.status == 'PENDING' else 'Pagado/Cerrado' }}</td>

@@ -12,10 +12,10 @@
 </header>
 
 <section class="toolbar-card">
-  <div class="toolbar-actions" style="justify-content:space-between; width:100%;">
+  <div class="toolbar-actions">
     <div>
-      <span class="status-badge status-warn">Pendientes</span>
-      <strong style="margin-left:8px;">{{ users|length }}</strong>
+      <span class="estado estado--pendiente">Pendientes</span>
+      <strong>{{ users|length }}</strong>
     </div>
   </div>
 </section>
@@ -23,7 +23,7 @@
 {% if users %}
   <section class="table-card">
     <div class="table-wrap">
-      <table class="inventory-table" style="min-width: 980px;">
+      <table class="tabla">
         <thead>
           <tr>
             <th>ID</th>
@@ -39,14 +39,14 @@
               <td>{{ user.id }}</td>
               <td><strong>{{ user.email }}</strong></td>
               <td>
-                <span class="status-badge {% if user.is_verified %}status-ok{% else %}status-bad{% endif %}">
+                <span class="estado estado--{% if user.is_verified %}aprobado{% else %}rechazado{% endif %}">
                   {{ "Sí" if user.is_verified else "No" }}
                 </span>
               </td>
               <td>{{ user.created_at.strftime('%Y-%m-%d') if user.created_at else '-' }}</td>
               <td>
-                <form method="post" action="{{ url_for('users.assign_role', user_id=user.id) }}" style="display:flex; gap:8px; align-items:center;">
-                  <div class="select-wrap" style="min-width:180px;">
+                <form method="post" action="{{ url_for('users.assign_role', user_id=user.id) }}" class="form-en-linea">
+                  <div class="select-wrap">
                     <select name="role" required>
                     {% for role_name in assignable_roles %}
                       <option value="{{ role_name }}">{{ role_name|role_label }}</option>
@@ -54,7 +54,7 @@
                     </select>
                     <i class="ph ph-caret-down select-arrow"></i>
                   </div>
-                  <button type="submit" class="btn btn-gold">Asignar</button>
+                  <button type="submit" class="btn btn-primario">Asignar</button>
                 </form>
               </td>
             </tr>
@@ -65,7 +65,6 @@
   </section>
 {% else %}
   <section class="empty-state">
-    <i class="ph ph-check-circle empty-icon"></i>
     <h3>Sin pendientes</h3>
     <p>No hay usuarios pendientes por aprobar.</p>
   </section>

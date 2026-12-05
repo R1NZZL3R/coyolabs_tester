@@ -3,55 +3,6 @@
 {% block title %}Administración de usuarios{% endblock %}
 
 {% block content %}
-<style>
-.users-admin-edit-form{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(180px, 1fr));
-  gap: 8px;
-}
-
-.users-admin-edit-form .search-box,
-.users-admin-edit-form .select-wrap,
-.users-admin-edit-form .btn{
-  min-height: 54px;
-}
-
-.users-admin-quick-actions{
-  display: flex;
-  gap: 6px;
-  margin-top: 6px;
-  flex-wrap: wrap;
-}
-
-.users-admin-icon-btn{
-  width: 44px;
-  min-height: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 12px;
-}
-
-.users-admin-icon-btn i{
-  font-size: 1.05rem;
-}
-.role-badge{
-  font-weight: 700;
-  border-radius: 999px;
-  padding: .2rem .55rem;
-  border: 1px solid transparent;
-}
-.role-badge-student{ background:#e6f0ff; color:#1d4ed8; border-color:#bfdbfe; }
-.role-badge-teacher{ background:#e8f7ed; color:#166534; border-color:#bbf7d0; }
-.role-badge-admin{ background:#ffe9e9; color:#b91c1c; border-color:#fecaca; }
-.role-badge-superadmin{ background:#fee2e2; color:#991b1b; border-color:#fca5a5; }
-.role-badge-staff{ background:#f3e8ff; color:#6d28d9; border-color:#ddd6fe; }
-.role-badge-pending{ background:#fef3c7; color:#92400e; border-color:#fde68a; }
-@media (max-width: 768px){
-  .users-admin-quick-actions{
-    justify-content: flex-start;
-  }
-}
-</style>
 
 <header class="topbar">
   <div class="topbar-left">
@@ -61,23 +12,22 @@
   </div>
   {% if is_superadmin %}
   <div class="topbar-actions">
-    <a href="{{ url_for('reports.logbook_admin_view') }}" class="btn btn-ghost">LOGS</a>
-    <a href="{{ url_for('users.create_admin_account') }}" class="btn btn-gold">Administrar perfiles y roles</a>
+    <a href="{{ url_for('reports.logbook_admin_view') }}" class="btn btn-secundario">LOGS</a>
+    <a href="{{ url_for('users.create_admin_account') }}" class="btn btn-primario">Administrar perfiles y roles</a>
   </div>
   {% else %}
   <div class="topbar-actions">
-    <a href="{{ url_for('users.create_admin_account') }}" class="btn btn-gold">Administrar perfiles y roles</a>
-    <a href="{{ url_for('reports.logbook_admin_view') }}" class="btn btn-ghost">LOGS</a>
+    <a href="{{ url_for('users.create_admin_account') }}" class="btn btn-primario">Administrar perfiles y roles</a>
+    <a href="{{ url_for('reports.logbook_admin_view') }}" class="btn btn-secundario">LOGS</a>
   </div>
   {% endif %}
 </header>
 
 <section class="toolbar-card">
-  <form method="get" class="toolbar" style="grid-template-columns: 1.6fr 1fr auto;">
+  <form method="get" class="toolbar">
     <div class="toolbar-group">
       <label>Buscar</label>
       <div class="search-box">
-        <i class="ph ph-magnifying-glass search-icon"></i>
         <input type="text" name="q" value="{{ q }}" placeholder="email, nombre o matrícula">
       </div>
     </div>
@@ -95,22 +45,20 @@
       </div>
     </div>
 
-    <div class="toolbar-actions" style="align-self:end;">
-      <button type="submit" class="btn btn-ghost" title="Aplicar filtros de búsqueda y rol">
-        <i class="ph ph-funnel-simple"></i>
-        <span>Aplicar</span>
+    <div class="toolbar-actions">
+      <button type="submit" class="btn btn-secundario" title="Aplicar filtros de búsqueda y rol">
+        Aplicar
       </button>
-      <a class="btn btn-ghost" href="{{ url_for('users.admin_panel') }}" title="Limpiar filtros">
-        <i class="ph ph-x-circle"></i>
-        <span>Limpiar</span>
+      <a class="btn btn-secundario" href="{{ url_for('users.admin_panel') }}" title="Limpiar filtros">
+        Limpiar
       </a>
     </div>
   </form>
 </section>
 
-<section class="table-card" style="margin-top:16px;">
+<section class="table-card">
   <div class="table-wrap">
-    <table class="inventory-table table-mobile-cards" style="min-width: 980px;">
+    <table class="tabla">
       <thead>
         <tr>
           <th>Email</th>
@@ -124,31 +72,23 @@
       <tbody>
         {% for user in users %}
         <tr>
-          <td data-label="Email">{{ user.email }}</td>
-          <td data-label="Nombre">{{ user.full_name or '-' }}</td>
-          <td data-label="Rol">
-            <span
-              class="role-badge
-              {% if user.role == 'STUDENT' %}role-badge-student{% endif %}
-              {% if user.role == 'TEACHER' %}role-badge-teacher{% endif %}
-              {% if user.role == 'ADMIN' %}role-badge-admin{% endif %}
-              {% if user.role == 'SUPERADMIN' %}role-badge-superadmin{% endif %}
-              {% if user.role == 'STAFF' %}role-badge-staff{% endif %}
-              {% if user.role == 'PENDING' %}role-badge-pending{% endif %}"
-              title="Rol actual">
+          <td>{{ user.email }}</td>
+          <td>{{ user.full_name or '-' }}</td>
+          <td>
+            <span class="estado {% if user.role == 'PENDING' %}estado--pendiente{% endif %}" title="Rol actual">
               {{ user.role|role_label }}
             </span>
           </td>
-          <td data-label="Activo"><span class="status-badge {% if user.is_active %}status-ok{% else %}status-bad{% endif %}" title="Estado de activación">{{ 'Sí' if user.is_active else 'No' }}</span></td>
-          <td data-label="Bloqueado"><span class="status-badge {% if user.is_banned %}status-bad{% else %}status-ok{% endif %}" title="Estado de bloqueo">{{ 'Sí' if user.is_banned else 'No' }}</span></td>
-          <td data-label="Acciones">
+          <td><span class="estado estado--{% if user.is_active %}aprobado{% else %}rechazado{% endif %}" title="Estado de activación">{{ 'Sí' if user.is_active else 'No' }}</span></td>
+          <td><span class="estado estado--{% if user.is_banned %}rechazado{% else %}aprobado{% endif %}" title="Estado de bloqueo">{{ 'Sí' if user.is_banned else 'No' }}</span></td>
+          <td>
             <div class="users-admin-quick-actions">
-              <form method="post" action="{{ url_for('users.admin_enable_user', user_id=user.id) }}"><button class="btn btn-ghost users-admin-icon-btn" type="submit" title="Activar usuario" aria-label="Activar usuario"><i class="ph ph-check-circle"></i></button></form>
-              <form method="post" action="{{ url_for('users.admin_disable_user', user_id=user.id) }}"><button class="btn btn-ghost users-admin-icon-btn" type="submit" title="Desactivar usuario" aria-label="Desactivar usuario"><i class="ph ph-x-circle"></i></button></form>
-              <form method="post" action="{{ url_for('users.admin_unban_user', user_id=user.id) }}"><button class="btn btn-ghost users-admin-icon-btn" type="submit" title="Desbloquear usuario" aria-label="Desbloquear usuario"><i class="ph ph-lock-open"></i></button></form>
-              <form method="post" action="{{ url_for('users.admin_ban_user', user_id=user.id) }}"><button class="btn btn-ghost users-admin-icon-btn" type="submit" title="Bloquear usuario" aria-label="Bloquear usuario"><i class="ph ph-prohibit"></i></button></form>
+              <form method="post" action="{{ url_for('users.admin_enable_user', user_id=user.id) }}"><button class="action-btn" type="submit" title="Activar usuario" aria-label="Activar usuario"><i class="ph ph-check-circle"></i></button></form>
+              <form method="post" action="{{ url_for('users.admin_disable_user', user_id=user.id) }}"><button class="action-btn" type="submit" title="Desactivar usuario" aria-label="Desactivar usuario"><i class="ph ph-x-circle"></i></button></form>
+              <form method="post" action="{{ url_for('users.admin_unban_user', user_id=user.id) }}"><button class="action-btn" type="submit" title="Desbloquear usuario" aria-label="Desbloquear usuario"><i class="ph ph-lock-open"></i></button></form>
+              <form method="post" action="{{ url_for('users.admin_ban_user', user_id=user.id) }}"><button class="action-btn" type="submit" title="Bloquear usuario" aria-label="Bloquear usuario"><i class="ph ph-prohibit"></i></button></form>
               {% if is_superadmin and user.id != current_user.id and (user.role != 'SUPERADMIN' or is_root_superadmin) and user.id != root_superadmin_id %}
-              <form method="post" action="{{ url_for('users.superadmin_soft_delete_admin', user_id=user.id) }}"><button class="btn btn-ghost users-admin-icon-btn" type="submit" title="Eliminar administrador" aria-label="Eliminar administrador"><i class="ph ph-trash"></i></button></form>
+              <form method="post" action="{{ url_for('users.superadmin_soft_delete_admin', user_id=user.id) }}"><button class="action-btn" type="submit" title="Eliminar administrador" aria-label="Eliminar administrador"><i class="ph ph-trash"></i></button></form>
               {% endif %}
             </div>
           </td>
