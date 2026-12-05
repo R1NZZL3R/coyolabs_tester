@@ -7,7 +7,7 @@
   const title = document.getElementById("title");
   const subtitle = document.getElementById("subtitle");
 
-  const overlay = document.querySelector(".forms-overlay");
+  const tabs = document.querySelectorAll(".auth-tab");
 
   // Register password confirm
   const pw = document.getElementById("password_reg");
@@ -19,15 +19,6 @@
   const toggleForgotPassword = document.getElementById("toggleForgotPassword");
   const forgotPasswordPanel = document.getElementById("forgotPasswordPanel");
   const authNotifications = document.querySelectorAll(".auth-notification-stack .notification");
-
-  // Helpers
-  const pulseOverlay = () => {
-    if (!overlay) return;
-    overlay.classList.remove("pulse");
-    // reflow para reiniciar animación
-    void overlay.offsetWidth;
-    overlay.classList.add("pulse");
-  };
 
   const setMode = (mode) => {
     if (mode === "register") {
@@ -46,7 +37,9 @@
       title.textContent = "Iniciar sesión";
       subtitle.textContent = "CoyoLabs Universidad — Acceso institucional";
     }
-    pulseOverlay();
+    tabs.forEach((tab) => {
+      tab.setAttribute("aria-pressed", String(tab.dataset.mode === (mode === "register" ? "register" : "login")));
+    });
   };
 
   // Modo inicial según clase del body
@@ -56,6 +49,8 @@
   // Switch buttons
   toRegister?.addEventListener("click", () => setMode("register"));
   toLogin?.addEventListener("click", () => setMode("login"));
+
+  tabs.forEach((tab) => tab.addEventListener("click", () => setMode(tab.dataset.mode)));
 
   // Toggle password (ojito)
   const toggleBtns = document.querySelectorAll(".toggle-pass[data-toggle]");

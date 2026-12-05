@@ -5,25 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Acceso | CoyoLabs</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
 </head>
 
 <body class="mode-{{ mode or 'login' }}">
-  <div class="grid" aria-hidden="true"></div>
-
-  <div class="background" aria-hidden="true">
-    <div class="shape one"></div>
-    <div class="shape two"></div>
-    <div class="shape three"></div>
-  </div>
-
   <div class="auth-layout">
+    <aside class="auth-panel">
+      <p class="auth-logo">C<span>o</span>yoLabs</p>
+      <p class="auth-lema">Los laboratorios de la UTPN, en orden.</p>
+      <p class="auth-sello">Diseñado por ApeByte</p>
+    </aside>
+
+    <div class="auth-contenido">
     <main class="card" role="main">
-      <!-- Logo flotante -->
-      <div class="card-logo" aria-hidden="true">
-        <img src="{{ url_for('static', filename='img/coyolabs.png') }}" alt="CoyoLabs Logo">
-      </div>
 
       <h1 class="title" id="title">Iniciar sesión</h1>
       <p class="subtitle" id="subtitle">Acceso institucional</p>
@@ -34,7 +32,6 @@
             {% for category, message in messages %}
               {% set level = category if category in ['success', 'error', 'warning', 'info'] else 'info' %}
               <article class="notification notification--{{ level }}" role="alert">
-                <div class="notification__progress"></div>
                 <div class="notification__body">
                   <span class="notification__icon" aria-hidden="true">
                     {% if level == 'success' %}✓{% elif level == 'error' %}×{% elif level == 'warning' %}!{% else %}i{% endif %}
@@ -53,8 +50,12 @@
         {% endif %}
       {% endwith %}
 
+      <div class="auth-tabs" role="group" aria-label="Tipo de acceso">
+        <button type="button" class="auth-tab" data-mode="login">Iniciar sesión</button>
+        <button type="button" class="auth-tab" data-mode="register">Crear cuenta</button>
+      </div>
+
       <div class="forms">
-        <div class="forms-overlay" aria-hidden="true"></div>
 
         <!-- LOGIN -->
         <form class="form form-login" id="loginForm" method="post" action="/auth/login" autocomplete="on">
@@ -86,7 +87,7 @@
             </div>
           </div>
 
-          <div class="switch" style="justify-content:flex-end; margin-top:-4px;">
+          <div class="switch switch--fin">
             <button
               type="button"
               class="link"
@@ -98,7 +99,7 @@
             </button>
           </div>
 
-          <button type="submit" class="btn btn-gold">Entrar</button>
+          <button type="submit" class="btn btn-primario">Entrar</button>
 
           <div class="switch">
             <span>¿No tienes cuenta?</span>
@@ -130,7 +131,7 @@
               <input id="forgot_email_input" type="email" name="email" placeholder="tu.correo@utpn.edu.mx" required>
             </div>
           </div>
-          <button type="submit" class="btn btn-ghost">Enviar enlace de recuperación</button>
+          <button type="submit" class="btn btn-secundario">Enviar enlace de recuperación</button>
         </form>
 
         <!-- REGISTER -->
@@ -212,7 +213,7 @@
     </span>
   </label>
 </div>
-  <button type="submit" class="btn btn-gold">Registrarme</button>
+  <button type="submit" class="btn btn-primario">Registrarme</button>
 
   <div class="switch">
     <span>¿Ya tienes cuenta?</span>
@@ -229,6 +230,7 @@
       <span>•</span>
       <a href="{{ url_for('legal.terms_and_conditions') }}">Términos y condiciones</a>
     </footer>
+    </div>
   </div>
 
   <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
