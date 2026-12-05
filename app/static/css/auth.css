@@ -88,3 +88,50 @@ body.mode-register .form-login{ display:none; }
   .title{ font-size:27px; }
   .card input{ font-size:16px; }
 }
+
+/* ---------- Mascota animada (solo transform y opacity) ---------- */
+.auth-panel{ gap:20px; padding-block:48px 32px; text-align:center; }
+.auth-lema, .auth-intro, .auth-fichas{ margin-inline:auto; }
+.auth-lema{ max-width:none; font-size:clamp(30px, 3.4vw, 46px); }
+.auth-ficha{ text-align:left; }
+.auth-fichas{ margin-top:20px; }
+.auth-sello{ justify-content:center; }
+
+/* 256 px es el tamaño del archivo: nunca se amplía por encima. */
+.auth-mascota{ --lado:clamp(120px, 18.75vw, 256px); width:var(--lado); height:var(--lado); flex:none; align-self:center; animation:mascota-entrada .8s cubic-bezier(.34,1.56,.64,1) both; }
+.auth-panel--chica .auth-mascota{ --lado:140px; }
+.auth-mascota__flota{ position:relative; width:100%; height:100%; animation:mascota-flota 4s ease-in-out .8s infinite; }
+.auth-mascota img{ position:relative; display:block; width:100%; height:100%; border-radius:50%; transition:transform .25s ease; }
+.auth-mascota:hover img{ transform:rotate(6deg) scale(1.06); }
+.auth-mascota__halo, .auth-mascota__aro{ position:absolute; inset:0; border-radius:50%; opacity:0; pointer-events:none; }
+.auth-mascota__halo{ background:#0560F8; /* azul del logo */ animation:mascota-halo 2.4s ease-out .8s infinite; }
+.auth-mascota__aro{ border:2px solid var(--dorado); animation:mascota-aro 2.4s ease-out .8s infinite; }
+.auth-mascota__aro--2{ animation-delay:2s; }
+
+.auth-logo{ animation:mascota-texto .6s ease-out .15s both; }
+.auth-lema{ animation:mascota-texto .6s ease-out .3s both; }
+.auth-intro{ animation:mascota-texto .6s ease-out .45s both; }
+
+@keyframes mascota-entrada{ from{ opacity:0; transform:scale(.6) rotate(-8deg); } to{ opacity:1; transform:scale(1) rotate(0); } }
+@keyframes mascota-flota{ 0%, 100%{ transform:translateY(0); } 50%{ transform:translateY(-7px); } }
+@keyframes mascota-halo{ from{ opacity:.35; transform:scale(1); } to{ opacity:0; transform:scale(1.25); } }
+@keyframes mascota-aro{ from{ opacity:.7; transform:scale(1); } to{ opacity:0; transform:scale(1.32); } }
+@keyframes mascota-texto{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes mascota-fade{ from{ opacity:0; } to{ opacity:1; } }
+
+@media (max-width: 900px){
+  .auth-panel{ padding-block:28px; }
+  .auth-lema{ font-size:34px; }
+}
+@media (max-width: 639px){
+  .auth-panel{ padding-block:20px; gap:10px; }
+  .auth-lema{ font-size:26px; }
+  .auth-mascota, .auth-panel--chica .auth-mascota{ --lado:clamp(96px, 30vw, 120px); }
+  .auth-mascota__halo, .auth-mascota__aro{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){
+  /* sin flotación, pulsos ni rebote: solo un desvanecido */
+  .auth-panel .auth-mascota{ animation:mascota-fade .6s ease both !important; }
+  .auth-mascota:hover img{ transform:none; }
+  .auth-mascota__halo, .auth-mascota__aro{ display:none; }
+}
