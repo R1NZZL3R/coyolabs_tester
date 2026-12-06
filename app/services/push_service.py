@@ -40,6 +40,7 @@ def dispatch_push_for_notification(notification: Notification) -> int:
     Returns number of successful deliveries.
     """
     if not _can_send_push():
+        logger.info("Push no enviado: faltan VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY o VAPID_CLAIMS_SUBJECT.")
         return 0
 
     try:
