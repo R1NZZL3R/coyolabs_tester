@@ -17,6 +17,7 @@ from app.models.notification import Notification
 from app.models.print3d_job import Print3DJob
 from app.models.software import Software
 from app.models.user import User
+from app.modules import module_enabled, visible_notification_filter
 from app.utils.authz import min_role_required
 from app.constants import ROLE_PENDING
 from app.utils.statuses import DebtStatus, InventoryRequestStatus, Print3DJobStatus, ReservationStatus
@@ -63,6 +64,26 @@ def _search_reports_base() -> list[dict]:
             "link": url_for("reports.report_software_view"),
         },
     ]
+
+
+def _mask_disabled_modules(snapshot: dict) -> dict:
+    """Vacía los datos de módulos apagados para que no salgan por el feed JSON."""
+    counts, summary = snapshot["counts"], snapshot["summary"]
+    if not module_enabled("inventory_requests"):
+        snapshot["active_material_requests"] = []
+        snapshot["ready_material_requests"] = []
+        for key in ("active_material_requests", "ready_material_requests"):
+            counts[key] = 0
+        summary["open_material_requests"] = summary["ready_material_requests"] = 0
+    if not module_enabled("debts"):
+        snapshot["open_debts_recent"] = []
+        counts["open_debts"] = summary["open_debts"] = 0
+    if not module_enabled("print3d"):
+        snapshot["pending_print3d_recent"] = []
+        counts["pending_print3d_jobs"] = summary["pending_print3d_jobs"] = 0
+    if not module_enabled("inventory"):
+        summary["total_inventory"] = summary["low_stock_count"] = 0
+    return snapshot
 
 
 def _build_operational_snapshot(activity_limit: int = 8) -> dict:
@@ -175,13 +196,13 @@ def _build_operational_snapshot(activity_limit: int = 8) -> dict:
 
     recent_activity = (
         Notification.query
-        .filter(Notification.user_id == current_user.id)
+        .filter(Notification.user_id == current_user.id, visible_notification_filter(Notification))
         .order_by(Notification.created_at.desc())
         .limit(activity_limit)
         .all()
     )
 
-    return {
+    snapshot = {
         "counts": {
             "pending_reservations": int(counts_row.pending_reservations or 0),
             "active_material_requests": int(counts_row.active_material_requests or 0),
@@ -263,6 +284,8 @@ def _build_operational_snapshot(activity_limit: int = 8) -> dict:
             "pending_print3d_jobs": int(counts_row.pending_print3d_jobs or 0),
         },
     }
+
+    return _mask_disabled_modules(snapshot)
 
 
 @dashboard_bp.route("/", methods=["GET"])

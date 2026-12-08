@@ -141,9 +141,11 @@ function closeSignature() {
   }
 }
 </script>
+{% if module_enabled('inventory_requests') %}
 <section class="toolbar-card">
   <div class="toolbar-actions">
     <a class="btn btn-secundario" href="{{ url_for('inventory_requests.my_daily_request') }}">Ir a Solicitud de material</a>
   </div>
 </section>
+{% endif %}
 {% endblock %}

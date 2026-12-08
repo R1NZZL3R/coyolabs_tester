@@ -10,11 +10,12 @@
   <p class="banner__frase">Hoy hay <span id="bannerHoy">{{ reservations_today }}</span> reservaciones y <span id="bannerPorAprobar">{{ ops_snapshot.counts.pending_reservations }}</span> solicitudes por aprobar.</p>
   <div class="banner__acciones">
     <a class="btn btn-dorado" href="{{ url_for('reservations.admin_queue') }}">Revisar solicitudes</a>
-    <a class="btn btn-contorno" href="{{ url_for('dashboard.dashboard_quick_search') }}">Búsqueda rápida</a>
+    {% if module_enabled('search') %}<a class="btn btn-contorno" href="{{ url_for('dashboard.dashboard_quick_search') }}">Búsqueda rápida</a>{% endif %}
   </div>
 {% endcall %}
 
 <section class="kpi-grid">
+  {% if module_enabled('inventory') %}
   <article class="kpi-card kpi-card--icono">
     <i class="ph ph-package indicador__icono" aria-hidden="true"></i>
     <div class="kpi-head">
@@ -23,6 +24,7 @@
     <div class="kpi-value" id="kpiTotalInventory">{{ total_inventory }}</div>
     <div class="kpi-sub">Materiales registrados en el sistema</div>
   </article>
+  {% endif %}
 
   <article class="kpi-card kpi-card--icono">
     <i class="ph ph-calendar-check indicador__icono" aria-hidden="true"></i>
@@ -42,6 +44,7 @@
     <div class="kpi-sub" id="kpiTicketsSub">{{ ready_material_requests }} listas para recoger</div>
   </article>
 
+  {% if module_enabled('debts') %}
   <article class="kpi-card kpi-card--icono">
     <i class="ph ph-warning-circle indicador__icono" aria-hidden="true"></i>
     <div class="kpi-head">
@@ -50,6 +53,7 @@
     <div class="kpi-value" id="kpiOpenDebts">{{ open_debts }}</div>
     <div class="kpi-sub" id="kpiDebtsSub">{{ low_stock_count }} materiales con stock bajo</div>
   </article>
+  {% endif %}
 </section>
 
 <section class="table-card">
@@ -70,6 +74,7 @@
       <div class="ops-list" id="opsPendingList"></div>
     </article>
 
+    {% if module_enabled('inventory_requests') %}
     <article class="ops-card" style="display:none;">
       <div class="ops-head">
         <strong>Solicitudes de material activas</strong>
@@ -85,7 +90,9 @@
       </div>
       <div class="ops-list" id="opsReadyItemsList"></div>
     </article>
+    {% endif %}
 
+    {% if module_enabled('debts') %}
     <article class="ops-card">
       <div class="ops-head">
         <strong>Adeudos abiertos recientes</strong>
@@ -93,7 +100,9 @@
       </div>
       <div class="ops-list" id="opsDebtsList"></div>
     </article>
+    {% endif %}
 
+    {% if module_enabled('print3d') %}
     <article class="ops-card">
       <div class="ops-head">
         <strong>Impresiones 3D pendientes</strong>
@@ -101,6 +110,7 @@
       </div>
       <div class="ops-list" id="opsPrint3DList"></div>
     </article>
+    {% endif %}
 
     <article class="ops-card">
       <div class="ops-head">
@@ -113,6 +123,7 @@
 </section>
 
 <section class="avisos">
+  {% if module_enabled('print3d') %}
   <a
     id="noticePendingPrint3D"
     href="{{ url_for('print3d.admin_list') }}"
@@ -124,6 +135,7 @@
       <span>Solicitudes nuevas por revisar</span>
     </div>
   </a>
+  {% endif %}
 
   <a
     id="noticePendingUsers"
@@ -149,6 +161,7 @@
     </div>
   </a>
 
+  {% if module_enabled('debts') %}
   <a
     id="noticeOpenDebts"
     href="{{ url_for('debts.admin_list') }}"
@@ -160,7 +173,9 @@
       <span>Usuarios con deuda pendiente</span>
     </div>
   </a>
+  {% endif %}
 
+  {% if module_enabled('inventory') %}
   <a
     id="noticeLowStock"
     href="{{ url_for('inventory.inventory_list') }}"
@@ -172,6 +187,7 @@
       <span>Materiales que requieren revisión</span>
     </div>
   </a>
+  {% endif %}
 </section>
 
 <section class="toolbar-card">
@@ -183,12 +199,14 @@
   </div>
 
   <div class="accesos">
+    {% if module_enabled('inventory') %}
     <a class="accesos__enlace" href="{{ url_for('inventory.inventory_list') }}">
       <div class="accesos__texto">
         <strong>Inventario</strong>
         <span>Gestión de materiales</span>
       </div>
     </a>
+    {% endif %}
 
     <a class="accesos__enlace" href="{{ url_for('reservations.reservations_home') }}">
       <div class="accesos__texto">
@@ -197,26 +215,32 @@
       </div>
     </a>
 
+    {% if module_enabled('debts') %}
     <a class="accesos__enlace" href="{{ url_for('debts.debts_home') }}">
       <div class="accesos__texto">
         <strong>Adeudos</strong>
         <span>Seguimiento de deudores</span>
       </div>
     </a>
+    {% endif %}
 
+    {% if module_enabled('lostfound') %}
     <a class="accesos__enlace" href="{{ url_for('lostfound.lostfound_home') }}">
       <div class="accesos__texto">
         <strong>Objetos perdidos</strong>
         <span>Consulta y control</span>
       </div>
     </a>
+    {% endif %}
 
+    {% if module_enabled('search') %}
     <a class="accesos__enlace" href="{{ url_for('dashboard.dashboard_quick_search') }}">
       <div class="accesos__texto">
         <strong>Búsqueda rápida</strong>
         <span>Inventario, reportes y software</span>
       </div>
     </a>
+    {% endif %}
   </div>
 </section>
 
@@ -252,6 +276,7 @@
       {% endif %}
     </section>
 
+    {% if module_enabled('inventory_requests') %}
     <section class="table-card">
       <div class="topbar">
         <div class="topbar-left">
@@ -286,9 +311,11 @@
       </section>
       {% endif %}
     </section>
+    {% endif %}
   </section>
 
   <section class="pila">
+    {% if module_enabled('inventory_requests') %}
     <section class="table-card" style="display:none;">
       <div class="topbar">
         <div class="topbar-left">
@@ -318,7 +345,9 @@
       </section>
       {% endif %}
     </section>
+    {% endif %}
 
+    {% if module_enabled('debts') %}
     <section class="table-card">
       <div class="topbar">
         <div class="topbar-left">
@@ -353,6 +382,7 @@
       </section>
       {% endif %}
     </section>
+    {% endif %}
 
     <section class="table-card">
       <div class="topbar">
@@ -393,6 +423,7 @@
   </section>
 </section>
 
+{% if module_enabled('debts') %}
 <section class="table-card">
   <div class="topbar">
     <div class="topbar-left">
@@ -435,6 +466,7 @@
   </section>
 {% endif %}
 </section>
+{% endif %}
 
 <script>
 const initialOpsSnapshot = {{ ops_snapshot | tojson }};
@@ -515,11 +547,15 @@ function renderOpsSnapshot(snapshot) {
     noticeLowStockText.textContent = `${count} con stock bajo`;
   }
 
-  document.getElementById("opsPendingCount").textContent = snapshot.counts.pending_reservations;
-  document.getElementById("opsActiveTicketsCount").textContent = snapshot.counts.active_material_requests;
-  document.getElementById("opsReadyItemsCount").textContent = snapshot.counts.ready_material_requests;
-  document.getElementById("opsDebtsCount").textContent = snapshot.counts.open_debts;
-  document.getElementById("opsPrint3DCount").textContent = snapshot.counts.pending_print3d_jobs;
+  const setCount = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+  setCount("opsPendingCount", snapshot.counts.pending_reservations);
+  setCount("opsActiveTicketsCount", snapshot.counts.active_material_requests);
+  setCount("opsReadyItemsCount", snapshot.counts.ready_material_requests);
+  setCount("opsDebtsCount", snapshot.counts.open_debts);
+  setCount("opsPrint3DCount", snapshot.counts.pending_print3d_jobs);
 
   renderOpsList("opsPendingList", snapshot.pending_reservations, (item) => `
     <div class="ops-item"><a href="${item.link}"><strong>#${item.id}</strong> · ${item.user}<br><span>${item.room} · ${item.date} ${item.time}</span></a></div>

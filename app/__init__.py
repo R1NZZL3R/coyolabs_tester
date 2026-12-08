@@ -112,6 +112,12 @@ def create_app():
 
     from app.controllers.legal_controller import legal_bp
     app.register_blueprint(legal_bp)
+
+    # Interruptor central de módulos (ver app/modules.py): los módulos apagados
+    # siguen registrados (sus datos y código se conservan) pero responden 404.
+    from app.modules import register_module_guard
+    register_module_guard(app)
+
     @app.get("/")
     def root_home():
         if not current_user.is_authenticated:
@@ -125,10 +131,11 @@ def create_app():
 
     @app.context_processor
     def inject_notifications():
+        from app.modules import visible_notification_filter
         if current_user.is_authenticated:
             notifs = (
                 Notification.query
-                .filter_by(user_id=current_user.id)
+                .filter(Notification.user_id == current_user.id, visible_notification_filter(Notification))
                 .order_by(Notification.created_at.desc())
                 .limit(5)
                 .all()
@@ -136,7 +143,7 @@ def create_app():
 
             unread = (
                 Notification.query
-                .filter(Notification.user_id == current_user.id, Notification.is_read.is_(False))
+                .filter(Notification.user_id == current_user.id, Notification.is_read.is_(False), visible_notification_filter(Notification))
                 .count()
             )
 
