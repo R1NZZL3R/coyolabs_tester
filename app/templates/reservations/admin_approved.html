@@ -6,7 +6,7 @@
   <div class="topbar-left">
     <p class="page-kicker">Reservaciones</p>
     <h1>Reservas en curso de hoy</h1>
-<p class="page-subtitle">Vista operativa de reservas del día. La gestión de materiales se atiende en Solicitudes de material.</p>
+<p class="page-subtitle">Vista operativa de reservas del día.{% if module_enabled('inventory_requests') %} La gestión de materiales se atiende en Solicitudes de material.{% endif %}</p>
   </div>
 </header>
 

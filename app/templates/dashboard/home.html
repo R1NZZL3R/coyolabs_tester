@@ -35,6 +35,7 @@
     <div class="kpi-sub" id="kpiReservationsSub">{{ approved_today }} aprobadas · {{ pending_today }} pendientes</div>
   </article>
 
+  {% if module_enabled('inventory_requests') %}
   <article class="kpi-card kpi-card--icono" style="display:none;">
     <i class="ph ph-clipboard-text indicador__icono" aria-hidden="true"></i>
     <div class="kpi-head">
@@ -43,6 +44,7 @@
     <div class="kpi-value" id="kpiOpenTickets">{{ open_material_requests }}</div>
     <div class="kpi-sub" id="kpiTicketsSub">{{ ready_material_requests }} listas para recoger</div>
   </article>
+  {% endif %}
 
   {% if module_enabled('debts') %}
   <article class="kpi-card kpi-card--icono">
