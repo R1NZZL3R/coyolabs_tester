@@ -23,6 +23,7 @@ from app.models.user import User
 from app.extensions import db
 from app.models.reservation import Reservation
 from app.services.audit_service import log_event
+from app.modules import module_enabled
 from app.services.debt_service import user_has_open_debts
 from app.services.notification_service import (
     build_reservation_message,
@@ -424,7 +425,7 @@ def my_ticket_request_close(ticket_id: int):
 def request_reservation():
     expire_unapproved_reservations()
 
-    if user_has_open_debts(current_user.id):
+    if module_enabled("debts") and user_has_open_debts(current_user.id):
         flash("Tienes un adeudo activo. No puedes solicitar reservas.", "error")
         return redirect(url_for("reservations.my_reservations"))
     if is_admin_role(current_user.role):

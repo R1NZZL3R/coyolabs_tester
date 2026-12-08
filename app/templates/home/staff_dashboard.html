@@ -8,29 +8,41 @@
 {% call banner() %}
   <p class="banner__frase">Tienes {{ header_notifications|length }} notificaciones recientes. Tu acceso es de solo consulta.</p>
   <div class="banner__acciones">
-    <a class="btn btn-dorado" href="{{ url_for('inventory.inventory_list') }}">Ir a inventario</a>
-    <a class="btn btn-contorno" href="{{ url_for('reports.reports_home') }}">Ver reportes</a>
+    {% if module_enabled('inventory') %}<a class="btn btn-dorado" href="{{ url_for('inventory.inventory_list') }}">Ir a inventario</a>{% endif %}
+    {% if module_enabled('reports') %}<a class="btn btn-contorno" href="{{ url_for('reports.reports_home') }}">Ver reportes</a>{% endif %}
+    {% if not (module_enabled('inventory') or module_enabled('reports')) %}<a class="btn btn-dorado" href="{{ url_for('reservations.reservations_home') }}">Ir a reservaciones</a>{% endif %}
   </div>
 {% endcall %}
 
 <section class="indicadores">
-  <div class="indicador indicador--icono"><i class="ph ph-squares-four indicador__icono" aria-hidden="true"></i><span class="indicador__cifra">3</span><span class="etiqueta">Módulos disponibles</span></div>
+  <div class="indicador indicador--icono"><i class="ph ph-squares-four indicador__icono" aria-hidden="true"></i><span class="indicador__cifra">{{ 1 + (1 if module_enabled('inventory') else 0) + (1 if module_enabled('reports') else 0) }}</span><span class="etiqueta">Módulos disponibles</span></div>
   <div class="indicador indicador--icono"><i class="ph ph-bell indicador__icono" aria-hidden="true"></i><span class="indicador__cifra">{{ header_notifications|length }}</span><span class="etiqueta">Notificaciones recientes</span></div>
   <div class="indicador indicador--icono"><i class="ph ph-eye indicador__icono" aria-hidden="true"></i><span class="indicador__cifra indicador__cifra--texto">Solo lectura</span><span class="etiqueta">Modo de acceso</span></div>
 </section>
 
 <div class="portada">
   <div>
+    {% if not (module_enabled('inventory') or module_enabled('reports')) %}
+    <section class="seccion">
+      <h2>Reservaciones de laboratorios</h2>
+      <p class="page-subtitle">Consulta y solicita reservaciones de los laboratorios del edificio.</p>
+      <a class="btn btn-secundario btn-sm" href="{{ url_for('reservations.reservations_home') }}">Ir a reservaciones</a>
+    </section>
+    {% endif %}
+    {% if module_enabled('inventory') %}
     <section class="seccion">
       <h2>Inventario</h2>
       <p class="page-subtitle">Consulta materiales, ubicaciones y estado sin modificar registros.</p>
       <a class="btn btn-secundario btn-sm" href="{{ url_for('inventory.inventory_list') }}">Ir a inventario</a>
     </section>
+    {% endif %}
+    {% if module_enabled('reports') %}
     <section class="seccion">
       <h2>Reportes</h2>
       <p class="page-subtitle">Visualiza reportes y exporta información para seguimiento.</p>
       <a class="btn btn-secundario btn-sm" href="{{ url_for('reports.reports_home') }}">Ver reportes</a>
     </section>
+    {% endif %}
     <section class="seccion">
       <h2>Mi perfil</h2>
       <p class="page-subtitle">Actualiza tus datos personales dentro de los permisos permitidos.</p>

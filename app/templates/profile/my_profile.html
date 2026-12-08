@@ -273,6 +273,7 @@
   {% endif %}
 </section>
 
+{% if module_enabled('inventory_requests') %}
 <section class="table-card">
   <h3>Solicitudes de material</h3>
   {% if material_requests|length == 0 %}
@@ -308,7 +309,9 @@
   </div>
   {% endif %}
 </section>
+{% endif %}
 
+{% if module_enabled('debts') %}
 <section class="table-card">
   <h3>Adeudos</h3>
   {% if debts|length == 0 %}
@@ -342,5 +345,6 @@
   </div>
   {% endif %}
 </section>
+{% endif %}
 
 {% endblock %}

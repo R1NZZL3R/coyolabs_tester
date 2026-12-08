@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.utils.authz import min_role_required
 from app.extensions import db
 from app.models.notification import Notification
+from app.modules import visible_notification_filter
 from app.models.push_subscription import PushSubscription
 from app.services.audit_service import log_event
 from app.services.notification_realtime_service import (
@@ -33,7 +34,7 @@ def list_notifications():
 
     base_query = (
         Notification.query
-        .filter(Notification.user_id == current_user.id)
+        .filter(Notification.user_id == current_user.id, visible_notification_filter(Notification))
         .order_by(Notification.created_at.desc())
     )
     total = base_query.order_by(None).count()
@@ -56,7 +57,7 @@ def list_notifications():
 def feed_notifications():
     notifications = (
         Notification.query
-        .filter(Notification.user_id == current_user.id)
+        .filter(Notification.user_id == current_user.id, visible_notification_filter(Notification))
         .order_by(Notification.created_at.desc())
         .limit(5)
         .all()

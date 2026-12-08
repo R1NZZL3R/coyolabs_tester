@@ -33,27 +33,46 @@
   {% endif %}
 
   {% if is_staff_only_nav %}
+    {% if module_enabled('inventory') %}
     {% set _ = links.append(('inventory', url_for('inventory.inventory_list'), 'Inventario', 'ph-package')) %}
+    {% endif %}
+    {% if module_enabled('reports') %}
     {% set _ = links.append(('reports', url_for('reports.reports_home'), 'Reportes', 'ph-chart-bar')) %}
+    {% endif %}
+    {% if not (module_enabled('inventory') or module_enabled('reports')) %}
+    {% set _ = links.append(('reservations', url_for('reservations.reservations_home'), 'Reservaciones', 'ph-calendar-check')) %}
+    {% endif %}
   {% else %}
     {% set _ = links.append(('reservations', url_for('reservations.reservations_home'), 'Reservaciones', 'ph-calendar-check')) %}
+    {% if module_enabled('debts') %}
     {% set _ = links.append(('debts', url_for('debts.debts_home'), 'Adeudos', 'ph-warning-circle')) %}
-    {% if current_role in ['STAFF', 'ADMIN', 'SUPERADMIN'] %}
+    {% endif %}
+    {% if current_role in ['STAFF', 'ADMIN', 'SUPERADMIN'] and module_enabled('reports') %}
       {% set _ = links.append(('reports', url_for('reports.reports_home'), 'Reportes', 'ph-chart-bar')) %}
     {% endif %}
     {% if current_role in ['ADMIN', 'SUPERADMIN'] %}
       {% set _ = links.append(('users', url_for('users.admin_panel'), 'Usuarios', 'ph-users-three')) %}
     {% endif %}
 
+    {% if module_enabled('inventory_requests') %}
     {% set _ = secondary.append(('inventory_requests', url_for('inventory_requests.my_daily_request'), 'Solicitud de material', 'ph-clipboard-text')) %}
-    {% if current_role in ['TEACHER', 'STAFF', 'ADMIN', 'SUPERADMIN'] %}
+    {% endif %}
+    {% if current_role in ['TEACHER', 'STAFF', 'ADMIN', 'SUPERADMIN'] and module_enabled('inventory') %}
       {% set _ = secondary.append(('inventory', url_for('inventory.inventory_list'), 'Inventario', 'ph-package')) %}
     {% endif %}
+    {% if module_enabled('print3d') %}
     {% set _ = secondary.append(('prints3d', url_for('print3d.admin_list') if is_admin_nav else url_for('print3d.my_jobs'), 'Impresiones 3D', 'ph-cube')) %}
+    {% endif %}
+    {% if module_enabled('lostfound') %}
     {% set _ = secondary.append(('lostfound', url_for('lostfound.lostfound_home'), 'Objetos perdidos', 'ph-suitcase')) %}
+    {% endif %}
+    {% if module_enabled('forum') %}
     {% set _ = secondary.append(('forum', url_for('forum.forum_home'), 'Foro', 'ph-chats-circle')) %}
+    {% endif %}
+    {% if module_enabled('software') %}
     {% set _ = secondary.append(('software', url_for('software.software_home'), 'Software', 'ph-app-window')) %}
-    {% if is_auth and current_user.role in ["STUDENT", "TEACHER", "ADMIN", "SUPERADMIN"] %}
+    {% endif %}
+    {% if is_auth and current_user.role in ["STUDENT", "TEACHER", "ADMIN", "SUPERADMIN"] and module_enabled('ra_client') %}
       {% set _ = secondary.append(('ra_client', url_for('ra_client.ra_client_home'), 'RA Cliente', 'ph-qr-code')) %}
     {% endif %}
     {% if (links|length + secondary|length) <= 6 %}
